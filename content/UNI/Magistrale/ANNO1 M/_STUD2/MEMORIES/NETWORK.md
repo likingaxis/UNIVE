@@ -199,9 +199,9 @@ Never equate lab notes, AI solutions or copied commands with proficiency. Future
 
 | NI-L2 reference | Observed note content | Progress evidence |
 | --- | --- | --- |
-| [Lab 1](<../../NETWORK/LABORATORY/LAB 1.md>) | Collision domain, iproute2, interfaces and traceroute prompts. | Actual attempt, completion and independent success for this lab: unknown. |
-| [Lab 2](<../../NETWORK/LABORATORY/LAB 2.md>) | Layers, ARP, subnetting, routing/longest-prefix match; exercise reference to slide 35. | Actual attempt, completion and independent success: unknown. |
-| [Lab 3](<../../NETWORK/LABORATORY/LAB 3.md>) | SSH, client/server configuration, keys, forwarding and a Kathara command. | Actual attempt, completion and independent success: unknown. |
+| [Lab 1](<LAB 1.md>) | Collision domain, iproute2, interfaces and traceroute prompts. | Actual attempt, completion and independent success for this lab: unknown. |
+| [Lab 2](<LAB 2.md>) | Layers, ARP, subnetting, routing/longest-prefix match; exercise reference to slide 35. | Actual attempt, completion and independent success: unknown. |
+| [Lab 3](<LAB 3.md>) | SSH, client/server configuration, keys, forwarding and a Kathara command. | Actual attempt, completion and independent success: unknown. |
 
 
 

@@ -1,19 +1,66 @@
-##### TCP/IP foto
-![[Pasted image 20261128105921.png|258]]
-##### Differenza tra
-![428](data:image/svg+xml;charset=utf-8,%3Csvg%20font-family%3D%22-apple-system%2C%20BlinkMacSystemFont%2C%20%26quot%3BSegoe%20UI%26quot%3B%2C%20sans-serif%22%20font-weight%3D%22430%22%20data-d-component%3D%22svg%22%20fill%3D%22currentColor%22%20style%3D%22color%3Argb\(255%2C%20255%2C%20255\)%22%20viewBox%3D%220%200%20360%20238%22%20width%3D%22100%25%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20x%3D%223%22%20y%3D%2263%22%20width%3D%2296%22%20height%3D%22118%22%20rx%3D%2214%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.06%22%20stroke%3D%22%2364748b%22%20stroke-dasharray%3D%224%204%22%2F%3E%3Crect%20x%3D%22261%22%20y%3D%2263%22%20width%3D%2296%22%20height%3D%22118%22%20rx%3D%2214%22%20fill%3D%22%2364748b%22%20fill-opacity%3D%22.06%22%20stroke%3D%22%2364748b%22%20stroke-dasharray%3D%224%204%22%2F%3E%3Cline%20x1%3D%2230%22%20y1%3D%22121%22%20x2%3D%2284%22%20y2%3D%22121%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%3Cline%20x1%3D%2284%22%20y1%3D%22121%22%20x2%3D%22180%22%20y2%3D%2240%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%2240%22%20x2%3D%22276%22%20y2%3D%22121%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%3Cline%20x1%3D%2284%22%20y1%3D%22121%22%20x2%3D%22180%22%20y2%3D%22202%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%3Cline%20x1%3D%22180%22%20y1%3D%22202%22%20x2%3D%22276%22%20y2%3D%22121%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%3Cline%20x1%3D%22276%22%20y1%3D%22121%22%20x2%3D%22330%22%20y2%3D%22121%22%20stroke%3D%22currentColor%22%20stroke-opacity%3D%22.65%22%20stroke-width%3D%221.6%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%22121%22%20r%3D%2217%22%20fill%3D%22%232563a6%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M74%20121h20%20M84%20111v20%20M90%20117l4%204%20-4%204%20M78%20117l-4%204%204%204%20M80%20115l4%20-4%204%204%20M80%20127l4%204%204%20-4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%2284%22%20y%3D%2298%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Er1%3C%2Ftext%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%2240%22%20r%3D%2217%22%20fill%3D%22%232563a6%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M170%2040h20%20M180%2030v20%20M186%2036l4%204%20-4%204%20M174%2036l-4%204%204%204%20M176%2034l4%20-4%204%204%20M176%2046l4%204%204%20-4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%2217%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Er2%3C%2Ftext%3E%3Ccircle%20cx%3D%22180%22%20cy%3D%22202%22%20r%3D%2217%22%20fill%3D%22%232563a6%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M170%20202h20%20M180%20192v20%20M186%20198l4%204%20-4%204%20M174%20198l-4%204%204%204%20M176%20196l4%20-4%204%204%20M176%20208l4%204%204%20-4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%22180%22%20y%3D%22179%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Er3%3C%2Ftext%3E%3Ccircle%20cx%3D%22276%22%20cy%3D%22121%22%20r%3D%2217%22%20fill%3D%22%232563a6%22%20stroke%3D%22%2360a5fa%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M266%20121h20%20M276%20111v20%20M282%20117l4%204%20-4%204%20M270%20117l-4%204%204%204%20M272%20115l4%20-4%204%204%20M272%20127l4%204%204%20-4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20fill%3D%22none%22%2F%3E%3Ctext%20x%3D%22276%22%20y%3D%2298%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3Er4%3C%2Ftext%3E%3Crect%20x%3D%2218%22%20y%3D%22109%22%20width%3D%2224%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2364748b%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%22112%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%221%22%20fill%3D%22%23bfdbfe%22%2F%3E%3Cpath%20d%3D%22M30%20126v5%20m-7%200h14%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%22100%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%3Epc1%3C%2Ftext%3E%3Ctext%20x%3D%2230%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-size%3D%2210%22%3E.100%3C%2Ftext%3E%3Crect%20x%3D%22318%22%20y%3D%22109%22%20width%3D%2224%22%20height%3D%2217%22%20rx%3D%222%22%20fill%3D%22%2364748b%22%2F%3E%3Crect%20x%3D%22321%22%20y%3D%22112%22%20width%3D%2218%22%20height%3D%2211%22%20rx%3D%221%22%20fill%3D%22%23bfdbfe%22%2F%3E%3Cpath%20d%3D%22M330%20126v5%20m-7%200h14%22%20stroke%3D%22%2364748b%22%20stroke-width%3D%222%22%2F%3E%3Ctext%20x%3D%22330%22%20y%3D%22100%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-size%3D%2212%22%20font-weight%3D%22bold%22%3Epc2%3C%2Ftext%3E%3Ctext%20x%3D%22330%22%20y%3D%22145%22%20text-anchor%3D%22middle%22%20fill%3D%22currentColor%22%20font-size%3D%2210%22%3E.100%3C%2Ftext%3E%3Cg%20font-size%3D%2210%22%20fill%3D%22currentColor%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22110%22%20y%3D%2261%22%3E10.0.1.0%2F31%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%2261%22%3E10.0.3.0%2F31%3C%2Ftext%3E%3Ctext%20x%3D%22110%22%20y%3D%22194%22%3E10.0.2.0%2F31%3C%2Ftext%3E%3Ctext%20x%3D%22250%22%20y%3D%22194%22%3E10.0.4.0%2F31%3C%2Ftext%3E%3Ctext%20x%3D%2284%22%20y%3D%22147%22%3E.1%3C%2Ftext%3E%3Ctext%20x%3D%22276%22%20y%3D%22147%22%3E.1%3C%2Ftext%3E%3Ctext%20x%3D%2251%22%20y%3D%22169%22%20font-size%3D%229.5%22%3E10.10.1.0%2F24%3C%2Ftext%3E%3Ctext%20x%3D%22309%22%20y%3D%22169%22%20font-size%3D%229.5%22%3E10.10.2.0%2F24%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E)
+## Modelli di rete: OSI vs TCP/IP
+Confronto di riferimento tra i 7 livelli del modello OSI e i 4 livelli dello stack TCP/IP:
 
-![[Pasted image 20261128111832.png]]
-(migliora questa foto orribile fai un svg carino che faccia capire la cosa)
-- subnetting
-	- processo di suddivisione di una rete IPv4 (32 bit) in sottoreti più piccole, spostando bit dalla parte _host_ alla parte _network_
-	- con $h$ bit host si ottengono $2^h - 2$ indirizzi assegnabili ai dispositivi (esclusi Network ID con tutti `0` e Broadcast con tutti `1`)
-- netmask
-	- maschera a 32 bit con tutti `1` contigui per la parte network/subnet e tutti `0` per la parte host (espressa anche in CIDR, es. `/24`)
-	- applicata in **AND bit a bit** all'indirizzo IP per ricavare il Network ID
-	- il network ID sarebbe l'indirizzo che identifica quell'ip della network, si fa facendo AND bit a bit tra IP qualsiasi della rete di un host e quello della netmask
-- subnet
-	- sottoinsieme di host con lo stesso **Network ID** (`IP AND Netmask` identico) che formano un unico dominio di broadcast e comunicano tra loro direttamente a Livello 2, mentre richiedono un router (Livello 3) per raggiungere altre subnet.
-- dominio di collisione
-	- insieme di interfacce che comunicano con lo stesso mezzo trasmissivo, per cui se trasmettono contemporaneamente fanno avvenire una collisione, con un focus sul livello del TCP/IP (il secondo), se usi dei router avrai diversi collision domain perchè i router predispongono una porta per ogni singolo dispositivo
-	- nel kathara sono le lettere del file `lab.conf`
+![[Pasted image 20261128105921.png|360]]
+
+## Indirizzamento IPv4, Subnetting e Domini di Collisione
+![[net-lab-ipv4-subnetting.svg|640]]
+
+- **Subnetting:** processo di suddivisione di una rete IPv4 ($32$ bit) in sottoreti più piccole, spostando bit dalla parte *host* alla parte *network*.
+  Con $h$ bit dedicati alla parte host si ottengono $2^h$ indirizzi totali, di cui gli indirizzi assegnabili ai dispositivi sono:
+  $$2^h - 2$$
+  escludendo il **Network ID** (tutti i bit host a `0`) e il **Broadcast** (tutti i bit host a `1`), salvo nelle subnet punto-punto `/31` in cui entrambi i $2$ indirizzi sono assegnabili.
+- **Netmask:** maschera a $32$ bit formata da $N$ bit `1` contigui per la parte network/subnet e $32 - N$ bit `0` per la parte host (espressa anche in formato CIDR, es. `/24`).
+  Applicata in **AND bit a bit** a un indirizzo IP qualsiasi della rete restituisce il relativo **Network ID**:
+  $$\text{Network ID} = \text{IP} \mathbin{\&} \text{Netmask}$$
+- **Subnet:** sottoinsieme di host con lo stesso Network ID (`IP AND Netmask` identico), che formano un unico dominio di broadcast e comunicano direttamente a Livello 2.
+  Per raggiungere host appartenenti ad altre subnet è invece necessario un router (Livello 3).
+- **Dominio di collisione:** insieme di interfacce che comunicano sullo stesso mezzo trasmissivo al Livello 2 OSI (Data Link), per cui se trasmettono contemporaneamente provocano una collisione.
+  I router separano i domini di collisione perché predispongono una porta dedicata per ciascun collegamento; in Katharà i domini di collisione corrispondono alle lettere definite in `lab.conf`.
+- **Gateway:** interfaccia del router appartenente alla stessa subnet dell'host che gli consente di comunicare con dispositivi di altre subnet.
+
+### Topologia multi-subnet di riferimento (`lab_ospf_small`)
+In una rete con percorsi ridondati tra due LAN (`10.10.1.0/24` e `10.10.2.0/24`), ciascun collegamento tra router o verso una LAN definisce un dominio di collisione e una subnet distinta:
+
+![[net-lab-ospf-topology.svg|620]]
+
+## Classificazione delle rotte (Routing Classification)
+Ogni voce della routing table si classifica in base a due criteri: come la rotta è stata appresa (*Static*, *Dynamic* via protocollo, *Directly connected*) e quali destinazioni copre (*Specific* per un prefisso preciso oppure *Default* `0.0.0.0/0` come fallback):
+
+![[net-lab-route-classification.svg|640]]
+
+## NAT (Network Address Translation)
+Meccanismo utilizzato dal router per riscrivere gli indirizzi (e, nel caso di PAT/NAPT, anche le porte TCP/UDP) nell'intestazione dei pacchetti in transito, così da inoltrarli con un altro indirizzo IP ad esempio verso un server esterno.
+Quando arrivano le risposte, il router esegue la traduzione inversa e recapita i pacchetti all'host richiedente.
+
+## Protocolli di controllo: ICMP
+**ICMP** (*Internet Control Message Protocol*) è un protocollo del **Livello Network / Internet** (Livello 3 OSI, Livello 2 TCP/IP), distinto dai protocolli di trasporto **TCP** e **UDP** (Livello 4 OSI, Livello 3 TCP/IP).
+Pur essendo incapsulato all'interno di un pacchetto IP, non utilizza porte né trasporta traffico applicativo, ma serve a inviare messaggi di controllo ed errore tra dispositivi (come nei comandi `ping` e `traceroute`).
+
+## IP Forwarding e Routing Table
+- **IP forwarding:** abilita il router a inoltrare pacchetti ricevuti non destinati a sé stesso.
+  Si verifica lo stato e lo si abilita tramite:
+  ```bash
+  sysctl net.ipv4.ip_forward
+  sysctl -w net.ipv4.ip_forward=1
+  ```
+- **Routing table:** tabella presente in ogni dispositivo che stabilisce verso quale interfaccia e quale eventuale next hop inoltrare un pacchetto.
+  Si aggiungono rotte statiche manuali con:
+  ```bash
+  ip route add <dest_network>/<netmask> via <next_hop_ip>
+  ```
+
+## DHCP (Dynamic Host Configuration Protocol)
+Protocollo che permette di distribuire automaticamente agli host i parametri di configurazione di rete:
+- Indirizzi IP
+- Subnet mask
+- Default gateway
+- Eventualmente DNS server
+
+Un host che si connette alla rete privo di IP comunica in **broadcast** alla ricerca di un server DHCP tramite **UDP**, usando la porta `68` lato **DHCP Client** e la porta `67` lato **DHCP Server**.
+L'assegnazione segue la procedura **DORA** (*Discover, Offer, Request, Acknowledge*):
+
+![[net-lab-dhcp-dora.svg|500]]
+
+Un'ulteriore caratteristica da ricordare è il **Lease Time**: un indirizzo IP non viene mai assegnato in modo permanente, ma per un intervallo di tempo limitato.
+Il client può rinnovare il lease prima della scadenza per evitare di cambiare indirizzo.

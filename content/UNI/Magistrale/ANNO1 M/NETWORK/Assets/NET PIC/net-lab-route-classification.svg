@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" role="img" aria-labelledby="route-class-title route-class-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="route-class-title">Classificazione delle rotte nella Routing Table</title>
+  <desc id="route-class-desc">Matrice che combina origine della rotta (Static, Dynamic, Directly connected) e tipo di destinazione (Specific o Default 0.0.0.0/0).</desc>
+
+  <rect x="1" y="1" width="698" height="398" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="350" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Classificazione delle rotte nella Routing Table</text>
+
+  <!-- Top two-axes bar -->
+  <rect x="20" y="44" width="322" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="34" y="64" font-size="11.5" font-weight="700" fill="#1e3a8a">Asse A — Come è stata ottenuta la rotta?</text>
+  <text x="34" y="82" font-size="11.5" fill="#334155">Static · Dynamic (es. OSPF) · Directly connected</text>
+
+  <rect x="358" y="44" width="322" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="372" y="64" font-size="11.5" font-weight="700" fill="#065f46">Asse B — Quali destinazioni copre?</text>
+  <text x="372" y="82" font-size="11.5" fill="#334155">Specific (prefisso preciso) · Default (0.0.0.0/0)</text>
+
+  <!-- Column headers -->
+  <rect x="164" y="106" width="250" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="289" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Specific route (es. 10.0.8.64/27)</text>
+
+  <rect x="430" y="106" width="250" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="555" y="125" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Default route (0.0.0.0/0)</text>
+
+  <!-- Row headers -->
+  <rect x="20" y="146" width="132" height="90" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="86" y="185" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Static</text>
+  <text x="86" y="204" text-anchor="middle" font-size="11" fill="#1e40af">Configurata a mano</text>
+
+  <rect x="20" y="248" width="132" height="90" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="86" y="287" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065f46">Dynamic</text>
+  <text x="86" y="306" text-anchor="middle" font-size="11" fill="#047857">Appresa via protocollo</text>
+
+  <!-- Cell 1: Static + Specific -->
+  <rect x="164" y="146" width="250" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="178" y="167" font-size="12.5" font-weight="700" fill="#1e3a8a">Static + Specific</text>
+  <text x="178" y="184" font-size="11" fill="#334155">Rotta manuale verso una subnet specifica.</text>
+  <rect x="178" y="194" width="222" height="32" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="188" y="207" font-size="10.5" fill="#475569">Esempio su R1:</text>
+  <text x="188" y="221" font-size="11" font-weight="600" font-family="Consolas, monospace" fill="#0f172a">10.0.8.64/27 via 10.0.0.3</text>
+
+  <!-- Cell 2: Static + Default -->
+  <rect x="430" y="146" width="250" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="444" y="167" font-size="12.5" font-weight="700" fill="#1e3a8a">Static + Default</text>
+  <text x="444" y="184" font-size="11" fill="#334155">Fallback manuale se nessun prefisso matcha.</text>
+  <rect x="444" y="194" width="222" height="32" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="454" y="207" font-size="10.5" fill="#475569">Esempio su PC2:</text>
+  <text x="454" y="221" font-size="11" font-weight="600" font-family="Consolas, monospace" fill="#0f172a">0.0.0.0/0 via 192.168.1.1</text>
+
+  <!-- Cell 3: Dynamic + Specific -->
+  <rect x="164" y="248" width="250" height="90" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="178" y="269" font-size="12.5" font-weight="700" fill="#065f46">Dynamic + Specific</text>
+  <text x="178" y="286" font-size="11" fill="#334155">Subnet appresa automaticamente via OSPF.</text>
+  <rect x="178" y="296" width="222" height="32" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="188" y="309" font-size="10.5" fill="#475569">Esempio:</text>
+  <text x="188" y="323" font-size="11" font-weight="600" font-family="Consolas, monospace" fill="#0f172a">10.0.8.64/27 (via OSPF)</text>
+
+  <!-- Cell 4: Dynamic + Default -->
+  <rect x="430" y="248" width="250" height="90" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="444" y="269" font-size="12.5" font-weight="700" fill="#065f46">Dynamic + Default</text>
+  <text x="444" y="286" font-size="11" fill="#334155">Default route appresa dal protocollo di routing.</text>
+  <rect x="444" y="296" width="222" height="32" rx="5" fill="#ffffff" stroke="#a7f3d0"/>
+  <text x="454" y="309" font-size="10.5" fill="#475569">Esempio:</text>
+  <text x="454" y="323" font-size="11" font-weight="600" font-family="Consolas, monospace" fill="#0f172a">0.0.0.0/0 (via OSPF)</text>
+
+  <!-- Footer: Directly connected -->
+  <rect x="20" y="348" width="660" height="38" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="34" y="371" font-size="12" fill="#92400e"><tspan font-weight="700">Directly connected:</tspan> rotta installata automaticamente dal SO all'assegnazione dell'IP (es. <tspan font-family="Consolas, monospace" font-weight="600">192.168.1.0/24</tspan> su PC2).</text>
+</svg>
