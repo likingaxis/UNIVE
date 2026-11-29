@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="sef-title sef-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="sef-title">Fixed Deterministic Extractor vs. Seeded Extractor Family</title>
+  <desc id="sef-desc">Upper panel: a single fixed deterministic extractor Ext maps source X to a constant bit b when X is tailored to Ext. Lower panel: a uniform random seed S independent of X selects one function Ext_1 from a family {Ext_0, Ext_1, Ext_2}, preventing X from being tailored to the chosen extractor and yielding a near-uniform output.</desc>
+  <defs>
+    <marker id="sef-arrow-stone" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#78716c"/>
+    </marker>
+    <marker id="sef-arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="sef-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="758" height="328" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- ==================== UPPER: FIXED DETERMINISTIC (FAILS) ==================== -->
+  <text x="34" y="30" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#9f1239">
+    FIXED DETERMINISTIC EXTRACTOR · FAILS (THEOREM 3.1)
+  </text>
+
+  <path d="M180 74 H274" fill="none" stroke="#78716c" stroke-width="2" marker-end="url(#sef-arrow-stone)"/>
+  <path d="M478 74 H568" fill="none" stroke="#78716c" stroke-width="2" marker-end="url(#sef-arrow-stone)"/>
+
+  <rect x="34" y="48" width="146" height="52" rx="9" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.4"/>
+  <text x="107" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#92600a">
+    Source <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>
+  </text>
+  <text x="107" y="88" text-anchor="middle" font-size="10.8" fill="#92600a">can depend on Ext</text>
+
+  <rect x="282" y="44" width="196" height="60" rx="9" fill="#f1efe9" stroke="#8a847b" stroke-width="1.5"/>
+  <text x="380" y="70" text-anchor="middle" font-size="15" font-weight="700" fill="#1f1d1a">Ext</text>
+  <text x="380" y="90" text-anchor="middle" font-size="11.2" fill="#57534e">single fixed function</text>
+
+  <rect x="576" y="48" width="150" height="52" rx="9" fill="#fbecee" stroke="#e05a6d" stroke-width="1.5"/>
+  <text x="651" y="71" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">
+    Constant <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>
+  </text>
+  <text x="651" y="88" text-anchor="middle" font-size="10.8" fill="#9f1239">predictable (Pr = 1)</text>
+
+  <line x1="34" y1="122" x2="726" y2="122" stroke="#e7e2d9" stroke-width="1.2"/>
+
+  <!-- ==================== LOWER: SEEDED FAMILY (WORKS) ==================== -->
+  <text x="34" y="146" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#115e59">
+    SEEDED EXTRACTOR FAMILY · RANDOM SEED S SELECTS THE FUNCTION
+  </text>
+
+  <!-- Seed box above family -->
+  <rect x="282" y="156" width="196" height="40" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="380" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">
+    Uniform seed <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> ~ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">d</tspan>
+  </text>
+  <text x="380" y="190" text-anchor="middle" font-size="10.5" fill="#4338ca">
+    independent of <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan> (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> ⊥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>)
+  </text>
+
+  <!-- Family container -->
+  <rect x="272" y="210" width="216" height="104" rx="10" fill="#f5f4ef" stroke="#d6d0c4" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <rect x="286" y="218" width="188" height="24" rx="6" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.1"/>
+  <text x="380" y="234" text-anchor="middle" font-size="12" fill="#8a847b">Ext<tspan baseline-shift="sub" font-size="8.5">0</tspan>  (not selected)</text>
+
+  <rect x="286" y="250" width="188" height="28" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="380" y="268.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">Ext<tspan baseline-shift="sub" font-size="8.5">1</tspan>  (active for <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> = 1)</text>
+
+  <rect x="286" y="284" width="188" height="24" rx="6" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.1"/>
+  <text x="380" y="300" text-anchor="middle" font-size="12" fill="#8a847b">Ext<tspan baseline-shift="sub" font-size="8.5">2</tspan>  (not selected)</text>
+
+  <!-- Seed selection arrow routed cleanly outside Ext_0 into Ext_1 -->
+  <path d="M282 176 H244 V257 H279" fill="none" stroke="#4338ca" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#sef-arrow-indigo)"/>
+
+  <!-- Data flow X -> Ext_1 -> Output -->
+  <path d="M180 270 H279" fill="none" stroke="#2a9d8f" stroke-width="2.2" marker-end="url(#sef-arrow-teal)"/>
+  <path d="M474 264 H568" fill="none" stroke="#2a9d8f" stroke-width="2.2" marker-end="url(#sef-arrow-teal)"/>
+
+  <rect x="34" y="238" width="146" height="52" rx="9" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.4"/>
+  <text x="107" y="261" text-anchor="middle" font-size="14" font-weight="700" fill="#92600a">
+    Source <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>
+  </text>
+  <text x="107" y="278" text-anchor="middle" font-size="10.8" fill="#92600a">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="8">∞</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>) ≥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>
+  </text>
+
+  <rect x="576" y="238" width="150" height="52" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="651" y="261" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">
+    Ext(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>)
+  </text>
+  <text x="651" y="278" text-anchor="middle" font-size="10.8" fill="#1f6f66">near-uniform (ℓ bits)</text>
+</svg>

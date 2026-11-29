@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 264" role="img" aria-labelledby="sdd-title sdd-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="sdd-title">Statistical Distance as Optimal Distinguishing Advantage</title>
+  <desc id="sdd-desc">World 0 samples z from X while World 1 samples z from Y. Sample z is given to an unbounded Adversary A who tries to guess which distribution generated z. The maximum distinguishing advantage over all adversaries equals SD(X; Y).</desc>
+  <defs>
+    <marker id="sdd-arrow-stone" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="678" height="262" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Connectors -->
+  <path d="M188 74 V92 H340 V106" fill="none" stroke="#57534e" stroke-width="1.8"/>
+  <path d="M492 74 V92 H340 V106" fill="none" stroke="#57534e" stroke-width="1.8" marker-end="url(#sdd-arrow-stone)"/>
+  <path d="M340 144 V166" fill="none" stroke="#57534e" stroke-width="1.8" marker-end="url(#sdd-arrow-stone)"/>
+
+  <!-- World 0 -->
+  <rect x="66" y="22" width="244" height="52" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="188" y="42" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#4338ca">WORLD 0</text>
+  <text x="188" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">
+    Sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>
+  </text>
+
+  <!-- World 1 -->
+  <rect x="370" y="22" width="244" height="52" rx="10" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.5"/>
+  <text x="492" y="42" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#92600a">WORLD 1</text>
+  <text x="492" y="61" text-anchor="middle" font-size="14" font-weight="700" fill="#92600a">
+    Sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan>
+  </text>
+
+  <!-- Sample z -->
+  <rect x="260" y="110" width="160" height="34" rx="17" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.5"/>
+  <text x="340" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1d1a">
+    Challenge <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>
+  </text>
+
+  <!-- Adversary A -->
+  <rect x="190" y="172" width="300" height="44" rx="10" fill="#fbecee" stroke="#e05a6d" stroke-width="1.6"/>
+  <text x="340" y="191" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">
+    Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>) → {0, 1}
+  </text>
+  <text x="340" y="208" text-anchor="middle" font-size="11" fill="#9f1239">
+    Tries to guess whether <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> came from <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan> or <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan>
+  </text>
+
+  <text x="340" y="244" text-anchor="middle" font-size="12.2" font-weight="700" fill="#115e59">
+    Optimal advantage over all unbounded <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan>  =  SD(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>; <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan>)
+  </text>
+</svg>

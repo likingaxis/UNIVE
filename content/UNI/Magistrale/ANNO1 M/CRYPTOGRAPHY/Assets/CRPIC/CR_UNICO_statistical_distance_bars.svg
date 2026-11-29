@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 284" role="img" aria-labelledby="sdb-title sdb-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="sdb-title">Statistical Distance Example Comparing Uniform Y and Biased X</title>
+  <desc id="sdb-desc">Grouped bar chart over 2-bit outcomes {00, 01, 10, 11} comparing uniform distribution Y (25% on every outcome) against biased distribution X (35% on 00, 15% on 01, 25% on 10, 25% on 11). The +10% excess on 00 equals the -10% deficit on 01, so dividing their absolute sum by 2 yields SD(X; Y) = 0.10.</desc>
+
+  <rect x="1" y="1" width="738" height="282" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Legend top right -->
+  <rect x="438" y="18" width="12" height="12" rx="3" fill="#4338ca"/>
+  <text x="456" y="28" font-size="11.5" font-weight="600" fill="#312e81">Uniform <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan> (25% each)</text>
+  <rect x="590" y="18" width="12" height="12" rx="3" fill="#c98a0b"/>
+  <text x="608" y="28" font-size="11.5" font-weight="600" fill="#92600a">Biased <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan></text>
+
+  <!-- Gridlines (0% at y=184, 40% at y=44 -> 3.5px per 1%) -->
+  <g stroke="#e7e2d9" stroke-width="1">
+    <line x1="68" y1="184" x2="700" y2="184"/>
+    <line x1="68" y1="149" x2="700" y2="149" stroke-dasharray="4 3"/>
+    <line x1="68" y1="114" x2="700" y2="114" stroke-dasharray="4 3"/>
+    <line x1="68" y1="79" x2="700" y2="79" stroke-dasharray="4 3"/>
+    <line x1="68" y1="44" x2="700" y2="44" stroke-dasharray="4 3"/>
+  </g>
+  <!-- 25% uniform reference line (y=96.5) -->
+  <line x1="68" y1="96.5" x2="700" y2="96.5" stroke="#4338ca" stroke-width="1" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+
+  <g font-size="10.5" fill="#78716c" text-anchor="end">
+    <text x="58" y="188">0%</text>
+    <text x="58" y="153">10%</text>
+    <text x="58" y="118">20%</text>
+    <text x="58" y="83">30%</text>
+    <text x="58" y="48">40%</text>
+  </g>
+
+  <!-- Group 00 (center 150): Y=25% (h=87.5, y=96.5), X=35% (h=122.5, y=61.5) -->
+  <rect x="108" y="96.5" width="36" height="87.5" rx="4" fill="#4338ca" fill-opacity="0.88"/>
+  <rect x="150" y="61.5" width="36" height="122.5" rx="4" fill="#c98a0b" fill-opacity="0.9"/>
+  <text x="126" y="90" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">25%</text>
+  <text x="168" y="55" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92600a">35% (+10%)</text>
+  <text x="147" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f1d1a">00</text>
+
+  <!-- Group 01 (center 304): Y=25% (y=96.5), X=15% (h=52.5, y=131.5) -->
+  <rect x="262" y="96.5" width="36" height="87.5" rx="4" fill="#4338ca" fill-opacity="0.88"/>
+  <rect x="304" y="131.5" width="36" height="52.5" rx="4" fill="#c98a0b" fill-opacity="0.9"/>
+  <text x="280" y="90" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">25%</text>
+  <text x="322" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9f1239">(−10%)</text>
+  <text x="322" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9f1239">15%</text>
+  <text x="301" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f1d1a">01</text>
+
+  <!-- Group 10 (center 458): Y=25%, X=25% -->
+  <rect x="416" y="96.5" width="36" height="87.5" rx="4" fill="#4338ca" fill-opacity="0.88"/>
+  <rect x="458" y="96.5" width="36" height="87.5" rx="4" fill="#c98a0b" fill-opacity="0.9"/>
+  <text x="434" y="90" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">25%</text>
+  <text x="476" y="90" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92600a">25%</text>
+  <text x="455" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f1d1a">10</text>
+
+  <!-- Group 11 (center 612): Y=25%, X=25% -->
+  <rect x="570" y="96.5" width="36" height="87.5" rx="4" fill="#4338ca" fill-opacity="0.88"/>
+  <rect x="612" y="96.5" width="36" height="87.5" rx="4" fill="#c98a0b" fill-opacity="0.9"/>
+  <text x="588" y="90" text-anchor="middle" font-size="10.5" font-weight="600" fill="#4338ca">25%</text>
+  <text x="630" y="90" text-anchor="middle" font-size="10.5" font-weight="600" fill="#92600a">25%</text>
+  <text x="609" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1f1d1a">11</text>
+
+  <!-- Bottom calculation bar -->
+  <rect x="34" y="220" width="672" height="46" rx="7" fill="#eef0fb"/>
+  <rect x="34" y="220" width="4" height="46" rx="2" fill="#4338ca"/>
+  <text x="370" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">
+    SD(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>; <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan>) = ½ (|0.35 − 0.25| + |0.15 − 0.25| + 0 + 0) = ½ (0.10 + 0.10) = 0.10
+  </text>
+  <text x="370" y="257" text-anchor="middle" font-size="11" fill="#4338ca">
+    The factor ½ avoids double-counting the +10% excess and matching −10% deficit.
+  </text>
+</svg>

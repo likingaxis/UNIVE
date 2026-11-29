@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 248" role="img" aria-labelledby="sew-title sew-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="sew-title">Strong Seeded Extractor: Real World vs. Ideal World</title>
+  <desc id="sew-desc">Left panel (Real World): uniform seed S (d bits) and imperfect source X (n bits, min-entropy at least k) feed into Ext(S, X), and S is revealed alongside it to produce (S, Ext(S, X)). Right panel (Ideal World): uniform seed S and independent uniform U_l produce (S, U_l). A strong seeded extractor guarantees these joint distributions are epsilon-close (SD at most epsilon).</desc>
+  <defs>
+    <marker id="sew-arrow-stone" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+    <marker id="sew-arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="798" height="246" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Scope brackets -->
+  <path d="M24 38 V24 H90" fill="none" stroke="#4338ca" stroke-width="1.5"/>
+  <path d="M294 24 H360 V38" fill="none" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="192" y="28" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#4338ca">
+    REAL WORLD
+  </text>
+
+  <path d="M440 38 V24 H506" fill="none" stroke="#2a9d8f" stroke-width="1.5"/>
+  <path d="M710 24 H776 V38" fill="none" stroke="#2a9d8f" stroke-width="1.5"/>
+  <text x="608" y="28" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1.1" fill="#115e59">
+    IDEAL WORLD
+  </text>
+
+  <!-- ==================== LEFT: REAL WORLD ==================== -->
+  <!-- Connectors -->
+  <path d="M104 94 V108 H172 V116" fill="none" stroke="#57534e" stroke-width="1.6"/>
+  <path d="M276 94 V108 H212 V116" fill="none" stroke="#57534e" stroke-width="1.6"/>
+  <!-- Seed bypass to joint output -->
+  <path d="M104 94 H44 V206 H98" fill="none" stroke="#4338ca" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#sew-arrow-indigo)"/>
+  <path d="M192 156 V178" fill="none" stroke="#57534e" stroke-width="1.8" marker-end="url(#sew-arrow-stone)"/>
+
+  <rect x="28" y="48" width="152" height="46" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.4"/>
+  <text x="104" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Uniform seed <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan></text>
+  <text x="104" y="84" text-anchor="middle" font-size="10.5" fill="#4338ca"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">d</tspan> bits (public)</text>
+
+  <rect x="196" y="48" width="160" height="46" rx="8" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.4"/>
+  <text x="276" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92600a">Source <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan></text>
+  <text x="276" y="84" text-anchor="middle" font-size="10.5" fill="#92600a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan> bits, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="8">∞</tspan> ≥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan></text>
+
+  <rect x="116" y="118" width="152" height="38" rx="8" fill="#ffffff" stroke="#8a847b" stroke-width="1.5"/>
+  <text x="192" y="142" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1d1a">
+    Ext(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>)
+  </text>
+
+  <rect x="104" y="184" width="180" height="42" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="194" y="210" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">
+    (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan>, Ext(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>))
+  </text>
+
+  <!-- ==================== CENTER: EPSILON-CLOSE BADGE ==================== -->
+  <rect x="371" y="114" width="58" height="44" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="400" y="135" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">≈<tspan baseline-shift="sub" font-size="10" font-style="italic">ε</tspan></text>
+  <text x="400" y="151" text-anchor="middle" font-size="9.5" font-weight="600" fill="#4338ca">SD ≤ ε</text>
+
+  <!-- ==================== RIGHT: IDEAL WORLD ==================== -->
+  <path d="M520 94 V142 H692 V94" fill="none" stroke="#57534e" stroke-width="1.6"/>
+  <path d="M608 142 V178" fill="none" stroke="#57534e" stroke-width="1.8" marker-end="url(#sew-arrow-stone)"/>
+
+  <rect x="444" y="48" width="152" height="46" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.4"/>
+  <text x="520" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Uniform seed <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan></text>
+  <text x="520" y="84" text-anchor="middle" font-size="10.5" fill="#4338ca"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">d</tspan> bits (public)</text>
+
+  <rect x="612" y="48" width="160" height="46" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.4"/>
+  <text x="692" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">Uniform <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">ℓ</tspan></text>
+  <text x="692" y="84" text-anchor="middle" font-size="10.5" fill="#1f6f66">ℓ independent bits</text>
+
+  <rect x="518" y="184" width="180" height="42" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="608" y="210" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">
+    (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="10">ℓ</tspan>)
+  </text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="hps-title hps-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="hps-title">Hidden Seed vs. Public Seed from the Adversary's Perspective</title>
+  <desc id="hps-desc">Left panel (Hidden seed): the sampled 3-bit seed S is hidden (???), so from the adversary's perspective all 8 strings 000 through 111 remain equally likely at 12.5%, giving optimal guessing probability 12.5%. Right panel (Public seed): the sampled value 011 is revealed, concentrating 100% probability on 011 and 0% on all other strings.</desc>
+
+  <rect x="1" y="1" width="798" height="328" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Scope brackets -->
+  <path d="M28 38 V24 H94" fill="none" stroke="#4338ca" stroke-width="1.5"/>
+  <path d="M318 24 H384 V38" fill="none" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="206" y="28" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#4338ca">
+    HIDDEN SEED · 12.5% GUESS
+  </text>
+
+  <path d="M416 38 V24 H482" fill="none" stroke="#e05a6d" stroke-width="1.5"/>
+  <path d="M706 24 H772 V38" fill="none" stroke="#e05a6d" stroke-width="1.5"/>
+  <text x="594" y="28" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#9f1239">
+    PUBLIC SEED · 100% KNOWN
+  </text>
+
+  <line x1="400" y1="46" x2="400" y2="306" stroke="#e7e2d9" stroke-width="1.2"/>
+
+  <!-- ==================== LEFT: HIDDEN SEED ==================== -->
+  <text x="206" y="58" text-anchor="middle" font-size="11.5" fill="#57534e">Sampled seed <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan></text>
+  <g fill="#eef0fb" stroke="#4338ca" stroke-width="1.4">
+    <rect x="160" y="65" width="26" height="28" rx="5"/>
+    <rect x="193" y="65" width="26" height="28" rx="5"/>
+    <rect x="226" y="65" width="26" height="28" rx="5"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#312e81" text-anchor="middle">
+    <text x="173" y="84">?</text><text x="206" y="84">?</text><text x="239" y="84">?</text>
+  </g>
+
+  <!-- 8 uniform bars (12.5% = 30px of 240px track) -->
+  <g font-size="10.8" font-weight="700" fill="#57534e">
+    <text x="34" y="119">000</text><text x="34" y="138">001</text><text x="34" y="157">010</text><text x="34" y="176">011</text>
+    <text x="34" y="195">100</text><text x="34" y="214">101</text><text x="34" y="233">110</text><text x="34" y="252">111</text>
+  </g>
+  <g fill="#f1efe9">
+    <rect x="68" y="110" width="260" height="10" rx="5"/><rect x="68" y="129" width="260" height="10" rx="5"/>
+    <rect x="68" y="148" width="260" height="10" rx="5"/><rect x="68" y="167" width="260" height="10" rx="5"/>
+    <rect x="68" y="186" width="260" height="10" rx="5"/><rect x="68" y="205" width="260" height="10" rx="5"/>
+    <rect x="68" y="224" width="260" height="10" rx="5"/><rect x="68" y="243" width="260" height="10" rx="5"/>
+  </g>
+  <g fill="#4338ca" fill-opacity="0.82">
+    <rect x="68" y="110" width="33" height="10" rx="5"/><rect x="68" y="129" width="33" height="10" rx="5"/>
+    <rect x="68" y="148" width="33" height="10" rx="5"/><rect x="68" y="167" width="33" height="10" rx="5"/>
+    <rect x="68" y="186" width="33" height="10" rx="5"/><rect x="68" y="205" width="33" height="10" rx="5"/>
+    <rect x="68" y="224" width="33" height="10" rx="5"/><rect x="68" y="243" width="33" height="10" rx="5"/>
+  </g>
+  <g font-size="10.2" fill="#57534e" text-anchor="end">
+    <text x="378" y="119">12.5%</text><text x="378" y="138">12.5%</text><text x="378" y="157">12.5%</text><text x="378" y="176">12.5%</text>
+    <text x="378" y="195">12.5%</text><text x="378" y="214">12.5%</text><text x="378" y="233">12.5%</text><text x="378" y="252">12.5%</text>
+  </g>
+
+  <rect x="28" y="266" width="356" height="44" rx="7" fill="#eef0fb"/>
+  <rect x="28" y="266" width="4" height="44" rx="2" fill="#4338ca"/>
+  <text x="44" y="284" font-size="12" font-weight="700" fill="#312e81">Optimal guess: 12.5% (1/8)</text>
+  <text x="44" y="301" font-size="10.8" fill="#4338ca">Adversary knows the distribution, not the sampled value.</text>
+
+  <!-- ==================== RIGHT: PUBLIC SEED ==================== -->
+  <text x="594" y="58" text-anchor="middle" font-size="11.5" fill="#57534e">Sampled seed <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> (revealed)</text>
+  <g fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.5">
+    <rect x="548" y="65" width="26" height="28" rx="5"/>
+    <rect x="581" y="65" width="26" height="28" rx="5"/>
+    <rect x="614" y="65" width="26" height="28" rx="5"/>
+  </g>
+  <g font-size="14" font-weight="700" fill="#115e59" text-anchor="middle">
+    <text x="561" y="84">0</text><text x="594" y="84">1</text><text x="627" y="84">1</text>
+  </g>
+
+  <g font-size="10.8" font-weight="700" fill="#8a847b">
+    <text x="422" y="119">000</text><text x="422" y="138">001</text><text x="422" y="157">010</text>
+    <text x="422" y="176" fill="#115e59">011</text>
+    <text x="422" y="195">100</text><text x="422" y="214">101</text><text x="422" y="233">110</text><text x="422" y="252">111</text>
+  </g>
+  <g fill="#f1efe9">
+    <rect x="456" y="110" width="260" height="10" rx="5"/><rect x="456" y="129" width="260" height="10" rx="5"/>
+    <rect x="456" y="148" width="260" height="10" rx="5"/><rect x="456" y="167" width="260" height="10" rx="5"/>
+    <rect x="456" y="186" width="260" height="10" rx="5"/><rect x="456" y="205" width="260" height="10" rx="5"/>
+    <rect x="456" y="224" width="260" height="10" rx="5"/><rect x="456" y="243" width="260" height="10" rx="5"/>
+  </g>
+  <rect x="456" y="167" width="260" height="10" rx="5" fill="#2a9d8f"/>
+  <g font-size="10.2" fill="#8a847b" text-anchor="end">
+    <text x="766" y="119">0%</text><text x="766" y="138">0%</text><text x="766" y="157">0%</text>
+    <text x="766" y="176" font-weight="700" fill="#115e59">100%</text>
+    <text x="766" y="195">0%</text><text x="766" y="214">0%</text><text x="766" y="233">0%</text><text x="766" y="252">0%</text>
+  </g>
+
+  <rect x="416" y="266" width="356" height="44" rx="7" fill="#fbecee"/>
+  <rect x="416" y="266" width="4" height="44" rx="2" fill="#e05a6d"/>
+  <text x="432" y="284" font-size="12" font-weight="700" fill="#9f1239">Optimal guess: 100% (value visible)</text>
+  <text x="432" y="301" font-size="10.8" fill="#9f1239">Adversary sees s = 011, so output cannot just copy S.</text>
+</svg>

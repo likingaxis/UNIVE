@@ -622,3 +622,135 @@ However, extracting a perfectly uniform bit requires:
 $$\Pr[\operatorname{Ext}(X_{\text{bad}}) = b] = \frac{1}{2}$$
 Since $1 \neq \frac{1}{2}$, the candidate deterministic extractor fails on $X_{\text{bad}}$ even though $H_\infty(X_{\text{bad}}) \ge n - 1$. $\blacksquare$
 
+### Seeded Extractors
+After proving that no single fixed deterministic extractor exists (because once $\operatorname{Ext}$ is fixed, an adversary can tailor a counterexample source $X_{\text{bad}}$ to break it), we overcome this barrier by introducing an additional input: a uniformly random **seed** $S$ independent of the source $X$.
+Instead of one fixed function, $S$ selects a function from a **family of extractors** $\{\operatorname{Ext}_s\}_{s \in \{0,1\}^d}$.
+
+![[CR_UNICO_seeded_extractor_family.svg|640]]
+
+Formally, a seeded extractor is a deterministic function:
+$$\operatorname{Ext} : \{0,1\}^d \times \{0,1\}^n \rightarrow \{0,1\}^{\ell}$$
+where the first input is the $d$-bit seed and the second input is the $n$-bit source.
+We assume the seed is uniformly distributed over $\{0,1\}^d$ and independent of the imperfect source $X$:
+$$S \sim U_d, \qquad S \perp X$$
+and that the source has at least $k$ bits of min-entropy:
+$$H_\infty(X) \ge k$$
+We do not want to simply output $S$ itself; rather, $S$ acts as a short catalyst to distill more randomness from $X$ (ideally $\ell > d$), and we require the seed to be **public** (visible to the adversary).
+
+> [!warning]- Hidden seed vs. public seed
+> Saying that the seed is **public** does not merely mean its distribution is known; it means the **actual sampled value** $s$ is revealed to the adversary.
+> With a **hidden** seed, the adversary knows only the uniform distribution $U_d$ (guessing probability $2^{-d}$, e.g., $12.5\%$ for $d = 3$); with a **public** seed, the adversary sees the exact sampled string $s$ ($100\%$ known).
+>
+> ![[CR_UNICO_hidden_vs_public_seed.svg|640]]
+
+Therefore, we require an extractor whose output $Y = \operatorname{Ext}(S, X)$ remains close to uniform **even when the seed $S$ is revealed**.
+
+![[CR_UNICO_bad_vs_ideal_seed_output.svg|600]]
+
+For example, in the ideal $3$-bit case, for every $y \in \{0,1\}^3$:
+$$\Pr[Y = y \mid S = 101] = \Pr[Y = y] = \frac{1}{8}$$
+
+#### Statistical Distance
+In general, we cannot guarantee that a seeded extractor produces *perfectly* uniform randomness, so we instead require its output to be **statistically close** to uniform.
+For example, consider comparing a uniform $2$-bit variable $Y$ against a biased variable $X$:
+
+![[CR_UNICO_statistical_distance_bars.svg|600]]
+
+To quantify how close two distributions are, we use **statistical distance**.
+Let $X$ and $Y$ be two discrete random variables over the same finite domain $\mathcal{Z}$.
+Their **statistical distance** is defined as:
+$$\boxed{\operatorname{SD}(X; Y) = \frac{1}{2} \sum_{z \in \mathcal{Z}} \left|\Pr[X=z] - \Pr[Y=z]\right|}$$
+The factor $\frac{1}{2}$ normalizes $\operatorname{SD}(X; Y)$ into $[0, 1]$: every probability excess where $\Pr[X=z] > \Pr[Y=z]$ is matched by an equal deficit where $\Pr[X=z] < \Pr[Y=z]$, so summing absolute differences counts the total shifted probability mass twice.
+
+| Statistical distance | Meaning |
+| --- | --- |
+| $\operatorname{SD}(X; Y) = 0$ | Identical distributions |
+| $\operatorname{SD}(X; Y) = 1$ | Completely disjoint supports |
+| $\operatorname{SD}(X; Y) \le \varepsilon$ | The distributions are $\varepsilon$-close |
+
+We use the shorthand notation $\approx_\varepsilon$ to write $\varepsilon$-closeness:
+$$X \approx_\varepsilon Y \iff \operatorname{SD}(X; Y) \le \varepsilon$$
+
+#### Statistical distance as distinguishing advantage
+Equivalently, we can view $\operatorname{SD}(X; Y)$ as a distinguishing game in which an unbounded adversary $\mathcal{A}$ receives a single sample $z$ drawn from either $X$ (World 0) or $Y$ (World 1) and tries to guess which distribution was used.
+
+![[CR_UNICO_sd_distinguisher_game.svg|580]]
+
+The optimal distinguishing advantage over all computationally unbounded adversaries equals the statistical distance:
+$$\boxed{\operatorname{SD}(X; Y) = \max_{\mathcal A} \left| \Pr[\mathcal A(X) = 1] - \Pr[\mathcal A(Y) = 1] \right|}$$
+Thus, bounding $\operatorname{SD}(X; Y) \le \varepsilon$ means that no adversary—even an unbounded one—can distinguish $X$ from $Y$ with advantage greater than $\varepsilon$.
+
+#### Strong Seeded Extractors
+We want the **Real World** joint distribution $(S, \operatorname{Ext}(S, X))$ (using the public seed $S$ and the imperfect source $X$) to be statistically close to the **Ideal World** joint distribution $(S, U_\ell)$ (where $U_\ell$ is a fresh uniform $\ell$-bit string independent of $S$).
+Formally, a deterministic function:
+$$\operatorname{Ext} : \{0,1\}^d \times \{0,1\}^n \rightarrow \{0,1\}^{\ell}$$
+is a **$(k, \varepsilon)$-strong seeded extractor** if, for every source $X$ over $\{0,1\}^n$ satisfying:
+$$H_\infty(X) \ge k$$
+and for a uniform seed $S \sim U_d$ independent of $X$, we have:
+$$\operatorname{SD}\big((S, \operatorname{Ext}(S, X)); (S, U_\ell)\big) \le \varepsilon$$
+Written compactly:
+$$\boxed{(S, \operatorname{Ext}(S, X)) \approx_\varepsilon (S, U_\ell)}$$
+where $U_\ell$ is uniformly distributed over $\{0,1\}^\ell$ and independent of $S$.
+
+![[CR_UNICO_strong_extractor_worlds.svg|640]]
+
+> [!info]- Weak vs. strong extractor requirement
+> The key difference is whether the public seed $S$ is included in the joint distribution:
+> - **Weak (output-only) requirement:**
+> $$\operatorname{Ext}(S, X) \approx_\varepsilon U_\ell$$
+> - **Strong requirement:**
+> $$(S, \operatorname{Ext}(S, X)) \approx_\varepsilon (S, U_\ell)$$
+> The strong requirement additionally guarantees that the output remains close to uniform *even given $S$* (ruling out trivial constructions like $\operatorname{Ext}(S, X) = S$).
+
+> [!example]- Optimal distinguisher against the trivial extractor $\operatorname{Ext}(S, X) = S$
+> For $d = \ell = 1$ and $\operatorname{Ext}(S, X) = S$, compare the Real World $(S, S)$ and the Ideal World $(S, U_1)$:
+>
+> | Outcome $(s, y)$ | Real: $(S, S)$ | Ideal: $(S, U_1)$ |
+> | --- | --- | --- |
+> | $(0, 0)$ | $1/2$ | $1/4$ |
+> | $(0, 1)$ | $0$ | $1/4$ |
+> | $(1, 0)$ | $0$ | $1/4$ |
+> | $(1, 1)$ | $1/2$ | $1/4$ |
+>
+> Computing the statistical distance gives $\operatorname{SD}\big((S, S); (S, U_1)\big) = \frac{1}{2}\big(\frac{1}{4} + \frac{1}{4} + \frac{1}{4} + \frac{1}{4}\big) = \frac{1}{2}$.
+> Defining $\mathcal{A}(s, y) = 1$ if $s = y$ and $0$ otherwise achieves this exact bound:
+>
+> ![[CR_UNICO_strong_ext_adversary_example.svg|600]]
+
+### Leftover Hash Lemma (LHL)
+To build a concrete strong seeded extractor, we reuse the same **pairwise-independent hash families** introduced for statistical MACs, replacing the secret MAC key $K$ with the public random seed $S$.
+
+![[CR_UNICO_hash_mac_vs_extractor.svg|600]]
+
+Let:
+$$\mathcal H = \{h_s : \{0,1\}^n \rightarrow \{0,1\}^{\ell}\}_{s \in \{0,1\}^d}$$
+be a pairwise-independent hash family.
+The **Leftover Hash Lemma (LHL)** states that defining:
+$$\operatorname{Ext}(s, x) = h_s(x)$$
+yields a **$(k, \varepsilon)$-strong seeded extractor** whenever:
+$$\boxed{k \ge \ell + 2\log_2\left(\frac{1}{\varepsilon}\right) - 2}$$
+Equivalently, solving for the maximum extractable output length $\ell$:
+$$\boxed{\ell \le k - 2\log_2\left(\frac{1}{\varepsilon}\right) + 2}$$
+
+> [!info]- Understanding the parameters $k$, $\ell$, $\varepsilon$, and entropy loss
+> Here $k$ is the source's input min-entropy, $\varepsilon$ is the target statistical error, and $\ell$ is the length of the extracted near-uniform output.
+> Making $\varepsilon$ **smaller** (demanding stronger closeness to uniform) increases the **entropy loss** $2\log_2(1/\varepsilon) - 2$, which **decreases** the number of extractable bits $\ell$:
+>
+> ![[CR_UNICO_lhl_entropy_loss.svg|600]]
+>
+> In short, the entropy loss is the portion of $X$'s min-entropy spent to guarantee statistical closeness $\varepsilon$ rather than extracted into $\ell$.
+
+#### Collision Probability
+Directly bounding the statistical distance $\operatorname{SD}\big((S, h_S(X)); (S, U_\ell)\big)$ in the LHL proof is cumbersome because of the absolute values in the sum.
+Instead, we introduce **collision probability** as an intermediate tool that is easier to compute and then converts into a bound on $\operatorname{SD}$.
+
+Let $X$ be a discrete random variable over $\mathcal{X}$, and let $X'$ be an independent, identically distributed copy of $X$.
+The **collision probability** of $X$ is defined as:
+$$\boxed{\operatorname{Col}(X) = \Pr[X = X']}$$
+Equivalently, summing over all $x \in \mathcal{X}$:
+$$\boxed{\operatorname{Col}(X) = \sum_{x \in \mathcal X} \Pr[X = x]^2}$$
+We can square each probability because $X$ and $X'$ are independent and identically distributed:
+$$\begin{aligned} \Pr[X = x \land X' = x] &= \Pr[X = x]\Pr[X' = x]\\ &= \Pr[X = x]^2 \end{aligned}$$
+
+![[CR_UNICO_collision_probability_coin.svg|640]]
+

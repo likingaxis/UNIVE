@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 248" role="img" aria-labelledby="bi-title bi-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="bi-title">Bad Construction Y = S vs. Ideal Objective Y ~ U_3 Independent of S</title>
+  <desc id="bi-desc">Left panel: under the bad construction Y = S, revealing public seed 101 makes output 101 completely predictable. Right panel: under the ideal objective Y ~ U_3 with Y independent of S, revealing public seed 101 leaves output unpredictable (???) with Pr[Y = y | S = 101] = 1/8 for every 3-bit string y.</desc>
+  <defs>
+    <marker id="bi-arrow-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+    <marker id="bi-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="738" height="246" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Scope brackets -->
+  <path d="M28 38 V24 H76" fill="none" stroke="#e05a6d" stroke-width="1.5"/>
+  <path d="M306 24 H354 V38" fill="none" stroke="#e05a6d" stroke-width="1.5"/>
+  <text x="191" y="28" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1" fill="#9f1239">
+    BAD CONSTRUCTION: <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> ✕
+  </text>
+
+  <path d="M386 38 V24 H432" fill="none" stroke="#2a9d8f" stroke-width="1.5"/>
+  <path d="M666 24 H712 V38" fill="none" stroke="#2a9d8f" stroke-width="1.5"/>
+  <text x="549" y="28" text-anchor="middle" font-size="10.2" font-weight="700" letter-spacing="1" fill="#115e59">
+    IDEAL: <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan> ~ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="8">3</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan> ⊥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> ✓
+  </text>
+
+  <line x1="370" y1="46" x2="370" y2="226" stroke="#e7e2d9" stroke-width="1.2"/>
+
+  <!-- Left: Bad construction -->
+  <text x="191" y="64" text-anchor="middle" font-size="11.5" fill="#57534e">Public seed</text>
+  <rect x="145" y="72" width="92" height="34" rx="8" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.5"/>
+  <text x="191" y="95" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="3" fill="#1f1d1a">101</text>
+
+  <path d="M191 106 V132" fill="none" stroke="#e05a6d" stroke-width="2" marker-end="url(#bi-arrow-rose)"/>
+
+  <text x="191" y="149" text-anchor="middle" font-size="11.5" fill="#57534e">Output <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan></text>
+  <rect x="145" y="156" width="92" height="34" rx="8" fill="#fbecee" stroke="#e05a6d" stroke-width="1.6"/>
+  <text x="191" y="179" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="3" fill="#9f1239">101</text>
+
+  <rect x="38" y="202" width="306" height="28" rx="6" fill="#fbecee"/>
+  <rect x="38" y="202" width="3.5" height="28" rx="1.75" fill="#e05a6d"/>
+  <text x="192" y="220" text-anchor="middle" font-size="11.8" font-weight="700" fill="#9f1239">
+    Completely predictable once <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> is public
+  </text>
+
+  <!-- Right: Ideal objective -->
+  <text x="549" y="64" text-anchor="middle" font-size="11.5" fill="#57534e">Public seed</text>
+  <rect x="503" y="72" width="92" height="34" rx="8" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.5"/>
+  <text x="549" y="95" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="3" fill="#1f1d1a">101</text>
+
+  <path d="M549 106 V132" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#bi-arrow-teal)"/>
+
+  <text x="549" y="149" text-anchor="middle" font-size="11.5" fill="#57534e">Output <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan></text>
+  <rect x="503" y="156" width="92" height="34" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="549" y="179" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="3" fill="#115e59">???</text>
+
+  <rect x="396" y="202" width="306" height="28" rx="6" fill="#e6f4f1"/>
+  <rect x="396" y="202" width="3.5" height="28" rx="1.75" fill="#2a9d8f"/>
+  <text x="550" y="220" text-anchor="middle" font-size="11.8" font-weight="700" fill="#115e59">
+    Still uniform: Pr[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> | <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> = 101] = 1/8
+  </text>
+</svg>
