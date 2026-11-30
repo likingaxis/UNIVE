@@ -38,3 +38,6 @@ the leader never cancel in his log, he start to delete the replica log
 the leader elected needs to have all the entries that are committed
 an entry can also be not committed, in this way it can be deleted effectively
 we modify two part of the algorithm to do that
+
+
+On 2:00 the professor said how he expect a good answer for the exam question about the algorithm
