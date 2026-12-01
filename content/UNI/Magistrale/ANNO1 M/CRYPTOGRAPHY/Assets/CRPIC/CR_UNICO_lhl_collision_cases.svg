@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 240" role="img" aria-labelledby="lcc-title lcc-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="lcc-title">Splitting the Hash Collision Event into Two Disjoint Cases</title>
+  <desc id="lcc-desc">The hash collision event h_S(X) = h_S(X') splits into two disjoint cases: Case 1 (X = X', identical inputs), which always collides and has probability at most Col(X) &lt;= 2^-k by min-entropy; and Case 2 (X != X', distinct inputs), which collides with probability at most 2^-l by pairwise independence of the hash family.</desc>
+  <defs>
+    <marker id="lcc-arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#c98a0b"/>
+    </marker>
+    <marker id="lcc-arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="738" height="238" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top event node -->
+  <rect x="220" y="20" width="300" height="50" rx="10" fill="#f1efe9" stroke="#8a847b" stroke-width="1.5"/>
+  <text x="370" y="41" text-anchor="middle" font-size="11.2" font-weight="700" letter-spacing="0.8" fill="#57534e">HASH COLLISION EVENT</text>
+  <text x="370" y="60" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f1d1a">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="10" font-style="italic">S</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="10" font-style="italic">S</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>′)
+  </text>
+
+  <!-- Split connectors -->
+  <path d="M370 70 V92 H190 V108" fill="none" stroke="#c98a0b" stroke-width="1.8" marker-end="url(#lcc-arrow-amber)"/>
+  <path d="M370 70 V92 H550 V108" fill="none" stroke="#4338ca" stroke-width="1.8" marker-end="url(#lcc-arrow-indigo)"/>
+  <rect x="330" y="81" width="80" height="20" rx="10" fill="#fcfbf8" stroke="#d6d0c4" stroke-width="1"/>
+  <text x="370" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#78716c">DISJOINT</text>
+
+  <!-- Case 1 -->
+  <rect x="34" y="114" width="312" height="104" rx="10" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.5"/>
+  <text x="190" y="135" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#92600a">CASE 1 · IDENTICAL INPUTS</text>
+  <text x="190" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#92600a">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>′
+  </text>
+  <text x="190" y="182" text-anchor="middle" font-size="11.5" fill="#78510a">Deterministic <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="8.5" font-style="italic">S</tspan> always gives equal outputs (Pr = 1)</text>
+  <text x="190" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92600a">
+    Bound:  Pr[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>′] = Col(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>) ≤ 2<tspan baseline-shift="super" font-size="8.5">−k</tspan>
+  </text>
+
+  <!-- Case 2 -->
+  <rect x="394" y="114" width="312" height="104" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="550" y="135" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#312e81">CASE 2 · DISTINCT INPUTS</text>
+  <text x="550" y="160" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan> ≠ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>′
+  </text>
+  <text x="550" y="182" text-anchor="middle" font-size="11.5" fill="#4338ca">True hash collision controlled by pairwise independence</text>
+  <text x="550" y="203" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">
+    Bound:  Pr[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="8.5" font-style="italic">S</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="8.5" font-style="italic">S</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>′) ∧ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan> ≠ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan>′] ≤ 2<tspan baseline-shift="super" font-size="8.5">−ℓ</tspan>
+  </text>
+</svg>

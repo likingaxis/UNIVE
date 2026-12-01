@@ -637,6 +637,10 @@ and that the source has at least $k$ bits of min-entropy:
 $$H_\infty(X) \ge k$$
 We do not want to simply output $S$ itself; rather, $S$ acts as a short catalyst to distill more randomness from $X$ (ideally $\ell > d$), and we require the seed to be **public** (visible to the adversary).
 
+Naturally, the parameters satisfy:
+$$n \ge k > \ell \qquad (\text{and in particular } n > \ell)$$
+Intuitively, if a source has min-entropy at least $k$, we can only extract fewer than $k$ bits to ensure that the output is close to uniformly distributed.
+
 > [!warning]- Hidden seed vs. public seed
 > Saying that the seed is **public** does not merely mean its distribution is known; it means the **actual sampled value** $s$ is revealed to the adversary.
 > With a **hidden** seed, the adversary knows only the uniform distribution $U_d$ (guessing probability $2^{-d}$, e.g., $12.5\%$ for $d = 3$); with a **public** seed, the adversary sees the exact sampled string $s$ ($100\%$ known).
@@ -754,3 +758,142 @@ $$\begin{aligned} \Pr[X = x \land X' = x] &= \Pr[X = x]\Pr[X' = x]\\ &= \Pr[X = 
 
 ![[CR_UNICO_collision_probability_coin.svg|640]]
 
+##### Min-Entropy Bound on Collision Probability
+For every discrete random variable $X$ over $\mathcal{X}$, if $H_\infty(X) \ge k$, then:
+$$\boxed{\operatorname{Col}(X) \le 2^{-k}}$$
+To prove this general property, we use the equivalent definition of min-entropy:
+$$\forall x \in \mathcal{X}, \qquad \Pr[X = x] \le 2^{-k}$$
+Expanding the collision probability and bounding the second factor by $2^{-k}$:
+$$\begin{aligned} \operatorname{Col}(X) &= \sum_{x \in \mathcal{X}} \underbrace{\Pr[X = x]}_{\text{first factor}} \underbrace{\Pr[X = x]}_{\le\, 2^{-k}} \\ &\le \sum_{x \in \mathcal{X}} \Pr[X = x] \cdot 2^{-k} \\ &= 2^{-k} \sum_{x \in \mathcal{X}} \Pr[X = x] \\ &= 2^{-k} \cdot 1 = 2^{-k} \end{aligned}$$
+Since $2^{-k}$ is a constant, we pull it out of the sum, and the remaining probabilities sum to $1$.
+This gives an immediate upper bound on collision probability directly from the source's min-entropy, without having to compute individual outcome probabilities.
+
+##### Auxiliary Collision-Probability Lemma
+Recall that we want to bound the statistical distance $\operatorname{SD}$ without computing the exact probability of every possible extractor output.
+Collision probability lets us bridge that gap.
+
+Let $Y$ be a random variable over a finite domain $\mathcal{Y}$, and let $U_{\mathcal{Y}}$ be uniformly distributed over $\mathcal{Y}$.
+If:
+$$\boxed{\operatorname{Col}(Y) \le \frac{1 + 4\varepsilon^2}{|\mathcal{Y}|}}$$
+then:
+$$\boxed{\operatorname{SD}(Y; U_{\mathcal{Y}}) \le \varepsilon}$$
+
+Notice that this is a **sufficient condition**, not a necessary one: if the inequality holds, then $\operatorname{SD}(Y; U_{\mathcal{Y}}) \le \varepsilon$ is guaranteed; if it fails, we cannot conclude anything from this lemma alone.
+
+**Proof.**
+Since $\operatorname{Col}(U_{\mathcal{Y}}) = \frac{1}{|\mathcal{Y}|}$, we can also read the hypothesis as:
+$$\operatorname{Col}(Y) \le \operatorname{Col}(U_{\mathcal{Y}})(1 + 4\varepsilon^2)$$
+Our goal is to rewrite $\operatorname{SD}(Y; U_{\mathcal{Y}})$ using the **Cauchy–Schwarz inequality** so that $\operatorname{Col}(Y)$ appears and we can plug in the hypothesis.
+
+> [!info]- Cauchy–Schwarz inequality explained
+> Given two real vectors $\mathbf{a} = (a_1, \dots, a_N)$ and $\mathbf{b} = (b_1, \dots, b_N)$, the Cauchy–Schwarz inequality states:
+> $$\boxed{|\langle \mathbf{a}, \mathbf{b} \rangle| \le \|\mathbf{a}\| \cdot \|\mathbf{b}\|}$$
+> Expanding the scalar (dot) product and Euclidean norms gives:
+> $$\left|\sum_{i=1}^{N} a_i b_i\right| \le \sqrt{\sum_{i=1}^{N} a_i^2}\,\sqrt{\sum_{i=1}^{N} b_i^2}$$
+
+Start from the definition of statistical distance to uniform:
+$$\operatorname{SD}(Y; U_{\mathcal{Y}}) = \frac{1}{2} \sum_{y \in \mathcal{Y}} \left|\Pr[Y = y] - \frac{1}{|\mathcal{Y}|}\right|$$
+Introduce the deviation variable:
+$$q_y = \Pr[Y = y] - \frac{1}{|\mathcal{Y}|}$$
+so that:
+$$\operatorname{SD}(Y; U_{\mathcal{Y}}) = \frac{1}{2} \sum_{y \in \mathcal{Y}} |q_y|$$
+Next, introduce the sign variable:
+$$s_y = \begin{cases} +1 & \text{if } q_y \ge 0 \\ -1 & \text{if } q_y < 0 \end{cases}$$
+For every $y \in \mathcal{Y}$, multiplying by $s_y$ reproduces the absolute value:
+$$\boxed{q_y s_y = |q_y|}$$
+This lets us rewrite $\operatorname{SD}(Y; U_{\mathcal{Y}})$ as a scalar product:
+$$\begin{aligned} \operatorname{SD}(Y; U_{\mathcal{Y}}) &= \frac{1}{2} \sum_{y \in \mathcal{Y}} |q_y| \\ &= \frac{1}{2} \sum_{y \in \mathcal{Y}} q_y s_y \\ &= \frac{1}{2} \langle \mathbf{q}, \mathbf{s} \rangle \end{aligned}$$
+Applying Cauchy–Schwarz ($\langle \mathbf{q}, \mathbf{s} \rangle \le \|\mathbf{q}\| \cdot \|\mathbf{s}\|$) yields:
+$$\boxed{\operatorname{SD}(Y; U_{\mathcal{Y}}) \le \frac{1}{2} \sqrt{\sum_{y \in \mathcal{Y}} q_y^2}\,\sqrt{\sum_{y \in \mathcal{Y}} s_y^2}}$$
+
+Let $p_y = \Pr[Y = y]$ and $N = |\mathcal{Y}|$.
+For the second radical, every $s_y \in \{+1, -1\}$ satisfies $s_y^2 = 1$, so $\sum_{y \in \mathcal{Y}} s_y^2 = N$ and $\sqrt{\sum_{y \in \mathcal{Y}} s_y^2} = \sqrt{N}$.
+For the first radical, expand $q_y^2 = \left(p_y - \frac{1}{N}\right)^2 = p_y^2 - \frac{2 p_y}{N} + \frac{1}{N^2}$ and sum over all $y \in \mathcal{Y}$:
+$$\sum_{y \in \mathcal{Y}} q_y^2 = \underbrace{\sum_{y \in \mathcal{Y}} p_y^2}_{\operatorname{Col}(Y)} - \underbrace{\frac{2}{N} \sum_{y \in \mathcal{Y}} p_y}_{2/N} + \underbrace{\sum_{y \in \mathcal{Y}} \frac{1}{N^2}}_{1/N}$$
+Combining the three terms gives:
+$$\boxed{\sum_{y \in \mathcal{Y}} q_y^2 = \operatorname{Col}(Y) - \frac{1}{N}}$$
+Substituting both sums back into our Cauchy–Schwarz bound:
+$$\operatorname{SD}(Y; U_{\mathcal{Y}}) \le \frac{1}{2}\sqrt{N\left(\operatorname{Col}(Y) - \frac{1}{N}\right)}$$
+Finally, plug in the hypothesis $\operatorname{Col}(Y) \le \frac{1 + 4\varepsilon^2}{N}$:
+$$\begin{aligned} \operatorname{SD}(Y; U_{\mathcal{Y}}) &\le \frac{1}{2}\sqrt{N\left(\operatorname{Col}(Y) - \frac{1}{N}\right)} \\ &\le \frac{1}{2}\sqrt{N\left(\frac{1 + 4\varepsilon^2}{N} - \frac{1}{N}\right)} \\ &= \frac{1}{2}\sqrt{4\varepsilon^2} \\ &= \varepsilon \end{aligned}$$
+Therefore:
+$$\boxed{\operatorname{SD}(Y; U_{\mathcal{Y}}) \le \varepsilon} \quad \square$$
+
+#### Proof of the Leftover Hash Lemma
+To prove that $\operatorname{Ext}(s, x) = h_s(x)$ is a strong seeded extractor, we combine three ingredients: the **min-entropy bound on collision probability**, **pairwise independence** of $\mathcal{H}$, and the **Auxiliary Collision-Probability Lemma**.
+
+![[CR_UNICO_lhl_proof_skeleton.svg|680]]
+
+**Hypotheses.**
+Let $\mathcal{H} = \{h_s : \{0,1\}^n \to \{0,1\}^\ell\}_{s \in \{0,1\}^d}$ be a pairwise-independent hash family.
+We assume:
+$$H_\infty(X) \ge k, \qquad S \sim U_d, \qquad S \perp X, \qquad k \ge \ell + 2\log_2\!\left(\frac{1}{\varepsilon}\right) - 2$$
+We want to prove that $\operatorname{Ext}(s, x) = h_s(x)$ is a $(k, \varepsilon)$-strong seeded extractor, i.e.:
+$$\operatorname{SD}\big((S, h_S(X)); (S, U_\ell)\big) \le \varepsilon$$
+
+**Proof.**
+**1. Define the joint distribution.**
+Let:
+$$Y = (S, h_S(X)) \in \mathcal{Y} = \{0,1\}^d \times \{0,1\}^\ell$$
+Its domain has size:
+$$\boxed{|\mathcal{Y}| = 2^{d+\ell}}$$
+Note that the ideal joint distribution $(S, U_\ell)$ is simply the uniform distribution $U_{\mathcal{Y}}$ over $\mathcal{Y}$.
+To compute $\operatorname{Col}(Y)$, introduce an independent, identically distributed copy:
+$$Y' = (S', h_{S'}(X'))$$
+Here $(S', X')$ has the same distribution as $(S, X)$ and is independent of $(S, X)$ (with $S, S' \sim U_d$ independent of $X, X'$).
+
+**2. Factor out the seed collision.**
+By definition of collision probability:
+$$\begin{aligned} \operatorname{Col}(Y) &= \Pr[Y = Y'] \\ &= \Pr[S = S' \land h_S(X) = h_{S'}(X')] \\ &= \Pr[S = S'] \cdot \Pr[h_S(X) = h_{S'}(X') \mid S = S'] \end{aligned}$$
+For the first factor, since $S$ and $S'$ are independent and uniform over $\{0,1\}^d$:
+$$\Pr[S = S'] = \sum_{s \in \{0,1\}^d} \Pr[S = s]\Pr[S' = s] = 2^d \cdot 2^{-2d} = 2^{-d}$$
+Conditioned on $S = S'$, both hashes use the same seed $S$ (independent of $X, X'$), so:
+$$\boxed{\operatorname{Col}(Y) = 2^{-d} \Pr[h_S(X) = h_S(X')]}$$
+
+**3. Split the hash collision into two disjoint cases.**
+
+![[CR_UNICO_lhl_collision_cases.svg|640]]
+
+By the law of total probability over the disjoint events $X = X'$ and $X \neq X'$:
+$$\begin{aligned} \Pr[h_S(X) = h_S(X')] &= \Pr[h_S(X) = h_S(X') \land X = X'] \\ &\quad + \Pr[h_S(X) = h_S(X') \land X \neq X'] \end{aligned}$$
+
+- **Case 1 ($X = X'$ — identical inputs):**
+  Whenever $X = X'$, the deterministic function $h_S$ always produces the same output, so $\Pr[h_S(X) = h_S(X') \mid X = X'] = 1$.
+  Using the min-entropy bound $\operatorname{Col}(X) \le 2^{-k}$ from $H_\infty(X) \ge k$:
+  $$\Pr[h_S(X) = h_S(X') \land X = X'] = \Pr[X = X'] \cdot 1 = \operatorname{Col}(X) \le 2^{-k}$$
+
+- **Case 2 ($X \neq X'$ — distinct inputs):**
+  When $x \neq x'$, the outputs match only if the hash function $h_S$ produces a true collision:
+
+  ![[CR_UNICO_lhl_distinct_collision.svg|580]]
+
+  By pairwise independence of $\mathcal{H}$, for any fixed $x \neq x'$ and any $a, b \in \{0,1\}^\ell$:
+  $$\Pr_S[h_S(x) = a \land h_S(x') = b] = \frac{1}{2^{2\ell}}$$
+  Setting $a = b = z$ and summing over all $2^\ell$ possible output values $z \in \{0,1\}^\ell$:
+  $$\Pr_S[h_S(x) = h_S(x')] = \sum_{z \in \{0,1\}^\ell} \Pr_S[h_S(x) = z \land h_S(x') = z] = \sum_{z \in \{0,1\}^\ell} \frac{1}{2^{2\ell}} = 2^\ell \cdot 2^{-2\ell} = 2^{-\ell}$$
+  Since $S \perp (X, X')$, this holds for every pair $x \neq x'$, and multiplying by $\Pr[X \neq X'] \le 1$ turns the equality into an upper bound for the joint event:
+  $$\Pr[h_S(X) = h_S(X') \land X \neq X'] = \underbrace{\Pr[X \neq X']}_{\le\, 1} \cdot \underbrace{\Pr[h_S(X) = h_S(X') \mid X \neq X']}_{=\, 2^{-\ell}} \le 2^{-\ell}$$
+
+**4. Combine the two cases and factorize.**
+Adding Cases 1 and 2 into $\operatorname{Col}(Y) = 2^{-d}\Pr[h_S(X) = h_S(X')]$ gives:
+$$\boxed{\operatorname{Col}(Y) \le 2^{-d}(2^{-k} + 2^{-\ell})}$$
+To match the Auxiliary Lemma's requirement $\operatorname{Col}(Y) \le \frac{1 + 4\varepsilon^2}{|\mathcal{Y}|}$, factor out $2^{-\ell}$:
+$$\begin{aligned} 2^{-k} + 2^{-\ell} &= 2^{-\ell}\left(\frac{2^{-k}}{2^{-\ell}} + 1\right) \\ &= 2^{-\ell}(2^{\ell - k} + 1) \end{aligned}$$
+Therefore:
+$$\boxed{\operatorname{Col}(Y) \le \frac{1 + \textcolor{#4338ca}{2^{\ell - k}}}{2^{d+\ell}}}$$
+Comparing with $\frac{1 + \textcolor{#2a9d8f}{4\varepsilon^2}}{2^{d+\ell}}$, it suffices to show:
+$$\boxed{\textcolor{#4338ca}{2^{\ell - k}} \le \textcolor{#2a9d8f}{4\varepsilon^2}}$$
+
+**5. Exploit the LHL hypothesis.**
+From the hypothesis $k \ge \ell + 2\log_2(1/\varepsilon) - 2$, isolate $\ell - k$:
+$$\begin{aligned} \ell - k &\le 2 - 2\log_2\!\left(\frac{1}{\varepsilon}\right) \\ &= 2 + 2\log_2(\varepsilon) \\ &= \log_2(4\varepsilon^2) \end{aligned}$$
+Exponentiating both sides in base $2$:
+$$\begin{aligned} 2^{\ell - k} &\le 2^{\log_2(4\varepsilon^2)} \\ &= 4\varepsilon^2 \end{aligned}$$
+Therefore:
+$$\boxed{2^{\ell - k} \le 4\varepsilon^2}$$
+
+**6. Apply the Auxiliary Collision-Probability Lemma.**
+Substituting $2^{\ell - k} \le 4\varepsilon^2$ back into our bound on $\operatorname{Col}(Y)$:
+$$\begin{aligned} \operatorname{Col}(Y) &\le \frac{1 + 2^{\ell - k}}{2^{d+\ell}} \\ &\le \frac{1 + 4\varepsilon^2}{2^{d+\ell}} \\ &= \frac{1 + 4\varepsilon^2}{|\mathcal{Y}|} \end{aligned}$$
+By the Auxiliary Collision-Probability Lemma applied to $Y = (S, h_S(X))$ and $U_{\mathcal{Y}} = (S, U_\ell)$:
+$$\boxed{\operatorname{SD}\big((S, h_S(X)); (S, U_\ell)\big) \le \varepsilon} \quad \square$$

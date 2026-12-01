@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 236" role="img" aria-labelledby="ldc-title ldc-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="ldc-title">Distinct Inputs Under the Same Hash: Collision vs. No Collision</title>
+  <desc id="ldc-desc">Two panels for distinct inputs x and x' evaluated under the same hash function h_s. Left (Collision): both x and x' map to 010 (occurs with probability 2^-l over uniform seed S). Right (No collision): x maps to 010 and x' maps to 101.</desc>
+  <defs>
+    <marker id="ldc-arrow-stone" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#78716c"/>
+    </marker>
+    <marker id="ldc-arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="678" height="234" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Center divider -->
+  <line x1="340" y1="24" x2="340" y2="212" stroke="#e7e2d9" stroke-width="1.3"/>
+
+  <!-- ==================== LEFT: COLLISION ==================== -->
+  <text x="170" y="30" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#115e59">
+    COLLISION (Pr = 2<tspan baseline-shift="super" font-size="8">−ℓ</tspan>)
+  </text>
+
+  <path d="M104 82 V102" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ldc-arrow-stone)"/>
+  <path d="M236 82 V102" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ldc-arrow-stone)"/>
+  <path d="M104 146 V168" fill="none" stroke="#2a9d8f" stroke-width="1.8" marker-end="url(#ldc-arrow-teal)"/>
+  <path d="M236 146 V168" fill="none" stroke="#2a9d8f" stroke-width="1.8" marker-end="url(#ldc-arrow-teal)"/>
+
+  <rect x="54" y="46" width="100" height="36" rx="8" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.3"/>
+  <text x="104" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="#1f1d1a" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</text>
+
+  <rect x="186" y="46" width="100" height="36" rx="8" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.3"/>
+  <text x="236" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="#1f1d1a" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x′</text>
+
+  <text x="170" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#78716c">≠</text>
+
+  <rect x="54" y="108" width="232" height="38" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="170" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">
+    Same hash <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">s</tspan>
+  </text>
+
+  <rect x="54" y="174" width="100" height="38" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="104" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59" font-family="'Consolas', monospace">010</text>
+
+  <rect x="186" y="174" width="100" height="38" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="236" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59" font-family="'Consolas', monospace">010</text>
+
+  <text x="170" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">=</text>
+
+  <!-- ==================== RIGHT: NO COLLISION ==================== -->
+  <text x="510" y="30" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#57534e">
+    NO COLLISION
+  </text>
+
+  <path d="M444 82 V102" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ldc-arrow-stone)"/>
+  <path d="M576 82 V102" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ldc-arrow-stone)"/>
+  <path d="M444 146 V168" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ldc-arrow-stone)"/>
+  <path d="M576 146 V168" fill="none" stroke="#78716c" stroke-width="1.6" marker-end="url(#ldc-arrow-stone)"/>
+
+  <rect x="394" y="46" width="100" height="36" rx="8" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.3"/>
+  <text x="444" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="#1f1d1a" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</text>
+
+  <rect x="526" y="46" width="100" height="36" rx="8" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.3"/>
+  <text x="576" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="#1f1d1a" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x′</text>
+
+  <text x="510" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#78716c">≠</text>
+
+  <rect x="394" y="108" width="232" height="38" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="510" y="132" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">
+    Same hash <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan><tspan baseline-shift="sub" font-size="9" font-style="italic">s</tspan>
+  </text>
+
+  <rect x="394" y="174" width="100" height="38" rx="8" fill="#f1efe9" stroke="#8a847b" stroke-width="1.4"/>
+  <text x="444" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#57534e" font-family="'Consolas', monospace">010</text>
+
+  <rect x="526" y="174" width="100" height="38" rx="8" fill="#f1efe9" stroke="#8a847b" stroke-width="1.4"/>
+  <text x="576" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#57534e" font-family="'Consolas', monospace">101</text>
+
+  <text x="510" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#78716c">≠</text>
+</svg>
