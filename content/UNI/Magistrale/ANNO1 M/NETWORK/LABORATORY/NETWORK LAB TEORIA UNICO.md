@@ -64,3 +64,32 @@ L'assegnazione segue la procedura **DORA** (*Discover, Offer, Request, Acknowled
 
 Un'ulteriore caratteristica da ricordare è il **Lease Time**: un indirizzo IP non viene mai assegnato in modo permanente, ma per un intervallo di tempo limitato.
 Il client può rinnovare il lease prima della scadenza per evitare di cambiare indirizzo.
+
+## OSPF (Open Shortest Path First)
+Protocollo di routing dinamico introdotto per superare i tre limiti principali dello static routing:
+- **Scalabilità:** apprendimento automatico delle rotte senza configurazione manuale su ogni router.
+- **Reliability (affidabilità):** rilevamento automatico dei guasti e ricalcolo dei percorsi ridondanti.
+- **Heterogeneity (eterogeneità):** interoperabilità tra router di produttori e sistemi operativi diversi tramite uno standard comune.
+
+OSPF presenta quattro caratteristiche chiave:
+- **IGP (*Interior Gateway Protocol*):** opera all'interno di un singolo **Autonomous System (AS)**, cioè un insieme di reti e router gestiti da un'unica autorità amministrativa.
+- **Link-State:** ogni router mantiene la mappa esatta e identica di tutti i nodi, dei collegamenti e dei relativi costi all'interno della propria area (salvata nell'**LSDB**).
+- **Shortest Path First:** applica l'algoritmo di **Dijkstra** per dare priorità ai percorsi con costo totale minimo.
+- **Dynamic:** le rotte si aggiornano automaticamente quando cambia la topologia della rete.
+
+### Funzionamento in cinque fasi
+1. **Scoperta dei vicini (*Hello packets*):** i router inviano periodicamente pacchetti *Hello* (in multicast `224.0.0.5`, spesso descritti in laboratorio come annunci verso tutti i vicini sul link) per verificare quali router OSPF sono attivi; questa fase gira in loop continuo, mentre gli aggiornamenti topologici successivi sono *event-driven*.
+2. **Scambio degli LSA (*Link-State Advertisements*):** ogni router propaga nella propria area tramite **flooding** il proprio Router ID, i vicini scoperti e le metriche/costi dei propri link connessi.
+3. **Costruzione dell'LSDB (*Link-State Database*):** database locale di ogni router che raccoglie tutti gli **LSA** ricevuti, rappresentando la mappa topologica completa **della propria area** (identica per tutti i router della stessa area).
+4. **Calcolo SPF (Dijkstra):** sull'LSDB visto come grafo pesato viene eseguito l'algoritmo di Dijkstra per ricavare i cammini a costo minimo verso ogni destinazione.
+5. **Popolamento della Routing Table:** i percorsi ottimali calcolati vengono installati nella routing table locale del router.
+
+> [!info] Flooding selettivo degli LSA
+> La propagazione tramite **flooding** riguarda gli **LSA** (annunci di stato dei link) attraverso l'intera area, mentre i pacchetti *Hello* restano confinati ai singoli link tra router direttamente adiacenti.
+
+OSPF non si limita a comunicare ai router quali destinazioni sono raggiungibili: **distribuisce informazioni sulla topologia affinché ogni router possa calcolare autonomamente i propri percorsi.**
+
+### Control Plane vs Data Plane
+Quando si analizza una rete è fondamentale separare il livello decisionale da quello di inoltro dei pacchetti:
+
+![[net-lab-control-vs-data-plane.svg|640]]
