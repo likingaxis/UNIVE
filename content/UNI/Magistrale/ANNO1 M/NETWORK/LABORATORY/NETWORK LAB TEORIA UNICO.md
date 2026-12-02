@@ -93,3 +93,29 @@ OSPF non si limita a comunicare ai router quali destinazioni sono raggiungibili:
 Quando si analizza una rete è fondamentale separare il livello decisionale da quello di inoltro dei pacchetti:
 
 ![[net-lab-control-vs-data-plane.svg|640]]
+
+### Quagga (`ospfd` + `zebra`)
+Implementazione reale di OSPF su Linux basata sulla cooperazione tra due demoni principali:
+- `ospfd`: implementa il protocollo OSPF (pacchetti *Hello*, scambio LSA, costruzione dell'LSDB e calcolo SPF con Dijkstra).
+- `zebra`: fa da intermediario tra `ospfd` e il **kernel Linux**, aggiornando la routing table di sistema usata per il packet forwarding.
+
+![[net-lab-quagga-architecture.svg|540]]
+
+### Stati di un'adiacenza OSPF
+Prima di raggiungere la sincronizzazione completa (`Full`), due router OSPF adiacenti attraversano sette stati progressivi:
+
+![[net-lab-ospf-neighbor-states.svg|580]]
+
+### Tipi di LSA e ruolo di DR / BDR
+In laboratorio vengono analizzati due tipi principali di **LSA** (*Link-State Advertisement*), che insieme descrivono l'intera topologia dell'area:
+- **LSA Type 1 (*Router LSA*):** generato da ogni router; descrive i collegamenti del router e i relativi costi.
+- **LSA Type 2 (*Network LSA*):** descrive un segmento di transito condiviso (multi-accesso), la sua subnet mask e i router OSPF collegati.
+  Viene generato dal **Designated Router (DR)** eletto sul segmento, affiancato da un **Backup Designated Router (BDR)** pronto a subentrare in caso di guasto, evitando che tutti i router debbano formare una *full mesh* di adiacenze tra loro.
+
+![[net-lab-ospf-dr-bdr.svg|640]]
+
+### Transit Network vs Stub Network
+- **Transit network (*rete di transito*):** sottorete che può essere attraversata dal traffico per raggiungere altre destinazioni (collega più router).
+- **Stub network (*rete terminale*):** sottorete terminale (ad esempio una LAN collegata a un solo router) che non porta ad altre reti oltre sé stessa.
+
+![[net-lab-transit-vs-stub.svg|640]]

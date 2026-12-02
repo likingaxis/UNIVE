@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 446" role="img" aria-labelledby="states-title states-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="states-title">Stati di un'adiacenza OSPF</title>
+  <desc id="states-desc">Sequenza dei sette stati di un vicino OSPF: Down, Init, 2-Way, ExStart, Exchange, Loading e Full.</desc>
+
+  <defs>
+    <marker id="st-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="598" height="444" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="300" y="28" text-anchor="middle" font-size="15.5" font-weight="700" fill="#0f172a">Stati di un'adiacenza OSPF</text>
+
+  <!-- Step 1: Down -->
+  <rect x="28" y="46" width="544" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
+  <circle cx="54" cy="67" r="12" fill="#64748b"/>
+  <text x="54" y="71" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1</text>
+  <text x="80" y="64" font-size="13" font-weight="700" fill="#0f172a">Down</text>
+  <text x="80" y="80" font-size="11.5" fill="#475569">Nessun pacchetto Hello ricevuto dal vicino</text>
+  <text x="556" y="71" text-anchor="end" font-size="10.5" font-weight="600" fill="#64748b">Iniziale</text>
+
+  <line x1="54" y1="88" x2="54" y2="102" stroke="#64748b" stroke-width="1.4" marker-end="url(#st-arrow)"/>
+
+  <!-- Step 2: Init -->
+  <rect x="28" y="102" width="544" height="42" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <circle cx="54" cy="123" r="12" fill="#3b82f6"/>
+  <text x="54" y="127" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2</text>
+  <text x="80" y="120" font-size="13" font-weight="700" fill="#1e3a8a">Init</text>
+  <text x="80" y="136" font-size="11.5" fill="#334155">Ricezione del primo Hello dal vicino</text>
+  <text x="556" y="127" text-anchor="end" font-size="10.5" font-weight="600" fill="#1e40af">Scoperta</text>
+
+  <line x1="54" y1="144" x2="54" y2="158" stroke="#64748b" stroke-width="1.4" marker-end="url(#st-arrow)"/>
+
+  <!-- Step 3: 2-Way -->
+  <rect x="28" y="158" width="544" height="42" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.4"/>
+  <circle cx="54" cy="179" r="12" fill="#2563eb"/>
+  <text x="54" y="183" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3</text>
+  <text x="80" y="176" font-size="13" font-weight="700" fill="#1e3a8a">2-Way</text>
+  <text x="80" y="192" font-size="11.5" fill="#334155">Comunicazione bidirezionale confermata (elezione DR/BDR se necessaria)</text>
+  <text x="556" y="183" text-anchor="end" font-size="10.5" font-weight="600" fill="#1e40af">Scoperta</text>
+
+  <line x1="54" y1="200" x2="54" y2="214" stroke="#64748b" stroke-width="1.4" marker-end="url(#st-arrow)"/>
+
+  <!-- Step 4: ExStart -->
+  <rect x="28" y="214" width="544" height="42" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+  <circle cx="54" cy="235" r="12" fill="#d97706"/>
+  <text x="54" y="239" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">4</text>
+  <text x="80" y="232" font-size="13" font-weight="700" fill="#92400e">ExStart</text>
+  <text x="80" y="248" font-size="11.5" fill="#334155">Negoziazione dello scambio dei database (ruolo Master/Slave)</text>
+  <text x="556" y="239" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">Sincronizzazione LSDB</text>
+
+  <line x1="54" y1="256" x2="54" y2="270" stroke="#64748b" stroke-width="1.4" marker-end="url(#st-arrow)"/>
+
+  <!-- Step 5: Exchange -->
+  <rect x="28" y="270" width="544" height="42" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+  <circle cx="54" cy="291" r="12" fill="#d97706"/>
+  <text x="54" y="295" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">5</text>
+  <text x="80" y="288" font-size="13" font-weight="700" fill="#92400e">Exchange</text>
+  <text x="80" y="304" font-size="11.5" fill="#334155">Scambio dei riepiloghi delle rispettive LSDB (pacchetti DBD)</text>
+  <text x="556" y="295" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">Sincronizzazione LSDB</text>
+
+  <line x1="54" y1="312" x2="54" y2="326" stroke="#64748b" stroke-width="1.4" marker-end="url(#st-arrow)"/>
+
+  <!-- Step 6: Loading -->
+  <rect x="28" y="326" width="544" height="42" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <circle cx="54" cy="347" r="12" fill="#b45309"/>
+  <text x="54" y="351" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">6</text>
+  <text x="80" y="344" font-size="13" font-weight="700" fill="#92400e">Loading</text>
+  <text x="80" y="360" font-size="11.5" fill="#334155">Richiesta e ricezione delle LSA mancanti (LSR / LSU)</text>
+  <text x="556" y="351" text-anchor="end" font-size="10.5" font-weight="600" fill="#b45309">Sincronizzazione LSDB</text>
+
+  <line x1="54" y1="368" x2="54" y2="382" stroke="#059669" stroke-width="1.6" marker-end="url(#st-arrow)"/>
+
+  <!-- Step 7: Full -->
+  <rect x="28" y="382" width="544" height="46" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+  <circle cx="54" cy="405" r="12" fill="#059669"/>
+  <path d="M49 405l3.5 3.5 6.5 -7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="401" font-size="13.5" font-weight="700" fill="#065f46">Full</text>
+  <text x="80" y="418" font-size="11.5" fill="#047857">Adiacenza completa: le LSDB dei due router sono sincronizzate</text>
+  <rect x="492" y="394" width="68" height="22" rx="11" fill="#059669"/>
+  <text x="526" y="409" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Raggiunto</text>
+</svg>

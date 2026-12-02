@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 316" role="img" aria-labelledby="quagga-title quagga-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="quagga-title">Architettura Quagga su Linux: ospfd, zebra e Kernel</title>
+  <desc id="quagga-desc">Flusso verticale a tre livelli: il demone ospfd gestisce Hello, LSA, LSDB e Dijkstra, zebra traduce le rotte verso il sistema operativo, e il Kernel Linux gestisce routing table e packet forwarding.</desc>
+
+  <defs>
+    <marker id="qg-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="558" height="314" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="280" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Architettura Quagga su router Linux</text>
+
+  <!-- Layer 1: ospfd -->
+  <rect x="44" y="48" width="472" height="64" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="280" y="73" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">ospfd (demone di routing OSPF)</text>
+  <text x="280" y="95" text-anchor="middle" font-size="12" fill="#1e40af">Hello  ·  LSA  ·  LSDB  ·  Calcolo SPF (Dijkstra)</text>
+
+  <!-- Arrow 1 -->
+  <line x1="280" y1="112" x2="280" y2="140" stroke="#475569" stroke-width="1.8" marker-end="url(#qg-arrow)"/>
+  <text x="292" y="131" font-size="11" font-weight="600" fill="#475569">invia rotte calcolate</text>
+
+  <!-- Layer 2: zebra -->
+  <rect x="44" y="142" width="472" height="64" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="280" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">zebra (demone intermediario)</text>
+  <text x="280" y="189" text-anchor="middle" font-size="12" fill="#b45309">Gestione delle interfacce/rotte e comunicazione con il kernel</text>
+
+  <!-- Arrow 2 -->
+  <line x1="280" y1="206" x2="280" y2="234" stroke="#475569" stroke-width="1.8" marker-end="url(#qg-arrow)"/>
+  <text x="292" y="225" font-size="11" font-weight="600" fill="#475569">aggiorna tabella di sistema</text>
+
+  <!-- Layer 3: Linux Kernel -->
+  <rect x="44" y="236" width="472" height="64" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="280" y="261" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Linux Kernel (Data Plane)</text>
+  <text x="280" y="283" text-anchor="middle" font-size="12" fill="#047857">Routing table di sistema e packet forwarding</text>
+</svg>
