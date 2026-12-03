@@ -18,7 +18,7 @@ I materiali vengono raccolti in `Assets` una lezione o un blocco alla volta.
 - [Slide ufficiali 2026/27 — lezione 1](Assets/SLIDES/crypto_lecture01_2627.pdf): riferimento principale; [fonte del professore](https://github.com/dventuri83/dventuri83.github.io/blob/master/assets/pdf/crypto_lecture01_2627.pdf), scaricato il 5 novembre 2026.
 - [Appunti di Davide — lezione 1](<Assets/APPUNTI_DAVIDE/lez. 1.md>): copia del 5 novembre 2026 dalla [fonte](https://github.com/DavideLights/appunti/blob/main/1o%20anno%20M/cockgraphy/lez.%201.md), mantenuta senza modifiche; materiale secondario con aggiunte marcate `#gemini`, anno accademico non verificato. Le immagini incorporate non sono incluse nella copia locale.
 - [Dispensa di Simone Bianco](Assets/MATERIALE_STUDENTI/Cryptography.pdf): copia del PDF fornito dallo studente, originale conservato sul Desktop. Per ora usare §2.1, pp. 4–8 stampate (pp. 7–11 del PDF), su SKE, segretezza perfetta e OTP. Materiale secondario, indicato dallo studente come dell'anno precedente; corrispondenza con il programma attuale non verificata integralmente.
-- Trascrizione — lezione 1: osservata in precedenza in `Assets/TRANSCRIPTION/CR LEZ.1 TRANSCRIPTED.md`, non trovata nell'ultimo controllo del 5 novembre 2026. Qualità e contenuto non verificati; la registrazione è riferita come poco udibile. Lo studio procede con le altre fonti.
+- [Trascrizione della lezione 1](<Assets/TRANSCRIPTION/CR LESSON 1 Transcripted.md>), generata il 3 dicembre 2026 con Qwen3-ASR 1.7B dalle due parti della [registrazione](https://drive.google.com/drive/folders/1r6IolYpuZxfeXAMa68NelkBZDVzMwwjR). La trascrizione contiene errori di riconoscimento.
 
 [Bozza personale già esistente](<CR LESSON 1.md>). L'importazione dei materiali non registra avanzamento nello studio.
 
@@ -27,6 +27,7 @@ I materiali vengono raccolti in `Assets` una lezione o un blocco alla volta.
 Preparato il 5 novembre 2026 su richiesta dello studente. Per la chat di studio allegare le slide e, come supporto facoltativo, gli appunti di Davide. La preparazione non attesta l'inizio o il completamento dello studio; la verifica finale della lezione 1 rimane da registrare.
 
 - [Slide ufficiali 2026/27 — lezione 2](Assets/SLIDES/crypto_lecture02_2627.pdf): 8 pagine, [fonte del professore](https://github.com/dventuri83/dventuri83.github.io/blob/master/assets/pdf/crypto_lecture02_2627.pdf). Scaricate e controllate visivamente; riferimento principale per contenuto e ordine.
+- [Trascrizione della lezione 2](<Assets/TRANSCRIPTION/CR LESSON 2 Transcripted.md>), generata il 3 dicembre 2026 con Qwen3-ASR 1.7B dalla [registrazione](https://drive.google.com/drive/folders/1RdwqDUjR-aAkssNBF8oyffScbWwO8i-F).
 - [Appunti di Davide — lezione 2](<Assets/APPUNTI_DAVIDE/lez. 2.md>): copia invariata dalla [fonte](https://github.com/DavideLights/appunti/blob/main/1o%20anno%20M/cockgraphy/lez.%202.md), con aggiunte `#gemini`. Contengono anche suggerimenti/soluzioni agli esercizi: il tutor deve lasciar tentare prima lo studente. Immagini incorporate non incluse; anno accademico non verificato. L'esempio finale di hashing affine va oltre le slide della lezione 2.
 - [Dispensa di Simone Bianco — supporto facoltativo](Assets/MATERIALE_STUDENTI/Cryptography.pdf): p. 8 stampata (p. 11 del PDF), dimostrazione del limite di Shannon; §2.2, pp. 8–10 stampate (pp. 11–13 del PDF), MAC e indipendenza a coppie. La dispensa tratta anche MAC t-time: per questa lezione concentrarsi sul caso one-time. La costruzione affine a p. 11 stampata è un eventuale approfondimento successivo. Fonte secondaria da confrontare con le slide, senza assumerne l'accuratezza integrale.
 
@@ -103,3 +104,15 @@ Materiali locali osservati il 18 novembre 2026; data di acquisizione e verifica 
 - [Trascrizione della lezione 8](<Assets/TRANSCRIPTION/CR LESSON 8 Transcripted.md>): supporto secondario con errori di trascrizione automatica.
 - [Appunti di Davide — lezione 8](<Assets/APPUNTI_DAVIDE/lez. 8.md>): supporto secondario già presente, con aggiunte `#gemini`; anno accademico e acquisizione non verificati.
 - [Appunti della lezione 8](<CR LESSON 8.md>): revisione editoriale, riorganizzazione in prosa continua e otto allegati `CR_L8_*.svg` completati il 18 novembre; screenshot originale conservato su disco. Durata dello studio, comprensione autonoma ed esercizi non verificati.
+
+## Materiale per lo studio — lezione 11
+
+Per questa lezione il riferimento sono le [slide ufficiali nel vault](Assets/SLIDES/crypto_lecture11_2627.pdf), confrontate con il [PDF del professore](https://dventuri83.github.io/assets/pdf/crypto_lecture11_2627.pdf) il 3 dicembre 2026. La [cartella delle registrazioni](https://drive.google.com/drive/folders/1UXWFOeRwDLUJ31Oz9DDMQR44lojX8OMx) risulta vuota.
+
+## Materiale per lo studio — lezioni 14–16
+
+Trascrizioni automatiche generate il 3 dicembre 2026 dalle [registrazioni del corso](https://drive.google.com/drive/folders/1FAZ3UigeubPjO5E0TOV-o7XYfT1DagxQ) con Qwen3-ASR 1.7B. Le slide del professore sono il riferimento per formule e notazione.
+
+- [Trascrizione della lezione 14](<Assets/TRANSCRIPTION/CR LESSON 14 Transcripted.md>) e [slide ufficiali](https://dventuri83.github.io/assets/pdf/crypto_lecture14_2627.pdf).
+- [Trascrizione della lezione 15](<Assets/TRANSCRIPTION/CR LESSON 15 Transcripted.md>) e [slide ufficiali](https://dventuri83.github.io/assets/pdf/crypto_lecture15_2627.pdf).
+- [Trascrizione della lezione 16](<Assets/TRANSCRIPTION/CR LESSON 16 Transcripted.md>) e [slide ufficiali](https://dventuri83.github.io/assets/pdf/crypto_lecture16_2627.pdf).
