@@ -17,6 +17,12 @@ tags:
 
 **Mappa rapida:** [[#1. Triage Iniziale su qualsiasi Binario]] · [[#2. Reverse Engineering (Ghidra, GDB, Python/Java/.NET)]] · [[#3. Binary Exploitation (Pwn)]]
 
+| Cosa ti chiede la challenge | Salta subito a |
+| :--- | :--- |
+| **Hai appena scaricato il binario (primi 30 secondi obbligatori)** | [[#1. Triage Iniziale su qualsiasi Binario]] |
+| **Capire algoritmo / password / vincoli dentro ELF, `.exe`, `.pyc`, `.jar`, `.NET`** | [[#2. Reverse Engineering (Ghidra, GDB, Python/Java/.NET)]] |
+| **Servizio remoto `nc host porta` con input/buffer/printf da sfruttare** | [[#3. Binary Exploitation (Pwn)]] |
+
 ---
 
 ## 1. Triage Iniziale su qualsiasi Binario
@@ -44,6 +50,7 @@ strace ./chall                         # Syscall (open, read, write...)
 - `b *0x401234` → breakpoint prima del confronto o del salto `je`/`jne`.
 - `x/s $rdi` / `x/s $rsi` → ispeziona gli argomenti di `strcmp` su x86_64.
 - `set $eflags ^= (1 << 6)` (inverte Zero Flag) o `jump *<addr>` per bypassare un check al volo.
+- **Comandi rapidi `pwndbg`:** `vmmap` (mappa memoria/permessi), `telescope $rsp 20` (stampa stack con dereferenziazione), `got` / `plt`, `search -s "/bin/sh"`, `cyclic 200` / `cyclic -l <val>`.
 
 ### Formati Non-Nativi
 - **Python (`.pyc` / PyInstaller):** `python3 pyinstxtractor.py chall.exe` → decompila `.pyc` con `pycdc` / `uncompyle6` / `decompyle3` (o `dis.dis()`).
@@ -113,4 +120,8 @@ io.interactive()
 | **PIE** | Indirizzi binario randomizzati | Leak di un return address sullo stack → sottrai offset per `elf.address` |
 | **ASLR (remoto)** | Indirizzi `libc` randomizzati | Stage 1: leak GOT (`puts(elf.got['puts'])`) + ritorno a `main` → identifica libc (`libc.blukat.me`) → Stage 2: `ret` + `pop rdi; ret` + `"/bin/sh"` + `system` |
 
-> **Ret2Libc Promemoria x86_64:** `u64(leak.ljust(8, b'\x00'))` → `libc.address = leaked - libc.sym['puts']` → `next(libc.search(b'/bin/sh'))`.
+> [!tip] Ret2Libc Promemoria x86_64
+> `u64(leak.ljust(8, b'\x00'))` → `libc.address = leaked - libc.sym['puts']` → `next(libc.search(b'/bin/sh'))`.
+
+> [!warning] Integer Overflow / Signedness (controlla sempre nel codice C!)
+> Verifica se indici o lunghezze `int` con segno sono controllati solo con `if (idx < MAX)` dimenticando `idx >= 0`, oppure se una somma `len + 1` può andare in wrap-around su `size_t`/32-bit.

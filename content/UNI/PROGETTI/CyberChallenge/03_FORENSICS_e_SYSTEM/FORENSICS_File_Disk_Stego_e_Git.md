@@ -3,19 +3,22 @@ tags:
   - digital-forensics
   - steganography
   - disk-image
+  - memory-forensics
+  - volatility
+  - pdf-forensics
   - sleuthkit
   - git-forensics
   - magic-bytes
 ---
 
-# 💾 Forensics – File, Steganografia, Disk Image & Git
+# 💾 Forensics – File, Stego, PDF, Memory Dump, Disk & Git
 
 ← Torna a [[00_INDEX_GARA]]
 
 > [!info] Quando aprire questo file
-> Hai un **file sconosciuto o corrotto**, un'**immagine (`.png`/`.jpg`/`.bmp`)**, un **audio (`.wav`/`.mp3`)**, un'**immagine disco (`.img`/`.dd`/`.raw`/`.E01`)** o una cartella **`.git/`**.
+> Hai un **file sconosciuto o corrotto**, un'**immagine (`.png`/`.jpg`/`.bmp`)**, un **audio (`.wav`/`.mp3`)**, un **PDF sospetto**, un **memory dump (`.raw`/`.vmem`/`.dmp`)**, un'**immagine disco/DVD (`.img`/`.dd`/`.iso`)** o una cartella **`.git/`**.
 
-**Mappa rapida:** [[#1. Che file hai davanti? (Routing Immediato)]] · [[#2. Triage File Singolo, Magic Bytes & Carving]] · [[#3. Steganografia (Immagini & Audio)]] · [[#4. Immagini Disco (SleuthKit & Mount Read-Only)]] · [[#5. Git Forensics (`.git/`)]] · [[#6. Errori Comuni da Evitare]]
+**Mappa rapida:** [[#1. Che file hai davanti? (Routing Immediato)]] · [[#2. Triage File Singolo, Magic Bytes & Carving]] · [[#3. Steganografia (Immagini & Audio)]] · [[#4. PDF & Memory Forensics (`Volatility 3`)]] · [[#5. Immagini Disco & DVD ISO (SleuthKit & Mount Read-Only)]] · [[#6. Git Forensics (`.git/`)]] · [[#7. Errori Comuni da Evitare]]
 
 ---
 
@@ -27,7 +30,9 @@ tags:
 | **Immagine `.png` / `.bmp`** | `exiftool` → `strings` → `pngcheck -v` → `binwalk` → `zsteg -a` |
 | **Immagine `.jpg` / `.jpeg`** | `exiftool` → `strings` → `binwalk` → `steghide info` / `stegseek` |
 | **Audio `.wav` / `.mp3`** | `exiftool` → `binwalk` → **Audacity / Sonic Visualiser** (vista *Spectrogram*) |
-| **Immagine disco `.img`/`.dd`/`.raw`** | `file` → `mmls` → `fls -o <Start> -r -p` → `icat` (oppure `mount -o loop,ro,...`) |
+| **Documento `.pdf` sospetto** | `exiftool` → `pdftotext` → `pdfimages -all` → `qpdf --qdf` + `strings`/`grep` |
+| **Memory dump `.raw`/`.vmem`/`.dmp`** | `vol -f mem.raw windows.pslist` → `cmdline` → `filescan` → `dumpfiles` |
+| **Immagine disco `.img`/`.dd` o DVD `.iso`** | `file` → `mmls` → `fls -o <Start> -r -p` → `icat` (per DVD video: `lsdvd` / `mplayer`) |
 | **Cartella `.git/`** | `git log --all --graph --oneline` → `git log --all -p` → `git reflog --all` → `git fsck --unreachable` |
 
 ---
@@ -83,7 +88,26 @@ stegseek image.jpg /usr/share/wordlists/rockyou.txt   # Verifica rapidissima con
 
 ---
 
-## 4. Immagini Disco (`.dd`, `.raw`, `.img`, `.E01`) — SleuthKit & Mount
+## 4. PDF & Memory Forensics (`Volatility 3`)
+
+### PDF Sospetti (testo bianco su bianco, immagini o stream compressi nascosti)
+```bash
+pdftotext doc.pdf -                                      # Estrae tutto il testo (anche nascosto/bianco)
+pdfimages -all doc.pdf ./pdf_imgs/                       # Estrae tutte le immagini originali incorporate
+qpdf --qdf --object-streams=disable doc.pdf out_qdf.pdf  # Decomprime stream PDF leggibili con grep/strings
+```
+
+### Memory Dump (`.raw` / `.vmem` / `.dmp`)
+```bash
+vol -f mem.raw windows.pslist                            # Lista processi attivi
+vol -f mem.raw windows.cmdline                           # Argomenti CLI dei processi
+vol -f mem.raw windows.filescan | grep -iE "flag|secret|desktop"
+vol -f mem.raw windows.dumpfiles --virtaddr <OFFSET>
+```
+
+---
+
+## 5. Immagini Disco & DVD ISO (SleuthKit & Mount Read-Only)
 
 > [!warning] Regola forense: mai modificare l'immagine originale
 > Lavora sempre su una **copia** oppure in **sola lettura (`ro`)**. Su `ext3`/`ext4` aggiungi `noload` per evitare il replay del journal. I tool di **The Sleuth Kit** (`mmls`, `fsstat`, `fls`, `icat`) leggono il filesystem direttamente senza montarlo.
@@ -111,11 +135,15 @@ mkdir -p /mnt/forensic_ro
 sudo mount -o loop,ro,noexec,nodev,nosuid,offset=1048576 evidence.img /mnt/forensic_ro
 # Su partizioni ext3/ext4 aggiungi noload:
 # sudo mount -o loop,ro,noexec,nodev,nosuid,noload,offset=1048576 evidence.img /mnt/forensic_ro
+
+# Se hai una ISO di un DVD con titoli/tracce video nascoste fuori dal menu:
+lsdvd dvd.iso
+mplayer dvd://4 -dvd-device dvd.iso    # (oppure VLC -> Riproduzione -> Titolo)
 ```
 
 ---
 
-## 5. Git Forensics (`.git/`)
+## 6. Git Forensics (`.git/`)
 
 ### Come funziona `.git/` in 10 secondi
 Git salva tutto come oggetti identificati da hash dentro `.git/objects/`:
@@ -159,7 +187,7 @@ git verify-pack -v .git/objects/pack/pack-*.idx
 
 ---
 
-## 6. Errori Comuni da Evitare
+## 7. Errori Comuni da Evitare
 
 - **Fermarsi se `file` stampa `data`:** controlla `xxd -l 64` e `xxd | tail` — spesso sono corrotti solo i primi 4–8 byte del magic header (es. manca `89 50 4E 47` ma c'è `IHDR` al byte 12).
 - **Fidarsi ciecamente di `binwalk`:** dati compressi o casuali possono generare falsi positivi di firme brevi; verifica sempre offset e coerenza dei file estratti.

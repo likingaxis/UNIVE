@@ -13,7 +13,7 @@ tags:
 > - **OBS Studio obbligatorio:** su macchina **host** (non VM), **intero schermo**, **orario di sistema visibile**, avviato **prima delle 10:00** e fermato **dopo le 15:00**.
 > - **Hash SHA256 entro 10 minuti dalla fine (15:10):** caricare subito il file con l'hash sul link personale.
 > - **Zero AI esterne:** vietati chatbot esterni, Copilot/estensioni AI, AI mode nei browser. Non espandere/abusare dell'AI Overview nei motori di ricerca. Unica AI consentita: il **chatbot dedicato** dell'evento.
-> - **VPN & Credenziali:** profilo WireGuard strettamente personale (1 dispositivo alla volta). Non condividere credenziali fuori dal team.
+> - **VPN & Credenziali:** profilo WireGuard strettamente personale (1 dispositivo alla volta — non attivarlo insieme su host e VM). Non condividere credenziali fuori dal team e **non fare `git push` pubblico di questo file**.
 > - **Docker:** usare il **registry locale** configurato nei file allegati delle challenge (non rimuoverlo).
 
 ---
@@ -46,6 +46,7 @@ tags:
 
 ```bash
 # Linux — attivazione/disattivazione dalla cartella del file profile.conf
+chmod 600 ./profile.conf
 sudo wg-quick up ./profile.conf
 sudo wg-quick down ./profile.conf
 ```
@@ -83,7 +84,7 @@ sudo wg-quick down ./profile.conf
 ```
 
 ```cmd
-:: Windows (CMD alternativo)
+:: Windows (CMD alternativo — attenzione: stampa 3 righe con testo extra, preferisci PowerShell sopra)
 certutil -hashfile "nome_video.mkv" SHA256 > hash.txt
 ```
 

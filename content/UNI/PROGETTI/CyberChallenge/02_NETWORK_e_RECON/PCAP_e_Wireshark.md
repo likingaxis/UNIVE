@@ -17,7 +17,7 @@ tags:
 > [!info] Quando aprire questo file
 > Hai davanti un file **`.pcap` o `.pcapng`** (traffico HTTP, HTTPS/TLS, DNS, ICMP, USB tastiera/mouse, oppure migliaia di pacchetti da analizzare con Python). Qui trovi **triage immediato, comandi pronti e contesto** per non perderti mai.
 
-**Mappa rapida:** [[#1. Decision Matrix: "Cosa vedi nel PCAP? → Cosa fai"]] · [[#2. Triage Immediato in Wireshark (GUI)]] · [[#3. `tshark` da Terminale (Veloce & Scriptabile)]] · [[#4. Traffico Anomalo: DNS, ICMP & USB HID]] · [[#5. Analisi Programmatica in Python (`scapy` & `tshark`)]] · [[#6. Errori Comuni da Evitare in Gara]]
+**Mappa rapida:** [[#1. Decision Matrix: "Cosa vedi nel PCAP? → Cosa fai"]] · [[#2. Triage Immediato in Wireshark (GUI)]] · [[#3. `tshark` da Terminale (Veloce & Scriptabile)]] · [[#4. Traffico Anomalo: DNS, ICMP & USB HID (Tastiera & Mouse)]] · [[#5. Analisi Programmatica in Python (`scapy` & `tshark`)]] · [[#6. Errori Comuni & Extra Rapidi (2FA, `tcpdump`)]]
 
 ---
 
@@ -26,12 +26,13 @@ tags:
 | Quello che noti nel PCAP | Prima mossa concreta |
 | :--- | :--- |
 | **Traffico TLS/HTTPS cifrato** (`Client Hello` / `Application Data`) | Cerca nella cartella file `.log` / `.keys` / `sslkeylog.txt` e caricalo in Wireshark (*Preferences → TLS*) o `tshark -o tls.keylog_file:...` |
-| **Trasferimenti HTTP / File / Immagini / ZIP** | *File → Export Objects → HTTP* (oppure `tshark --export-objects http,./out/`) |
-| **Conversazioni testuali, login, API, FTP** | Tasto destro → **Follow → TCP Stream** (o **HTTP Stream**) |
+| **Trasferimenti HTTP / FTP / SMB** (file, immagini, ZIP) | *File → Export Objects → HTTP/SMB* oppure `tshark --export-objects http,./out/` e `ftp-data,./out/` |
+| **Conversazioni testuali, login, API, FTP, SMTP, WebSocket** | Tasto destro → **Follow → TCP/HTTP Stream** oppure loop `tshark` su tutti gli stream (Sezione 3) |
 | **Tantissime query DNS lunghe o strane** | Estrai `dns.qry.name`, ordina per lunghezza, cerca sottodomini in Hex/Base32/Base64 (Sezione 4A) |
 | **Tanti pacchetti ICMP (`ping`)** | Controlla se `data.data` cambia tra pacchetti invece di essere padding fisso (Sezione 4B) |
-| **Pacchetti USB (`URB_INTERRUPT in`)** | Identifica periferica dai descrittori iniziali, estrai `usbhid.data`/`usb.capdata` e decodifica i tasti (Sezione 4C) |
+| **Pacchetti USB (`URB_INTERRUPT in`) — Tastiera o Mouse** | Controlla `bInterfaceProtocol` (`0x01` tastiera 8B, `0x02` mouse 4B), estrai `usbhid.data`/`usb.capdata` e usa gli script in Sezione 4C |
 | **Migliaia di pacchetti o protocollo custom** | Pre-filtra con `tshark -Y "..." -w subset.pcap`, poi analizza con `tshark -T fields` o `scapy` (`PcapReader`) |
+| **Binario difficile da reversare che fa traffico di rete** | Cattura direttamente mentre lo esegui: `sudo tcpdump -i any -w out.pcap` |
 
 ---
 
@@ -89,8 +90,9 @@ tshark -r capture.pcapng -o tls.keylog_file:sslkeylog.txt -Y "http || http2"
 # 4. Ricostruzione di uno specifico stream TCP in ASCII (es. stream #0)
 tshark -r capture.pcapng -q -z follow,tcp,ascii,0
 
-# 5. Esportazione automatica di tutti gli oggetti HTTP trasferiti
+# 5. Esportazione automatica di tutti gli oggetti trasferiti (HTTP, FTP-DATA, SMB)
 tshark -r capture.pcapng --export-objects http,./exported_http/
+tshark -r capture.pcapng --export-objects ftp-data,./exported_ftp/
 
 # 6. Estrazione campi specifici in CSV (pronto per Python/pandas)
 tshark -r capture.pcapng -Y "tcp && tcp.len > 0" \
@@ -102,11 +104,19 @@ tshark -r capture.pcapng -Y "udp.port == 9000" -T fields -e data.data
 
 # 8. Ridurre un PCAP enorme salvando solo i pacchetti utili
 tshark -r huge.pcapng -Y "tcp.port == 8080" -w subset.pcap
+
+# 9. Dump rapido di TUTTI gli stream TCP presenti nel PCAP
+for s in $(tshark -r capture.pcapng -T fields -e tcp.stream | sort -nu); do
+  echo "=== STREAM $s ==="; tshark -r capture.pcapng -q -z follow,tcp,ascii,$s
+done
+
+# 10. Filtri rapidi per FTP / SMTP / WebSocket
+tshark -r capture.pcapng -Y "ftp || ftp-data || smtp || websocket"
 ```
 
 ---
 
-## 4. Traffico Anomalo: DNS, ICMP & USB HID
+## 4. Traffico Anomalo: DNS, ICMP & USB HID (Tastiera & Mouse)
 
 ### A. DNS Tunneling / Dati nei Sottodomini
 - **Segnali:** sottodomini molto lunghi o ad alta entropia in Hex/Base32/Base64 (`4a6f686e...example.com`), tante query `TXT`/`NULL`/`CNAME`/`AAAA` verso un unico dominio padre, `NXDOMAIN` frequenti o TTL `0`/`1`.
@@ -179,6 +189,31 @@ def decode_hid_reports(lines: list[str]) -> str:
     return "".join(out)
 ```
 
+**Decoder Python rapido per Mouse USB HID (disegno / firma / flag tracciata col mouse):**
+Report standard da 4 byte (`buttons, dx, dy, wheel`), dove `dx` e `dy` sono interi con segno (`int8`):
+```python
+import struct
+import matplotlib.pyplot as plt
+
+xs, ys = [], []
+x, y = 0, 0
+
+for line in open("hid.txt"):
+    clean = line.replace(":", "").strip()
+    if len(clean) < 8:
+        continue
+    buttons, dx, dy = struct.unpack("Bbb", bytes.fromhex(clean)[:3])
+    x += dx
+    y -= dy  # asse Y sullo schermo è invertito rispetto al piano cartesiano
+    if buttons & 1:  # tasto sinistro premuto (oppure rimuovi l'if per tracciare tutto)
+        xs.append(x)
+        ys.append(y)
+
+plt.scatter(xs, ys, s=5)
+plt.axis("equal")
+plt.savefig("mouse_trace.png")
+```
+
 ---
 
 ## 5. Analisi Programmatica in Python (`scapy` & `tshark`)
@@ -233,8 +268,19 @@ def inspect_pcap(filepath: str) -> None:
 
 ---
 
-## 6. Errori Comuni da Evitare in Gara
+## 6. Errori Comuni & Extra Rapidi (2FA, `tcpdump`)
 
+### Errori comuni da evitare
 - **`frame contains` non trova la flag:** se HTTP è compresso (`Content-Encoding: gzip`) o spezzato su due pacchetti TCP, `frame contains` fallisce. Usa **Follow → HTTP Stream** o **Export Objects → HTTP**.
 - **Confondere Display Filter e Capture Filter:** `tshark -Y` usa sintassi Wireshark (`tcp.port == 80`), mentre `tcpdump` / `-f` usa BPF (`tcp port 80`).
 - **USB HID con caratteri doppi o sbagliati:** verifica di aver filtrato la direzione IN (`usb.endpoint_address.direction == 1`), ignorato i report di rilascio (`key == 0x00`), gestito `Backspace` e controllato se il layout è US o IT.
+
+### Extra rapidi utili in gara
+- **2FA / TOTP trovato nel PCAP:** se estrai un QR code o URI `otpauth://totp/...?secret=BASE32` da un flusso HTTP, genera subito il codice:
+  ```bash
+  python3 -c "import pyotp; print(pyotp.TOTP('BASE32').now())"
+  ```
+- **Catturare il traffico di un binario locale invece di reversarlo:**
+  ```bash
+  sudo tcpdump -i any -w out.pcap
+  ```

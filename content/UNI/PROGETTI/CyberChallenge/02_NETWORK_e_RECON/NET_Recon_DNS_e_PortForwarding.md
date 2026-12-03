@@ -13,9 +13,9 @@ tags:
 ← Torna a [[00_INDEX_GARA]]
 
 > [!info] Quando aprire questo file
-> Quando hai un **IP target**, devi fare **scansione porte (`nmap`)**, interrogare un **server DNS (`dig`/`dnsenum`)**, interagire con servizi testuali (`nc`), gestire **reverse/bind shell** o creare **tunnel SSH (`-L` / `-R`)**.
+> Quando hai un **IP target**, devi fare **scansione porte TCP/UDP (`nmap`)**, verificare porte locali (`ss`), interrogare un **server DNS (`dig`/`dnsenum`)**, testare Virtual Host HTTPS/SNI (`curl --resolve`), interagire con servizi testuali (`nc`), gestire shell o creare **tunnel/proxy (`ssh -L/-R/-D`, `socat`)**.
 
-**Mappa rapida:** [[#1. Scansione Porte & Servizi (`nmap` & `nc`)]] · [[#2. DNS Enumeration (`dig` & `dnsenum`)]] · [[#3. Reverse Shell & Bind Shell]] · [[#4. SSH & Port Forwarding (`-L` e `-R`)]]
+**Mappa rapida:** [[#1. Scansione Porte & Servizi (`nmap` & `nc`)]] · [[#2. DNS Enumeration (`dig` & `dnsenum`)]] · [[#3. Reverse Shell & Bind Shell]] · [[#4. SSH, Port Forwarding & Proxy (`-L`, `-R`, `-D`, `socat`)]]
 
 ---
 
@@ -28,20 +28,30 @@ nmap -sC -sV -sS 192.168.14.117
 # Scansione di un range di porte alte / non standard
 nmap -p 62260-65535 192.168.14.97
 
+# Scansione veloce su TUTTE le 65535 porte TCP
+nmap -p- --min-rate 2000 -T4 <IP>
+
+# Scansione rapida porte UDP principali (se TCP non dà risultati)
+sudo nmap -sU --top-ports 50 <IP>
+
 # Salta il ping iniziale (se il target blocca ICMP)
 nmap -Pn <IP>
 
 # Connessione diretta a un servizio testuale / banner grabbing
 nc 192.168.14.115 9007
 
-# Verificare porte locali in ascolto sulla macchina
+# Verificare porte locali in ascolto sulla macchina (ss è sempre presente anche senza netstat)
+ss -tulpn
 netstat -tulpn
 ```
 
 ### HTTP Recon rapido da CLI (`curl`)
 ```bash
-# Richiesta con Host header specifico (per Virtual Host sullo stesso IP)
+# Richiesta con Host header specifico (per Virtual Host HTTP sullo stesso IP)
 curl -H "Host: sup3r.s3cr3t-b4ck3nd.vdsizone.transfer" http://192.168.14.96
+
+# Per HTTPS con Virtual Host / SNI su IP specifico
+curl -k --resolve admin.target.lab:443:192.168.14.96 https://admin.target.lab/
 
 # Testare metodi HTTP alternativi (es. TRACE)
 curl -v -X TRACE http://192.168.14.99:8080
@@ -93,7 +103,7 @@ python3 -c 'import pty; pty.spawn("/bin/bash")'
 
 ---
 
-## 4. SSH & Port Forwarding (`-L` e `-R`)
+## 4. SSH, Port Forwarding & Proxy (`-L`, `-R`, `-D`, `socat`)
 
 ### Connessione SSH base
 ```bash
@@ -114,4 +124,13 @@ ssh user@192.168.0.45 -L 8080:192.168.0.35:80
 ```bash
 # Chi si connette a 192.168.0.45:8080 viene inoltrato al tuo PC su localhost:4444
 ssh user@192.168.0.45 -R 8080:localhost:4444
+```
+
+### Proxy / Relay Alternativi (`ssh -D`, `socat`)
+```bash
+# SOCKS5 proxy dinamico via SSH (poi configura proxychains / browser su 127.0.0.1:1080)
+ssh -N -D 1080 user@<IP_GATEWAY>
+
+# Forward rapido di una singola porta con socat
+socat TCP-LISTEN:8080,fork TCP:192.168.0.35:80
 ```

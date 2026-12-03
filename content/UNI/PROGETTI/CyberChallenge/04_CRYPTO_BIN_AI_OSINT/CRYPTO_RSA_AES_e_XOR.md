@@ -75,12 +75,13 @@ print("Prefisso chiave:", recovered_key_prefix)
 | **Stesso `n` e `m`**, esponenti coprimi `e1`, `e2` | **Common Modulus** | Identità di Bézout: $a e_1 + b e_2 = 1 \implies m \equiv c_1^a c_2^b \pmod n$ |
 | **Più moduli condividono un primo** (`gcd(n1, n2) > 1`) | **Shared Prime** | `p = math.gcd(n1, n2)`, poi `q = n1 // p` |
 | **Multi-prime RSA** ($n = p \cdot q \cdot r \dots$) | **Più fattori primi** | $\varphi(n) = \prod (p_i - 1)$, poi `d = inverse(e, phi)` |
+| **Noti $n$ e $\varphi(n)$ (o $p + q$)** | **Recupero fattori $p, q$** | $S = p + q = n - \varphi(n) + 1 \implies x^2 - Sx + n = 0$ |
 
 ### Template Python RSA (`pycryptodome` + `gmpy2`)
 ```python
 import math
 import gmpy2
-from Crypto.Util.number import long_to_bytes, inverse
+from Crypto.Util.number import long_to_bytes, bytes_to_long, inverse
 
 # 1) Decifratura standard (noti p, q, e, c)
 phi = (p - 1) * (q - 1)
@@ -105,6 +106,11 @@ g, a, b = gmpy2.gcdext(e1, e2)
 assert g == 1
 m = (pow(c1, int(a), n) * pow(c2, int(b), n)) % n
 print(long_to_bytes(m))
+
+# 5) Recupero p, q da n e phi(n)
+S = n - phi + 1
+disc = gmpy2.isqrt(S * S - 4 * n)
+p, q = int((S + disc) // 2), int((S - disc) // 2)
 ```
 
 ---

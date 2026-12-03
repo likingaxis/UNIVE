@@ -18,23 +18,23 @@ tags:
 
 ## ⚡ Mappa Istantanea: "Cosa vedi? → Cosa apri"
 
-| Artefatto / Indizio nella Challenge | Apri subito questa scheda | Cosa trovi dentro |
-| :--- | :--- | :--- |
-| **Logistica, Wi-Fi, VPN, Credenziali, OBS, SHA256** | [[INFO LOGISTICHE PER LA GARA]] | Team 55, password Wi-Fi/CTF/Chat, check VPN, comandi hash video |
-| **Archivio con `docker-compose.yml`** | [[START A NEW CHALLENGE WITH DOCKER]] | `docker compose up --build`, verifica porte/log, `down` pulito |
-| **Comandi generici al volo / `curl` / Encoding / `venv`** | [[99_COMANDI_RAPIDI_CLI]] | `curl`, `tshark`, `sqlite3`, `jq`, Base64/Hex, `venv`, template Python |
-| **File `.pcap` / `.pcapng` / Catture di rete o USB** | [[PCAP_e_Wireshark]] | Triage Wireshark, TLS `SSLKEYLOGFILE`, `tshark`, DNS/ICMP/USB HID, `scapy` |
-| **File `.php` / Form upload / `?page=` / `==` vs `===`** | [[WEB_PHP_Upload_LFI_e_TypeJuggling]] | Type Juggling (`0e...`, array/JSON), Upload, LFI, PHP wrappers, audit path |
-| **Web app (Flask/Node/API), Cookie, JWT, `{{ }}`, Bot** | [[WEB_Auth_JWT_SSTI_e_OWASP]] | Discovery, Cookie/Flask/JWT, SSTI, XSS/CSRF/IDOR/SSRF, Race Condition |
-| **Login form / Errori SQL / File `.db` `.sqlite`** | [[WEB_SQLi_e_Database]] | Analisi `sqlite3` read-only, struttura query, differenze SQLite/MySQL |
-| **IP, Porte, Servizi di rete, DNS, Tunnel SSH** | [[NET_Recon_DNS_e_PortForwarding]] | `nmap`, `dig` (`TXT`/`AXFR`), `nc`, gestione shell, SSH `-L` / `-R` |
-| **Immagini, Audio, File corrotti, Disk `.img`, `.git/`** | [[FORENSICS_File_Disk_Stego_e_Git]] | Magic bytes, `exiftool`, `binwalk`, stego, SleuthKit (`fls`/`icat`), `git` |
-| **Hash, `.zip`/`.7z` protetti, Wordlist, Regole** | [[CRACKING_Hash_Archivi_e_Wordlist]] | `hashid`, `/etc/shadow`, `john`, archivi protetti, regole `.conf`, wordlist |
-| **Shell su macchina Linux / Permessi / Servizi locali** | [[LINUX_Enumeration_e_Privesc]] | Enumeration sistematica, SUID, capabilities, cron/`pspy64`, SSH, permessi |
-| **Testi cifrati, Encoding, XOR, RSA, AES, Random** | [[CRYPTO_RSA_AES_e_XOR]] | Riconoscimento rapido, XOR, tabella casi RSA + Python, AES ECB/CBC, PRNG |
-| **Binario ELF / `.exe` / `.pyc` / `.jar` / `.NET`** | [[BIN_Reverse_e_Pwn]] | Triage binario, Ghidra, GDB, decompilatori, `z3-solver`, protezioni ELF |
-| **Codice Python con `eval()` / Sandbox / Chatbot LLM** | [[PYTHON_PyJail_e_AI_Security]] | Modello a oggetti Python (`__mro__`, `ast`), rischi architetturali LLM/RAG |
-| **Domini, Profili, Foto da geolocalizzare o datare** | [[OSINT_Metodologia]] | Wayback Machine, `crt.sh`, `dig`, Reverse Image Search, Overpass Turbo |
+| Artefatto / Indizio nella Challenge                               | Apri subito questa scheda             | Cosa trovi dentro                                                                                               |
+| :---------------------------------------------------------------- | :------------------------------------ | :-------------------------------------------------------------------------------------------------------------- |
+| **Logistica, Wi-Fi, VPN, Credenziali, OBS, SHA256**               | [[INFO LOGISTICHE PER LA GARA]]       | Team 55, password Wi-Fi/CTF/Chat, check VPN, comandi hash video                                                 |
+| **Archivio con `docker-compose.yml`**                             | [[START A NEW CHALLENGE WITH DOCKER]] | `docker compose up` / `--build`, `ps`, `logs -f`, `down -v`, regola registry                                    |
+| **Comandi generici al volo / `curl` / Encoding / `venv`**         | [[99_COMANDI_RAPIDI_CLI]]             | `curl`, `tshark`, `sqlite3`, `jq`, Base64/Hex, `venv`, template Python                                          |
+| **File `.pcap` / `.pcapng` / Catture rete, USB o 2FA**            | [[PCAP_e_Wireshark]]                  | Wireshark, TLS `SSLKEYLOGFILE`, `tshark`, DNS/ICMP/USB Tastiera & Mouse, `pyotp`, `tcpdump`, `scapy`            |
+| **File `.php` / Upload / `?page=` / `==` / `extract` / `intval`** | [[WEB_PHP_Upload_LFI_e_TypeJuggling]] | Type Juggling (`0e...`, array/JSON), `preg_match`/`intval`, Upload, LFI, PHP wrappers                           |
+| **Web app, Cookie/JWT, `{{ }}`, GraphQL, XXE, Bot, Race**         | [[WEB_Auth_JWT_SSTI_e_OWASP]]         | Discovery, Cookie/JWT, SSTI, XSS/SSRF/IDOR, HPP, Race (`ThreadPoolExecutor`), GraphQL, XXE, Prototype Pollution |
+| **Login form / Errori SQL / `ORDER BY` / File `.db` `.sqlite`**   | [[WEB_SQLi_e_Database]]               | `sqlite3` read-only, UNION/`group_concat`, Sorting Oracle, Blind Python, `sqlmap`, bypass filtri                |
+| **IP, Porte TCP/UDP, DNS, HTTPS SNI, Tunnel & Proxy**             | [[NET_Recon_DNS_e_PortForwarding]]    | `nmap` TCP/UDP, `ss`, `curl --resolve`, `dig` (`TXT`/`AXFR`), `nc`, SSH `-L`/`-R`/`-D`, `socat`                 |
+| **Immagini, Audio, PDF, Memory Dump, Disk/DVD, `.git/`**          | [[FORENSICS_File_Disk_Stego_e_Git]]   | Magic bytes, `exiftool`, `binwalk`, stego, PDF (`pdftotext`/`qpdf`), `Volatility 3`, SleuthKit/`lsdvd`, `git`   |
+| **Hash, `.zip`/`.7z` protetti, Wordlist, Regole**                 | [[CRACKING_Hash_Archivi_e_Wordlist]]  | `hashid`, `/etc/shadow`, `john`, `hashcat`, archivi protetti, regole `.conf`, wordlist, `hydra`                 |
+| **Shell su macchina Linux / Permessi / Servizi locali**           | [[LINUX_Enumeration_e_Privesc]]       | Enumeration sistematica, SUID, capabilities, cron/`pspy64`, SSH, permessi                                       |
+| **Testi cifrati, Encoding, XOR, RSA, AES, Random**                | [[CRYPTO_RSA_AES_e_XOR]]              | Riconoscimento rapido, XOR, RSA (incl. `n`+`phi`), AES ECB/CBC/CTR, PRNG                                        |
+| **Binario ELF / `.exe` / `.pyc` / `.jar` / `.NET`**               | [[BIN_Reverse_e_Pwn]]                 | Triage, Ghidra, GDB/`pwndbg`, `z3-solver`, `pwntools`, Format String, Ret2Libc, Integer Overflow                |
+| **Python `eval()` / PyJail / Chatbot / Agente LLM**               | [[PYTHON_PyJail_e_AI_Security]]       | Modello a oggetti Python (`__mro__`, `ast`), Playbook CTF LLM/Prompt/Tool Calling, audit RAG                    |
+| **Domini, Profili, Foto da geolocalizzare o datare**              | [[OSINT_Metodologia]]                 | Wayback Machine, `crt.sh`, `dig`, Reverse Image Search, Overpass Turbo                                          |
 
 ---
 

@@ -2,21 +2,22 @@
 tags:
   - password-cracking
   - john
+  - hashcat
   - hydra
   - hashid
   - wordlists
 ---
 
-# 🔓 Cracking – Hash, Archivi Protetti, Wordlist & Hydra
+# 🔓 Cracking – Hash (`john`/`hashcat`), Archivi, Wordlist & Hydra
 
 ← Torna a [[00_INDEX_GARA]]
 
 > [!info] Quando aprire questo file
-> Devi **identificare e crackare un hash**, aprire un **`.zip` o `.7z` protetto da password**, **generare una wordlist mirata** (`cewl`, `crunch`, regole `john`), oppure fare **bruteforce di login (`hydra`)**.
+> Devi **identificare e crackare un hash** (`john` / `hashcat`), aprire un **`.zip` o `.7z` protetto da password**, **generare una wordlist mirata** (`cewl`, `crunch`, regole `john`), oppure fare **bruteforce di login (`hydra`)**.
 >
 > *Consiglio pratico:* applica sempre prima gli attacchi/regole più veloci, poi quelli più pesanti.
 
-**Mappa rapida:** [[#1. Wordlist Utili su Kali / Linux]] · [[#2. Identificazione Hash (`hashid` & `/etc/shadow`)]] · [[#3. John the Ripper & Archivi Protetti (`.zip` / `.7z` / `shadow`)]] · [[#4. Generazione Wordlist & Custom Rules (`crunch`, `cewl`, `john`)]] · [[#5. Bruteforce Servizi & Form HTTP (`hydra`)]]
+**Mappa rapida:** [[#1. Wordlist Utili su Kali / Linux]] · [[#2. Identificazione Hash (`hashid` & `/etc/shadow`)]] · [[#3. `john`, `hashcat` & Archivi Protetti (`.zip` / `.7z` / `shadow`)]] · [[#4. Generazione Wordlist & Custom Rules (`crunch`, `cewl`, `john`)]] · [[#5. Bruteforce Servizi & Form HTTP (`hydra`)]]
 
 ---
 
@@ -48,7 +49,7 @@ john --list=formats | grep -i <nome_hash>  # cerca il nome esatto del formato in
 
 ---
 
-## 3. John the Ripper & Archivi Protetti (`.zip` / `.7z` / `shadow`)
+## 3. `john`, `hashcat` & Archivi Protetti (`.zip` / `.7z` / `shadow`)
 
 ### Hash standard
 ```bash
@@ -62,7 +63,15 @@ john --single hashList
 john --min-length=3 --max-length=5 --wordlist=wordlist.txt hash.txt
 
 # Mostra le password già trovate per quel file hash
-john --show --format=raw-md4 hash.txt
+john --show --format=Raw-MD5 hash.txt
+```
+
+### `hashcat` rapido (alternativa GPU/CPU a `john`)
+```bash
+hashcat -m 0 hash.txt /usr/share/wordlists/rockyou.txt      # MD5
+hashcat -m 100 hash.txt /usr/share/wordlists/rockyou.txt    # SHA1
+hashcat -m 1000 hash.txt /usr/share/wordlists/rockyou.txt   # NTLM (Windows)
+hashcat -m 1400 hash.txt /usr/share/wordlists/rockyou.txt   # SHA256
 ```
 
 ### File `.zip` e `.7z` protetti

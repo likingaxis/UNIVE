@@ -13,9 +13,16 @@ tags:
 ← Torna a [[00_INDEX_GARA]]
 
 > [!info] Quando aprire questo file
-> Quando hai davanti un **file `.php`**, un **form di upload**, un parametro tipo **`?page=` / `?file=`**, un confronto debole **`==`**, **`strcmp()`**, **`in_array()`** o errori di **Path Traversal**.
+> Quando hai davanti un **file `.php`**, un **form di upload**, un parametro tipo **`?page=` / `?file=`**, confronti deboli **`==`**, **`strcmp()`**, **`in_array()`**, **`extract()`**, **`preg_match()`**, **`intval()`** o errori di **Path Traversal**.
 
 **Mappa rapida:** [[#1. PHP Type Juggling (`==` vs `===`)]] · [[#2. File Upload & Bypass dei Filtri]] · [[#3. LFI (Local File Inclusion), Path Traversal & PHP Wrappers]] · [[#4. Verifica nel Codice Sorgente (Audit Difensivo)]]
+
+| Cosa vedi nel `.php` o nel sito | Salta subito a |
+| :--- | :--- |
+| **`==`, `md5()`, `sha1()`, `strcmp()`, `in_array()`, `extract()`, `intval()`, `preg_match()`** | [[#1. PHP Type Juggling (`==` vs `===`)]] |
+| **Form di caricamento file / immagini (`/uploads/`, `Content-Type`, `getimagesize`)** | [[#2. File Upload & Bypass dei Filtri]] |
+| **Parametri `?page=`, `?file=`, `include()`, `require()`, `file_get_contents()`** | [[#3. LFI (Local File Inclusion), Path Traversal & PHP Wrappers]] |
+| **Audit difensivo / path handling in Python o PHP (`realpath`, `os.path.join`)** | [[#4. Verifica nel Codice Sorgente (Audit Difensivo)]] |
 
 ---
 
@@ -25,6 +32,9 @@ tags:
 - `==`, `!=` o `switch ($var)` su password, hash, token o ruoli.
 - `in_array($x, $list)` o `array_search($x, $list)` senza terzo parametro `true`.
 - `strcmp($a, $b)` o `md5($input)` su parametri non verificati con `is_string()`.
+- `extract($_GET)` / `parse_str($str)` senza flag `EXTR_SKIP`: permette di sovrascrivere variabili PHP già definite (es. `?is_admin=1`).
+- `preg_match('/^[a-z]+$/', $x)` senza modificatore `D`: un newline `%0a` alla fine della stringa bypassa `$` (`abc%0a<payload>`).
+- **`intval("123asd") == 123`:** `intval()` in PHP si ferma al primo carattere non numerico senza errori — un valore che inizia con un ID valido (`1...`) può superare controlli `in_array(intval($id), [1,2,3])` e poi finire in una query SQL o path.
 
 ### Tabella Payload Pronti
 
@@ -114,7 +124,7 @@ while True:
 - Bypass rimozione non ricorsiva di `../`: `....//....//....//etc/passwd` o URL-encoded `..%2F..%2F..%2Fetc%2Fpasswd`.
 
 ### PHP Wrappers (leggere sorgenti senza eseguirli!)
-- **Leggere codice sorgente PHP in Base64** (rivela credenziali in `config.php`, logica in `index.php`):
+- **Leggere codice sorgente PHP in Base64** (rivela credenziali in `config.php`, logica in `index.php`; ometti `.php` se il codice fa già `include($page . '.php')`):
   ```text
   ?page=php://filter/read=convert.base64-encode/resource=config.php
   ?page=php://filter/convert.base64-encode/resource=index
