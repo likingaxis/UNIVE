@@ -665,6 +665,7 @@ Let $X$ and $Y$ be two discrete random variables over the same finite domain $\m
 Their **statistical distance** is defined as:
 $$\boxed{\operatorname{SD}(X; Y) = \frac{1}{2} \sum_{z \in \mathcal{Z}} \left|\Pr[X=z] - \Pr[Y=z]\right|}$$
 The factor $\frac{1}{2}$ normalizes $\operatorname{SD}(X; Y)$ into $[0, 1]$: every probability excess where $\Pr[X=z] > \Pr[Y=z]$ is matched by an equal deficit where $\Pr[X=z] < \Pr[Y=z]$, so summing absolute differences counts the total shifted probability mass twice.
+4
 
 | Statistical distance | Meaning |
 | --- | --- |

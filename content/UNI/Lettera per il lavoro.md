@@ -1,0 +1,7 @@
+Gentile Team di Selezione,
+
+sono Luca Gugliotta /// /////
+
+Questo approccio è al centro di **VulcaTest**, il mio progetto di tesi triennale sviluppato con il CNIT NAM Lab, che continuo ad estendere per automatizzare il testing e il self-healing di macchine vulnerabili definite tramite Infrastructure as Code. Progettarlo da zero mi ha portato ad affrontare sfide architetturali concrete: dall'esecuzione di modelli quantizzati in locale, per eliminare la dipendenza da API esterne, fino all'orchestrazione degli agenti per garantirne l'affidabilità nelle fasi di analisi e riparazione. L'esperienza mi ha confermato che applicare l'AI alla cybersecurity richiede basi solide di sistemi operativi, reti e pentesting, motivandomi ad approfondire anche la governance e la protezione di questi sistemi in scenari complessi.
+
+Parallelamente allo studio, ricerco contesti pratici e ad alta pressione , tra CTF, competizioni di sicurezza offensiva e difensiva e hackathon di progettazione, in cui il lavoro di squadra è decisivo. In questi ambienti assumo con naturalezza un ruolo organizzativo, strutturando il flusso di lavoro, coordinando i compiti e individuando fin da subito use case e criticità: lo stesso approccio adottato nello sviluppo del prototipo **TutorAI** durante l'Hackathon Reply alla Sapienza.
