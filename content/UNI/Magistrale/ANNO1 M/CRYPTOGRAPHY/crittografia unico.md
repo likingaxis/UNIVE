@@ -1,19 +1,21 @@
 # Cryptography — Unified Study Compendium (Sapienza 2026/27 + Full Syllabus)
 
 > **Purpose:** Self-contained single-file Markdown + LaTeX reference for interactive exam prep with ChatGPT (Prof. Daniele Venturi, Sapienza University of Rome, A.Y. 2026/27).
-> - **Parts I–IV (Lectures 1–13):** Verified against **2026/27** slides (`L1–9, 11–13`), transcripts (`L3–10, 12–13`; no local transcript for `L1, L2, L11`; no separate slide PDF for `L10`), and course notes; supersedes prior years on notation/conventions.
-> - **Part V (Post-L13, §4.7 end–Ch. 9):** `[Provisional — Bianco 2025/26 + Katz–Lindell]`, repaired for mathematical typos, pending 2026/27 Lectures 14+.
+> - **Parts I–V (Lectures 1–16):** Verified against **2026/27** slides (`L1–9, 11–16`), transcripts (`L1–10, 12–16`; no local transcript for `L11`; no separate slide PDF for `L10`), and course notes; supersedes prior years on notation/conventions.
+> - **Part VI (Post-L16, Provisional Remainder — Bianco 2025/26 + Katz–Lindell):** `[Provisional — Bianco 2025/26 + Katz–Lindell]` (ICM/ROM/HMAC, Bianco Ch. 4–6 exercises, RSA-OAEP, Digital Signatures & FDH, Ch. 7 $\Sigma$-Protocols & Fiat–Shamir, Ch. 8 Lattices & PQC, Ch. 9 IBE), repaired for mathematical typos, pending 2026/27 Lectures 17+.
 
 ---
 
-## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–13)
+## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–16)
 
-> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lectures 1, 2, or 11 (L11 checked across all 23 slide pages).
+> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lecture 11 (`L11` checked across all 23 slide pages; `L10` has no separate local slide PDF).
 
-### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–13)
+### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–16)
 
 | Lecture | Topic / Theorem | Classroom Status (Transcript / Slides) |
 | :--- | :--- | :--- |
+| **L1** | **Thm. 1.1** (Perfect secrecy equivalence) exam relevance | Proved in full as a probability warm-up, **not** an exam theory-question target (*"not very deep, so this will not be part of a theoretical question"*) |
+| **L2** | **Shannon's 2nd limitation** (inherent one-time key reuse bound) | **Omitted** (*"proof is a bit more involved and I will just skip it"*; OTP 2-time XOR attack shown directly) |
 | **L3 (L2 ref)** | Matrix $\det(A) \neq 0 \bmod p$ & $\operatorname{SD}(X;Y)$ = max advantage | **Not proved** (*"simple observation"* / standard linear algebra) |
 | **L3** | **Thm. 2.4:** $t$-time MAC key size $\ge (t+1)\lambda$ | **Stated without proof** (*"combinatorial argument like Shannon... not so important"*) |
 | **L3–L4** | Step-3 PRNG `Refresh` (`/dev/random`/`Fortuna`) & multi-source extractors | **Skipped** (*"not going to cover... a little bit more involved"*) |
@@ -27,7 +29,10 @@
 | **L11** *(slides)* | Raw **CBC-MAC** FIL UF-CMA & **E-CBC-MAC** VIL PRF/MAC | Slide 22: FIL marked **`EXERCISE`**; VIL E-CBC-MAC stated as **`FACT`** without proof |
 | **L12** | **$\text{CPA} + \text{AUTH} \implies \text{CCA}$** formal write-up | Slides sketch direct split; transcript recommends 2-reduction $H_\bot$ proof & leaves full write-up as practice (*"fill the dots"*) |
 | **L12–L13** | Homomorphic Enc., TLS 1.2 MtE proof, key agility, rand. MACs, SHA-3 Sponge, Step-1 Compression internals | **Context only / out of depth** (*"not studying in a deep manner / not going to study"*) |
-| **L13** | **Merkle Tree** inclusion protocol & CR proof; **VIL Strengthened MD** | Inclusion protocol skipped; Merkle CR omitted (*"same proof"* as MD); VIL MD deferred to **L14** |
+| **L13** | **Merkle Tree** inclusion protocol & CR proof | Inclusion protocol out of scope; Merkle CR omitted (*"same proof"* as MD); VIL MD & compression heuristics completed in **L14** |
+| **L14** | **OWF $\not\to$ CRH** black-box impossibility, **Davies–Meyer ICM** proof, **PNT**, **AKS/Miller–Rabin**, **Lagrange**, **$\mathbb{Z}_p^*$ cyclicity**, general Bézout back-substitution | **Stated without proof / example only** (Euclidean halving & $(14,10)$ Bézout trace proved; Miller–Rabin/Carmichael intuition via Fermat test; ICM deferred) |
+| **L15** | **Active MitM-secure KE**, **EC group law**, **tight DDH random self-reducibility**, **full Naor–Reingold GGM proof** | **Deferred / intuition only** (active KE postponed to DSIG; EC chord-and-tangent rule & DDH-PRG stretch hybrid sketched; Naor–Reingold linked to GGM) |
+| **L16** | **Multi-bit PKCS #1 v1.5 CPA proof**, **$\text{FACTORING} \implies \text{RSA}$**, **$\text{TDP} \implies \text{PKE}$ formal proof**, **FHE** | Multi-bit RSA proof & $\text{FACTORING} \implies \text{RSA}$ **open**; TDP-to-PKE 1-bit hard-core proof **sketched** (*"five lines"*); FHE context only (IBE deferred/optional) |
 
 ### B. Classroom Exercises & Homework Ledger
 
@@ -36,16 +41,18 @@
 - **L10 (Mid-Course Checkpoint):** Ex. 1 (uniform ciphertexts vs. perfect secrecy); **Ex. 2a** ($n \to 2n$ PRG is OWF, **exam difficulty**); **Ex. 2b `[Tougher Homework]`** ($n \to n+1$ PRG is OWF); Ex. 3 (4 PRF candidates); **Ex. 4 `[Homework]`** (no SKE is unbounded CPA-secure). *(All solved in full.)*
 - **L11 (`Slides 5, 22`):** $0 \parallel F_K(m)$ UF-CMA not PRF (`Slide 5`, solved); raw CBC-MAC FIL UF-CMA (`Slide 22 EXERCISE`).
 - **L12 (`Slides 6, 13`):** PRF-OTP fails CCA (`Slide 6`, solved); **Break MtE in general** (`Slide 13 & Transcript`, solved).
+- **L14–L16:** Extended Euclidean trace on $(14, 10)$ (`L14`, solved); generator $g=3$ vs. $2$ in $\mathbb{Z}_7^*$ (`L14`); breaking DDH in $\mathbb{Z}_p^*$ via $\mathrm{QR}_p$ (`L15`, solved); breaking ElGamal CCA via re-randomization and multiplicative homomorphism (`L16`, solved).
 
 ### C. Prof. Venturi's Exam Calibration, Traps & Strategy Tips
 
-> ### 🎯 KEY EXAM ADVISORIES (Lectures 3, 6, 8, 10, 12)
-> 1. **Proof Style Arc (`L3`):** Early LHL combinatorics are dense, whereas **"later in the course the proofs will be much more intuitive."**
+> ### 🎯 KEY EXAM ADVISORIES (Lectures 1, 3, 6, 8, 10, 12, 14–16)
+> 1. **Exam Format & Practice Arc (`L1`, `L3`):** Written exam with **3 parts** (one per course block), each with **1 exercise + 1 theory question**; practice exercises week-by-week (*understanding theory ≠ solving exercises*). Early probability algebra (`Thm. 1.1`) will **not** be a theory exam question; **"later in the course the proofs will be much more intuitive."**
 > 2. **Two Exercise Types (`L6`):** *(i) Prove secure* (reduction/hybrid) or *(ii) break / disprove in general*. For universal claims (*"for every OWF/PRF"*), build `f_bad`/`F_bad` **on top of an assumed secure primitive** (`L6`, `L10`).
-> 3. **Hybrid "Rule of Thumb" (`L8`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots. Notice zero-loss **"perfect reductions"** (`L6`) vs. $1/2$ or $1/q$ losses.
+> 3. **Hybrid "Rule of Thumb" & Tightness (`L8`, `L15`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots. Notice zero-loss **"perfect reductions"** (`L6`, `L16` ElGamal) vs. $1/2$, $1/q$, or $\ell\cdot\varepsilon$ hybrid losses that govern real-world modulus sizes (`L15`).
 > 4. **Direct Exam Difficulty Benchmark (`L10`):** Ex. 2a ($n \to 2n$) is **"the same degree we might expect at exams"**; Ex. 2b ($n \to n+1$) is **"a bit tougher"** (*"at exams, [exercises are] a little bit easier"*). Exam statements will also specify domains/lengths **"more explicitly"**.
 > 5. **PRF Proof Traps (`L10` Ex. 3):** Don't fall for single-query uniformity (**Trap 1**: C1 $G'(k)\oplus x$). Before reducing, check if the attacker chooses the primitive's key (**clear advice** to refute C2 $F_x(k)$ with `F_bad`). And **"writing a reduction doesn't mean it is correct"**—verify **domain separation** so internal queries don't collide (C3 vs. C4).
 > 6. **Two Hypotheses $\implies$ Two Reductions (`L12`):** For $\text{CPA}+\text{AUTH}\implies\text{CCA}$, *"if I would have to prove this very formally, I would **not** do this reduction directly... make **two reductions**"* via $H_\bot$. Either two-world `Game(...,0/1)` or coin-flip `b <- {0,1}` notation is fine (`L7`).
+> 7. **Number-Theory & PKE Traps (`L14–L16`):** Keep assumption strength straight ($\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL}$, $\mathrm{RSA} \implies \mathrm{FACTORING}$, and DDH **fails** in $\mathbb{Z}_p^*$ even though DL seems hard). Never omit $\omega(\log \lambda)$ padding randomness or confuse **deterministic** PKE (always breaks CPA since $pk$ is public) with **re-randomizable / homomorphic** PKE (ElGamal is CPA-secure yet breaks CCA!).
 
 ---
 
@@ -54,8 +61,9 @@
 - **Part I (L1–4):** §1 SKE & Perfect Secrecy | §2 Shannon Bound & Unconditional MACs | §3 Extractors & LHL | §4 Computational Security & OWFs
 - **Part II (L5–8):** L5 PRGs & Hybrid Argument | L6 Goldreich–Levin & PRG-OTP | L7 PRFs & CPA | L8 GGM (PRF from PRG)
 - **Part III (L9–10):** L9 PRPs, 3-Round Luby–Rackoff, Modes & CTR | L10 Mid-Course Exercises & Homework Solutions
-- **Part IV (L11–13):** §1 Comp. MACs & CBC-MAC | §2 AE (`CPA+AUTH=>CCA`), E&M, MtE, EtM | §3 EtM Proof & CRHs up to Fixed-Length MD
-- **Part V (`[Provisional — Bianco 2025/26]`):** §1 VIL MD, ICM, ROM | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Number Theory | §4 Ch. 6 PKE, RSA, Signatures | §5 Ch. 7 $\Sigma$-Protocols & Fiat–Shamir | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
+- **Part IV (L11–14 opening):** §1 Comp. MACs & CBC-MAC | §2 AE (`CPA+AUTH=>CCA`), E&M, MtE, EtM | §3 EtM Proof & FIL CRHs | §4 VIL Strengthened MD & Compression Heuristics (L14)
+- **Part V (L14–16):** §1 Number Theory, Factoring & DH Assumptions (L14) | §2 $\mathrm{QR}_p$/EC & Primitives from NT (L15) | §3 Public-Key Encryption, RSA, TDPs & ElGamal (L16)
+- **Part VI (`[Provisional — Bianco 2025/26]`):** §1 ICM, ROM & HMAC | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Ex. (5.1) | §4 RSA-OAEP, Digital Signatures & Ch. 6 Ex. (6.1–6.5) | §5 Ch. 7 $\Sigma$-Protocols & Fiat–Shamir | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
 
 | Symbol | Meaning |
 | :--- | :--- |
@@ -65,12 +73,16 @@
 | $X \approx_c Y$, $X \approx_s Y$, $X \equiv Y$ | Computational indistinguishability, $\operatorname{SD}(X;Y)\le\operatorname{negl}(\lambda)$, identical distributions |
 | $\mathcal{R}(n,m)$, $\mathcal{P}(n,n)$ | All functions $\{0,1\}^n\to\{0,1\}^m$; all permutations on $\{0,1\}^n$ |
 | `AUTH`/`INT`, `Weak` vs. `Strong UF-CMA` | Ciphertext integrity; fresh message ($m^*\notin Q$) vs. fresh pair ($(m^*,\tau^*)\notin Q_{\text{pairs}}$) |
+| $\mathbb{Z}_n^*$, $\varphi(n)$, $\mathrm{QR}_p$ | Multiplicative units mod $n$ ($\gcd(a,n)=1$), Euler totient, quadratic residues mod $p$ |
+| $(\mathbb{G}, g, q) \gets \mathsf{GGen}(1^\lambda)$ | Cyclic group of prime order $q$ with generator $g$ |
+| $\mathrm{DL}, \mathrm{CDH}, \mathrm{DDH}$ | Discrete Log, Computational Diffie–Hellman, Decisional Diffie–Hellman assumptions |
+| $\mathrm{TDP}\ (\mathsf{KGen}, f, f^{-1})$ | Trapdoor permutation (public evaluation $f_{pk}$, secret trapdoor inversion $f^{-1}_{sk}$) |
 
 ---
 
 # Part I — Information-Theoretic Foundations and the Transition to Computational Security (Lectures 1–4)
 
-Modern cryptography replaces ad hoc cipher design with **provable security**, which requires three components: a precise mathematical definition of security, an explicit statement of the assumptions, and a mathematical proof that the construction meets the definition under those assumptions.
+Modern cryptography replaces pre-1950 trial-and-error cipher design (e.g., Caesar's 26-shift cipher or Enigma, broken once an attack was found) with **provable security** (initiated by Shannon and revolutionized in the 1980s by Goldwasser–Micali; now required in standards such as TLS 1.3 and NIST post-quantum algorithms). Provable security requires three components: a precise mathematical definition of security, an explicit statement of the assumptions, and a mathematical proof that the construction meets the definition under those assumptions.
 
 ---
 
@@ -78,14 +90,14 @@ Modern cryptography replaces ad hoc cipher design with **provable security**, wh
 
 ### 1.1 Communication Goals and Kerckhoffs's Principle
 
-Alice and Bob communicate over a channel observed or tampered with by an adversary, Eve, giving rise to two baseline security goals:
+Alice and Bob communicate over a channel observed or tampered with by an adversary, Eve, giving rise to two orthogonal baseline security goals:
 
 | Security goal | Adversarial threat | Required guarantee |
 | --- | --- | --- |
 | **Confidentiality** | Eve passively eavesdrops on ciphertext $c$ | Eve learns nothing new about plaintext $m$ beyond her prior knowledge |
-| **Integrity** | Eve intercepts $m$ (or $(m,\tau)$) and injects $m' \neq m$ | Bob detects tampering and rejects the forged message |
+| **Integrity & Authenticity** | Eve intercepts $m$ (or $(m,\tau)$) and injects $m' \neq m$ | Bob detects tampering and verifies that the message genuinely originated from Alice |
 
-In **Secret-Key Encryption (SKE)** (symmetric encryption), Alice and Bob share a secret key $k$ chosen uniformly at random in advance. By **Kerckhoffs's principle**, the encryption and decryption algorithms are completely public; security relies *exclusively* on the secrecy of $k$, since a short key is far easier to protect and rotate than an entire algorithm.
+In **Secret-Key Encryption (SKE)** (symmetric encryption), Alice and Bob share a secret key $k$ chosen uniformly at random in advance. By **Kerckhoffs's principle** (*no security by obscurity*), the encryption and decryption algorithms are completely public; security relies *exclusively* on the secrecy of $k$. Designing and standardizing a sound cipher takes 10–25+ years of research, whereas a compromised short key can simply be replaced. Note also that while brute-forcing a 256-bit key already exceeds the age of the universe, **unconditional security** goes further by removing *all* computational bounds—holding against arbitrary time, memory, or quantum computers.
 
 ```text
 Alice (m in M, k <- K) --[Enc(k, m) = c]--> (Eve observes c) --> Bob (knows k, Dec(k, c) = m)
@@ -115,7 +127,7 @@ A scheme is **unconditionally (information-theoretically) secure** if its securi
 > \Pr[M = m \mid C = c] = \Pr[M = m].
 > $$
 
-The condition $\Pr[C = c] > 0$ avoids conditioning on a zero-probability event. Even if Eve's prior is skewed (e.g., $\Pr[M = \text{"YES"}] = 0.8$), perfect secrecy guarantees her posterior belief after seeing $c$ remains $0.8$.
+The condition $\Pr[C = c] > 0$ avoids conditioning on a zero-probability event. Even if Eve's prior is skewed (e.g., $\Pr[M = \text{"YES"}] = 0.8$ or natural English text frequencies), perfect secrecy guarantees her posterior belief after seeing $c$ remains unchanged. Although no adversary variable appears explicitly in Definition 1.2, Eve is modeled implicitly as knowing the prior distribution $M$ (but not $K$) and conditioning on the observed ciphertext $c$. Since the definition quantifies over **every** distribution $M$, we never need to model how Alice chooses messages in practice.
 
 ### 1.3 The Equivalence Theorem of Perfect Secrecy
 
@@ -137,10 +149,13 @@ Verifying Definition 1.2 over all prior distributions of $M$ is cumbersome. The 
 > $$
 
 Two clarifications prevent common pitfalls with `(iii)`:
-1. It holds over a *random* key $K$, not for a fixed key $k$ (where $\operatorname{Enc}(k, m) = \operatorname{Enc}(k, m')$ for $m \neq m'$ would violate correctness).
+1. It holds over a *random* key $K$, not for a fixed key $k$ (where $\operatorname{Enc}(k, m) = \operatorname{Enc}(k, m')$ for $m \neq m'$ would violate correctness). In `(iii)` the probabilities are purely over $K \gets \mathcal{K}$ (with $m, m', c$ fixed constants), whereas `(i)` and `(ii)` are over $(M, K)$.
 2. It does *not* make the posterior $\Pr[M = m \mid C = c]$ uniform over $\mathcal{M}$; the posterior still equals Alice's prior $\Pr[M = m]$.
 
 As a quick check, for 1-bit XOR encryption $\operatorname{Enc}(k, m) = k \oplus m$ with $k, m \in \{0,1\}$ and uniform $K$, fixing $c = 1$ gives $\Pr[\operatorname{Enc}(K, 0) = 1] = \Pr[K = 1] = 1/2$ and $\Pr[\operatorname{Enc}(K, 1) = 1] = \Pr[K = 0] = 1/2$, and similarly $1/2 = 1/2$ for $c = 0$.
+
+> ### 🎯 [EXAM CALIBRATION — Lecture 1 Transcript]
+> Venturi notes that Theorem 1.1's proof is included as a probability-theory refresher to build intuition for Definition 1.2, **not** as an exam target (*"not very deep, so this will not be part of a theoretical question"*—later exam proofs are reduction/game-based rather than Bayes manipulations).
 
 **Proof of Theorem 1.1.**
 
@@ -185,9 +200,9 @@ $$
 
 **Perfect secrecy** follows from Theorem 1.1`(iii)`: for any $m \in \mathcal{M}$ and $c \in \mathcal{C}$, $K \oplus m = c \iff K = c \oplus m$, which is a single fixed key in $\{0,1\}^\ell$, so $\Pr[\operatorname{Enc}(K, m) = c] = 2^{-\ell}$ independently of $m$.
 
-However, OTP has two fundamental limitations:
+However, OTP has two fundamental limitations (and note that encryption in general never hides the message length $|m| = \ell$, since $\mathcal{M}$ is public):
 1. **Key length equals message length:** $|k| = |m| = \ell$.
-2. **One-time key only (two-time pad attack):** Encrypting two messages $m_1, m_2$ with the same key $k$ yields $c_1 \oplus c_2 = (k \oplus m_1) \oplus (k \oplus m_2) = m_1 \oplus m_2$, canceling $k$ and leaking the XOR of the plaintexts.
+2. **One-time key only (two-time pad attack):** By Kerckhoffs's principle, Eve knows whether Alice reuses a key (and splitting/repeating a half-length key across two halves of a message is equivalent to reusing the same key twice). Encrypting two messages $m_1, m_2$ with the same key $k$ yields $c_1 \oplus c_2 = (k \oplus m_1) \oplus (k \oplus m_2) = m_1 \oplus m_2$, canceling $k$ and leaking the XOR of the plaintexts—and if Eve knows $m_1$ (a known/chosen-plaintext preview), she immediately recovers $m_2 = c_1 \oplus c_2 \oplus m_1$.
 
 ---
 
@@ -203,15 +218,18 @@ The key-length barrier of OTP is inherent to perfect secrecy itself, not a quirk
 > |\mathcal{K}| \ge |\mathcal{M}|.
 > $$
 
-Note that $|\mathcal{K}|$ and $|\mathcal{M}|$ are set cardinalities: for $\mathcal{M} = \{0,1\}^\ell$, $|\mathcal{K}| \ge 2^\ell$, so fixed-length binary keys need at least $\ell$ bits. Intuitively, if $|\mathcal{K}| < |\mathcal{M}|$, decrypting an intercepted $c$ under every key yields at most $|\mathcal{K}|$ candidate plaintexts, immediately ruling out at least one plaintext and violating perfect secrecy.
+Note that $|\mathcal{K}|$ and $|\mathcal{M}|$ are set cardinalities: finite sets of size $|\mathcal{S}|$ require $\lceil \log_2 |\mathcal{S}| \rceil$ bits to represent, so for $\mathcal{M} = \{0,1\}^\ell$, $|\mathcal{K}| \ge 2^\ell$ means fixed-length binary keys need at least $\ell$ bits. Keys strictly *longer* than the message ($|\mathcal{K}| > |\mathcal{M}|$) are completely fine (one can simply ignore excess key bits and OTP with the prefix). Intuitively, if $|\mathcal{K}| < |\mathcal{M}|$, decrypting an intercepted $c$ under every key yields at most $|\mathcal{K}|$ candidate plaintexts, immediately ruling out at least one plaintext and violating perfect secrecy. (In practice, high-assurance military links still pair post-quantum/QKD key exchange with OTP because OTP resists even quantum adversaries.)
 
-**Proof of Theorem 2.1.** Suppose toward a contradiction that $\Pi$ is perfectly secret with $|\mathcal{K}| < |\mathcal{M}|$. Because perfect secrecy holds for every message distribution, let $M$ be **uniform** over $\mathcal{M}$ ($\Pr[M = m] = 1/|\mathcal{M}| > 0$ for all $m \in \mathcal{M}$), and fix any $c \in \mathcal{C}$ with $\Pr[C = c] > 0$ (which exists since $\sum_{c \in \mathcal{C}} \Pr[C = c] = 1$). Let
+**Proof of Theorem 2.1.** Suppose toward a contradiction that $\Pi$ is perfectly secret with $|\mathcal{K}| < |\mathcal{M}|$. Because perfect secrecy holds for every message distribution, fix $M$ **uniform** over $\mathcal{M}$ *before and independently of* the encryption scheme ($\Pr[M = m] = 1/|\mathcal{M}| > 0$ for every $m \in \mathcal{M}$, unaffected by the choice of $c$ or $\mathcal{M}'$ below), and fix any $c \in \mathcal{C}$ with $\Pr[C = c] > 0$ (which exists since $\sum_{c \in \mathcal{C}} \Pr[C = c] = 1$). Let
 
 $$
 \mathcal{M}' = \{ \operatorname{Dec}(k, c) : k \in \mathcal{K} \}.
 $$
 
 Because $\operatorname{Dec}(\cdot, c)$ is deterministic, $|\mathcal{M}'| \le |\mathcal{K}| < |\mathcal{M}|$, so there exists $m \in \mathcal{M} \setminus \mathcal{M}'$ with $\operatorname{Dec}(k, c) \neq m$ for all $k \in \mathcal{K}$. By correctness ($\operatorname{Dec}(k, \operatorname{Enc}(k, m)) = m$), no key $k \in \mathcal{K}$ satisfies $\operatorname{Enc}(k, m) = c$, forcing $\Pr[M = m \mid C = c] = 0 \neq 1/|\mathcal{M}| = \Pr[M = m]$, a contradiction. Thus $|\mathcal{K}| \ge |\mathcal{M}|$. $\qquad \square$
+
+> ### ⚠️ [PROOF OMITTED — Lecture 2 Transcript]
+> Shannon also proved a second theorem showing that the **one-time key reuse restriction is inherent** to every perfectly secret SKE scheme (not just OTP); Venturi omits this proof (*"a bit more involved and I will just skip it"*), noting that $|\mathcal{K}| \ge |\mathcal{M}|$ already suffices to motivate moving to computational security.
 
 ### 2.2 Game-Based Perfect Secrecy
 
@@ -233,7 +251,7 @@ outputs guess b' in {0, 1}        b' in {0, 1}
 >
 > equivalently $\operatorname{Game}_{\mathcal{A}}(0, m_0, m_1) \equiv \operatorname{Game}_{\mathcal{A}}(1, m_0, m_1)$ or $\Pr[b' = 1 \mid b = 1] = \Pr[b' = 1 \mid b = 0]$, over $K \gets \mathcal{K}$ and $\mathcal{A}$'s randomness.
 
-The definition requires the *difference* of probabilities to be zero, not that each probability is $0$ or $1/2$ (an adversary that always outputs $b' = 1$ yields $1 - 1 = 0$).
+The definition requires the *difference* of probabilities to be zero, not that each probability is $0$ or $1/2$ (an adversary that always outputs $b' = 1$ yields $1 - 1 = 0$, and what $b'=1$ signifies internally to $\mathcal{A}$ is arbitrary). Quantifying over all $m_0, m_1$ ensures that even two messages differing in a single bit (or any predicate) remain indistinguishable. While introducing $\mathcal{A}$ is unnecessary for unconditional security itself, this exact challenger–adversary game becomes the template for computational security (where $\mathcal{A}$ becomes PPT and the zero bound relaxes to $\operatorname{negl}(\lambda)$).
 
 > **Theorem 2.2 (Equivalence of Game-Based and Shannon Perfect Secrecy).** An SKE scheme $\Pi = (\operatorname{Enc}, \operatorname{Dec})$ satisfies Definition 1.2 if and only if it satisfies Definition 2.1.
 
@@ -251,7 +269,7 @@ $$
 \operatorname{Tag} : \mathcal{K} \times \mathcal{M} \to \mathcal{T}.
 $$
 
-Alice sends $(m, \tau)$ in the clear with $\tau = \operatorname{Tag}(k, m)$; upon receiving $(m', \tau')$, Bob accepts $m'$ iff $\operatorname{Tag}(k, m') = \tau'$. Eve succeeds in a **MAC forgery** if, after observing legitimate pair(s), she outputs a fresh message $m' \neq m$ with a valid tag $\tau' = \operatorname{Tag}(k, m')$. Unlike perfect secrecy, MAC security permits a tiny forgery probability $\varepsilon$ (e.g., $2^{-80}$ or $2^{-128}$).
+Alice sends $(m, \tau)$ in the clear with $\tau = \operatorname{Tag}(k, m)$; upon receiving $(m', \tau')$, Bob accepts $m'$ iff $\operatorname{Tag}(k, m') = \tau'$. Eve succeeds in a **MAC forgery** if, after observing legitimate pair(s), she outputs a fresh message $m' \neq m$ with a valid tag $\tau' = \operatorname{Tag}(k, m')$. Replaying $(m, \tau)$ unchanged does *not* count as a forgery ($m' \neq m$ excludes replay attacks, which applications prevent separately via nonces, counters, or timestamps). Notice also that Eve is free to reuse the observed tag value $\tau' = \tau$ on a *different* message $m' \neq m$, and that unlike perfect secrecy, MAC security permits a tiny forgery probability $\varepsilon$ (e.g., $2^{-80}$ or $2^{-128}$) taken strictly over the uniform key $K \gets \mathcal{K}$.
 
 > **Definition 2.2 (One-Time $\varepsilon$-Statistical MAC Security).** A deterministic MAC $\operatorname{Tag} : \mathcal{K} \times \mathcal{M} \to \mathcal{T}$ is **one-time $\varepsilon$-statistically secure** if for every pair of distinct messages $m, m' \in \mathcal{M}$ ($m \neq m'$) and every $\tau, \tau' \in \mathcal{T}$ with $\Pr[\operatorname{Tag}(K, m) = \tau] > 0$,
 >
@@ -265,7 +283,7 @@ Alice sends $(m, \tau)$ in the clear with $\tau = \operatorname{Tag}(k, m)$; upo
 > \Pr_{K \gets \mathcal{K}}\bigl[\operatorname{Tag}(K, m) = \tau \;\big|\; \operatorname{Tag}(K, m_1) = \tau_1, \dots, \operatorname{Tag}(K, m_t) = \tau_t\bigr] \le \varepsilon.
 > $$
 
-Here *"one-time"* restricts Alice to authenticating at most one message under $k$; Eve remains computationally unbounded. Three Lecture 2 exercises illustrate the definition:
+Here *"one-time"* restricts Alice to authenticating at most one message under $k$; Eve remains computationally unbounded. Three Lecture 2 exercises illustrate the definition (where the game lets $\mathcal{A}$ choose $m$ directly under cryptography's worst-case/pessimistic modeling):
 
 1. **$\varepsilon = 0$ is impossible ($|\mathcal{M}| \ge 2$, finite $\mathcal{T}$):** Guessing $\tau' \gets \mathcal{T}$ uniformly at random for any $m' \neq m$ matches $\operatorname{Tag}(k, m')$ with probability $1/|\mathcal{T}|$, so $\varepsilon \ge 1/|\mathcal{T}| > 0$.
 2. **OTP fails as a MAC:** If $\operatorname{Tag}(k, m) = k \oplus m$, seeing $(m, \tau)$ in the clear reveals $k = \tau \oplus m$, allowing forgery on any $m'$ with probability $1$.
@@ -283,7 +301,7 @@ Adversary A                                        Challenger C (samples k <- K)
 
 ### 2.4 Pairwise Independent Hash Families and Affine Hashing over $\mathbb{Z}_p$
 
-A single public hash function allows anyone to forge tags, so Alice and Bob use a public **keyed hash family** $\mathcal{H} = \{h_k : \mathcal{M} \to \mathcal{T}\}_{k \in \mathcal{K}}$ indexed by a secret key $k \gets \mathcal{K}$.
+A single public hash function allows anyone to forge tags, so Alice and Bob use a public **keyed hash family** $\mathcal{H} = \{h_k : \mathcal{M} \to \mathcal{T}\}_{k \in \mathcal{K}}$ indexed by a secret key $k \gets \mathcal{K}$ (distinct from unkeyed/public-seed cryptographic hashes like SHA or MD5 studied in Lectures 13–14). Requiring $m \neq m'$ in Definition 2.4 is essential: if $m = m'$, $(h_K(m), h_K(m))$ lies on the diagonal and can never be uniform over $\mathcal{T} \times \mathcal{T}$.
 
 > **Definition 2.4 (Pairwise Independent Hash Family).** A keyed hash family $\mathcal{H} = \{h_k : \mathcal{M} \to \mathcal{T}\}_{k \in \mathcal{K}}$ is **pairwise independent** if for every pair of distinct inputs $m, m' \in \mathcal{M}$ ($m \neq m'$) and all $\tau, \tau' \in \mathcal{T}$, over $K \gets \mathcal{K}$,
 >
@@ -353,7 +371,7 @@ Degree-$t$ polynomials over $\mathbb{Z}_p$ similarly yield $(t+1)$-wise independ
 
 > ### ⚠️ [PROOF OMITTED & CONTEXT — Lecture 3 Transcript]
 > - **Theorem 2.4 ($(t+1)\lambda$ bound) & linear algebra prerequisite:** Venturi omits the combinatorial proof of Theorem 2.4 (focus on the takeaway: linear key growth rules out unbounded-message unconditional MACs) and uses $\det(A) \neq 0 \pmod p \implies$ invertibility without proof.
-> - **L2 exercise recap:** Showing $\varepsilon = 0$ statistical security is impossible for MACs was assigned at the end of Lecture 2 (*no local L2 transcript exists*).
+> - **L2 exercise recap:** Showing $\varepsilon = 0$ statistical security is impossible for MACs (and proving equivalence with the one-time MAC game) was assigned at the end of Lecture 2; the affine family $h_{a,b}(m) = (am + b) \bmod p$ was previewed at the end of L2 and proved in L3.
 
 Together with Shannon's bound $|\mathcal{K}| \ge |\mathcal{M}|$, Theorem 2.4 shows that reusing a single short key across arbitrarily many messages is impossible under unconditional security.
 
@@ -1811,7 +1829,7 @@ which is non-negligible. **End of proof.**
 
 ---
 
-# Part IV — Message Authentication, Authenticated Encryption, and Collision-Resistant Hashing (Lectures 11–13)
+# Part IV — Message Authentication, Authenticated Encryption, and Collision-Resistant Hashing (Lectures 11–14 Opening)
 
 Symmetric encryption (CTR, CBC) ensures **confidentiality** against passive CPA eavesdroppers, leaving open **computational integrity** (MACs without one-time key limits) and **chosen-ciphertext (CCA) security** against active ciphertext tampering. Resolving both leads to **collision-resistant hash functions (CRHs)** at the Minicrypt/Cryptomania boundary.
 
@@ -2270,8 +2288,7 @@ Merkle trees provide: (1) **parallelism** across nodes at each level, and (2) **
 
 > ### ⚠️ [OMITTED & DEFERRED IN LECTURE 13 — Transcript Lines 171, 197, 203, 243–245]
 > - **Formal Merkle inclusion-proof protocol:** **Out of scope** (*"I'm not going to formalize this, okay, because we are not going to study this kind of proof in this course"*).
-> - **Merkle-tree CR proof:** **Omitted in lecture** because it mirrors the fixed-length MD backward-scan proof (*"we are not going to prove the security of the Merkle tree, but actually the proof is actually the same"*).
-> - **Step 1 compression functions & Step 2 VIL Strengthened MD:** Only fixed-length ($d$ blocks) MD is proved in Lecture 13; **variable-input-length Strengthened Merkle–Damgård** (and the unpadded VIL MD counterexample) plus compression-function constructions are **deferred to Part V** (*"not go much into the details... mostly theoretical"*, *"I'm gonna prove in the next lecture"*).
+> - **Merkle-tree CR proof:** **Omitted in lecture** because it mirrors the fixed-length MD backward-scan proof (*"we are not going to prove the security of the Merkle tree, but actually the proof is actually the same"*). *(Variable-input-length Strengthened MD and compression-function constructions follow directly in §4 below from Lecture 14.)*
 
 #### The Fixed-Length Merkle–Damgård (MD) Transform
 For $d$ blocks $x = (x_1, \dots, x_d) \in (\{0,1\}^n)^d$, set $y_0 = 0^n$, compute $y_i = \mathsf{cmps}_s(x_i, y_{i-1})$ for $i = 1, \dots, d$, and output $H_s(x) = y_d \in \{0,1\}^n$:
@@ -2300,72 +2317,369 @@ In both cases $B$ outputs a valid collision for $\mathsf{cmps}_s$ in polynomial 
 
 *(Why compare the full pair $(x_j, y_{j-1})$ rather than just $y_{j-1} \neq y'_{j-1}$? Two chains can agree on $y_{j-1} = y'_{j-1}$—always true at $y_0 = y'_0 = 0^n$—while differing on $x_j \neq x'_j$; checking the full $2n$-bit input pair handles both cases uniformly.)*
 
-*(Note for Part V: Unpadded MD fails for variable lengths—e.g., if $\mathsf{cmps}_s(0^n, 0^n) = 0^n$, prepending $0^n$ blocks creates collisions. Part V covers **Strengthened MD** with a length-encoding final block, **Davies–Meyer** in the **Ideal Cipher Model**, and the **Random Oracle Model / HMAC**.)*
+---
+
+## 4. Variable-Input-Length Merkle–Damgård and Compression Heuristics (Lecture 14, Slides 1–6)
+
+### 4.1 Why Plain Merkle–Damgård Fails for Variable-Input-Length (VIL) Inputs
+
+Theorem 3.4 applies only when both colliding strings share a fixed block count $d$. Once inputs can vary in length, plain unpadded Merkle–Damgård is **not** collision-resistant in general across all collision-resistant compression functions.
+
+**Counterexample (Lecture 14, Slide 1):** Consider a compression function $\mathsf{cmps}_s : \{0,1\}^{2n} \to \{0,1\}^n$ satisfying $\mathsf{cmps}_s(0^{2n}) = 0^n$ (having a fixed point at $0^{2n}$ does not contradict collision resistance of $\mathsf{cmps}_s$ itself). Because $H^{\mathrm{MD}}_s$ initializes $y_0 = 0^n$, prepending a $0^n$ block keeps the chaining state stuck at $\mathsf{cmps}_s(0^n, 0^n) = 0^n$, so for **every** $x \in (\{0,1\}^n)^d$:
+
+$$
+H^{\mathrm{MD}}_s(x) = H^{\mathrm{MD}}_s(0^n \parallel x).
+$$
+
+As Venturi clarified in Q&A, this counterexample does not claim every compression function satisfies $\mathsf{cmps}_s(0^{2n}) = 0^n$; rather, it rules out proving a *generic* theorem for all CR compression functions without encoding input lengths. The structural flaw is that one legal input ($x$) is a **suffix** of another legal input ($0^n \parallel x$), so their chains coincide from the point where $x_1$ enters.
+
+### 4.2 The Strengthened Merkle–Damgård Transform
+
+To block cross-length collisions, restrict valid inputs using a **suffix-free encoding** so that no legal encoded input is ever a suffix of another legal encoded input.
+
+> **Definition 4.1 (Strengthened Merkle–Damgård Transform).** Let $\{\mathsf{cmps}_s : \{0,1\}^{2n} \to \{0,1\}^n\}_{s \in \{0,1\}^\lambda}$ be a compression-function family. Given a message $x = (x_1, \dots, x_d) \in (\{0,1\}^n)^d$ (assuming the encoded length fits in $n$ bits, e.g., $n \ge 128 \implies d < 2^{128}$), form the $(d+1)$-block sequence $x_1, \dots, x_d, \langle \ell \rangle$ where $\langle \ell \rangle \in \{0,1\}^n$ encodes the input length in bits (or equivalently the block count $\langle d \rangle$—both ensure distinct lengths yield distinct final blocks), initialize $y_0 = 0^n$, iterate $y_i = \mathsf{cmps}_s(x_i, y_{i-1})$ for $i = 1, \dots, d$, and output
+>
+> $$
+> H^*_s(x) = y_{d+1} = \mathsf{cmps}_s(\langle d \rangle \parallel y_d) \in \{0,1\}^n.
+> $$
+
+*(Classroom Q&A: even if $x = 1^n \parallel 1^n \parallel 1^n$ yields $x \parallel \langle 3n \rangle$ whose encoding bits happen to be all ones, inputs of different lengths still differ in their final block $\langle \ell \rangle$, so neither encoded string can be a suffix of the other. Returning to $x$ vs. $0^n \parallel x$ now produces $x_1, \dots, x_d, \langle d \rangle$ versus $0^n, x_1, \dots, x_d, \langle d+1 \rangle$.)*
+
+> **Theorem 4.2 (VIL Collision Resistance of Strengthened Merkle–Damgård).** If $\{\mathsf{cmps}_s : \{0,1\}^{2n} \to \{0,1\}^n\}_{s \in \{0,1\}^\lambda}$ is collision-resistant, then the strengthened Merkle–Damgård family $\{H^*_s\}$ is collision-resistant for variable-input-length inputs.
+
+**Proof (Lecture 14, Slide 4).** Given $s \gets \{0,1\}^\lambda$, suppose PPT adversary $A$ outputs distinct $x = (x_1, \dots, x_d)$ and $x' = (x'_1, \dots, x'_{d'})$ ($x \neq x'$) with $H^*_s(x) = H^*_s(x')$, and let $y_d, y'_{d'}$ denote the chaining values before the length block:
+1. **Case 1 ($d' = d$):** Same proof as fixed-length MD (Theorem 3.4) over the $(d+1)$-block inputs $(x_1, \dots, x_d, \langle d \rangle)$ and $(x'_1, \dots, x'_d, \langle d \rangle)$: if $y_d \neq y'_d$, the final compression call already collides; if $y_d = y'_d$, scanning backward locates the largest $j \in \{1, \dots, d\}$ with $(x_j, y_{j-1}) \neq (x'_j, y'_{j-1})$ colliding under $\mathsf{cmps}_s$.
+2. **Case 2 ($d' \neq d$):** Because $\langle d \rangle \neq \langle d' \rangle$, the inputs to the final compression call automatically differ while their outputs match:
+   $$
+   \mathsf{cmps}_s(\langle d \rangle \parallel y_d) = H^*_s(x) = H^*_s(x') = \mathsf{cmps}_s(\langle d' \rangle \parallel y'_{d'}),
+   $$
+   immediately yielding a collision for $\mathsf{cmps}_s$.
+
+In both cases the reduction extracts a valid $\mathsf{cmps}_s$ collision with the same probability as $A$. $\qquad \square$
+
+Real-world hash functions **MD5**, **SHA-1**, and **SHA-2** use this strengthened Merkle–Damgård structure.
+
+### 4.3 Building Compression Functions: Theoretical Barrier vs. AES Davies–Meyer Heuristic
+
+How is the underlying compression function $\mathsf{cmps}_s$ built (Step 1)?
+- **Theoretical barrier (Lecture 14, Slide 5):** Unlike PRGs, PRFs, CPA/CCA encryption, and MACs (which all follow from OWFs), it is **impossible to construct CRHs generically (black-box) from OWFs**. *(Note by contrast that digital signatures can theoretically be built from OWFs, though impractically; in practice both CRHs and efficient signatures move beyond Minicrypt.)* Theoretical provable CRHs instead rely on concrete structured assumptions such as `FACTORING` or Discrete Logarithm (see Part V §2.3).
+- **Practical heuristic (Davies–Meyer from AES, Slides 5–6):** Practical designs instantiate compression heuristically from a block cipher such as AES:
+  $$
+  \mathsf{cmps}(s, x) = \mathrm{AES}_s(x) \oplus x
+  $$
+  (using $s$ as the block-cipher key and feed-forward $\oplus x$ so knowing $s$ still does not let an attacker invert via $\mathrm{AES}_s^{-1}$). Crucially, **PRF security of AES does not prove collision resistance**: PRF security holds only when the key $s$ is **secret and uniformly random**, whereas in a CRH the seed $s$ is **public** and known/chosen by the adversary (removing the secret-key barrier that prevented inverting/replacing AES with a random table). Heuristic compression design is where historical standards such as MD5 and SHA-1 broke; **SHA-3** adopts a different permutation-based sponge approach (formal details skipped).
+
+> ### ⚠️ [PROOF OMITTED / SCOPE — Lecture 14, Slides 5–6]
+> The black-box separation $\mathrm{OWF} \not\to \mathrm{CRH}$ and any formal Ideal Cipher Model (ICM) proof of Davies–Meyer are omitted in class (*"we will not study this"*; see Part VI §1 for the provisional ICM/ROM summary).
 
 ---
 
-# Part V — Post-Lecture-13 Material and Bianco Chapter 4 Solved Exercises [Provisional — Bianco 2025/26]
+# Part V — Number Theory, Diffie–Hellman, and Public-Key Encryption (Lectures 14–16)
 
-> **Provenance:** Sourced from Simone Bianco's 2025/26 notes (*Cryptography.pdf*, Ch. 4.7–9) and Katz–Lindell (cross-checked with Laurenti's notes where noted). **Not yet verified against Prof. Venturi's 2026/27 slides or transcripts.**
+Minicrypt relied on unstructured minimal assumptions ($\approx P \neq NP$, OWFs, or AES). Achieving **collision-resistant hashing** in theory, **key exchange** over public channels, and **public-key encryption** requires **structured concrete hardness assumptions**, drawn classically from **number theory** and post-quantumly from **lattices**. *(Classroom context: Shor's quantum algorithm breaks classical number-theoretic assumptions in quantum polynomial time, though current quantum hardware has only factored small integers such as $21$; nevertheless, "harvest now, decrypt later" motivates transitioning to post-quantum schemes, while number theory remains essential both for today's deployed standards and as mathematical foundation for lattices.)*
 
 ---
 
-## 1. End of §4.7 — Variable-Input-Length CRHs, Davies–Meyer, ICM, and ROM
+## 1. Modular Arithmetic, Factoring, and Diffie–Hellman Assumptions (Lecture 14, Slides 6–22)
 
-*(Continues directly from Lecture 13, which established collision resistance of the plain Merkle–Damgård transform for fixed-input-length (FIL) messages $x \in (\{0,1\}^n)^d$.)*
+### 1.1 Modular Arithmetic, $\mathbb{Z}_n^*$, and Euler's Totient
 
-### 1.1 Why Plain Merkle–Damgård Fails for Variable-Input-Length (VIL) Inputs
+For modulus $n$, let $\mathbb{Z}_n = \{0, 1, \dots, n-1\}$ with arithmetic modulo $n$:
+- **$(\mathbb{Z}_n, +)$ is an abelian group:** closed, associative, commutative, with identity $0$ and additive inverses $-a \bmod n$. Addition, multiplication, and Euclidean division modulo $n$ all run in polynomial time $\mathrm{poly}(\log n) = \mathrm{poly}(\lambda)$ in the binary length of $n$ (not exponential in $\log n$).
+- **$(\mathbb{Z}_n, \cdot)$ is not a group in general:** multiplicative inverses do not always exist.
 
-In the FIL setting, any two distinct inputs $x, x' \in \{0,1\}^{dn}$ share the same block count $d$, so tracing backward from $H_s(x) = H_s(x')$ locates a last block $i \in [d]$ where $(x_i, y_{i-1}) \neq (x'_i, y'_{i-1})$ collides under $h_s$. Once messages can have different lengths ($d \neq d'$), the chains are no longer aligned from a common starting block. Because collision resistance of $\mathcal{H} = \{h_s : \{0,1\}^{2n} \to \{0,1\}^n\}_{s \in \{0,1\}^\lambda}$ does not prevent a fixed point such as $h_s(0^{2n}) = 0^n$, prepending $0^n$ blocks keeps the chaining state stuck at $y_0 = 0^n$, yielding trivial cross-length collisions:
-$$H_s(x) = H_s(0^n \| x) = H_s(0^{2n} \| x) = \cdots.$$
+> **Lemma 1.1 (Non-Coprime Elements Are Not Invertible).** If $\gcd(a, n) > 1$, then $a \in \mathbb{Z}_n$ is not invertible modulo $n$.
 
-### 1.2 The Strengthened Merkle–Damgård Transform
+**Proof (Lecture 14, Slides 7–8).** Assume toward a contradiction that $a$ is invertible, so there exists $b \in \mathbb{Z}_n$ with $a \cdot b \equiv 1 \pmod n$. Then $ab = 1 + qn$ for some integer $q \ge 0$, so $\gcd(a, n)$ divides both $ab$ and $qn$, hence divides $ab - qn = 1$. This forces $\gcd(a, n) = 1$, contradicting $\gcd(a, n) > 1$. $\qquad \square$
 
-To prevent collisions across different lengths, we make the block sequence **suffix-free** (no message representation is a suffix of another) by appending a final compression call taking an $n$-bit encoding of the block count $d$.
+Conversely, as Corollary 1.2 shows next, $\gcd(a, n) = 1$ guarantees invertibility. This motivates the multiplicative group of units:
 
-#### Definition 4.19 (Strengthened Merkle–Damgård Transform)
+$$
+\mathbb{Z}_n^* = \{ a \in \mathbb{Z}_n : \gcd(a, n) = 1 \}, \qquad \varphi(n) = \#\mathbb{Z}_n^* \text{ (Euler's totient function)}.
+$$
 
-Let $\mathcal{H} = \{h_s : \{0,1\}^{2n} \to \{0,1\}^n\}_{s \in \{0,1\}^\lambda}$ be a compression-function family. The **strengthened Merkle–Damgård transform** $\mathcal{H}^*_{\mathrm{MD}} = \{H^*_s : \{0,1\}^* \to \{0,1\}^n\}_{s \in \{0,1\}^\lambda}$ on an input partitioned into $d$ blocks $x = (x_1, \dots, x_d)$ with $x_i \in \{0,1\}^n$ and $1 \le d < 2^n$ operates as:
-1. Initialize $y_0 = 0^n$.
-2. For each $i \in [d]$, compute $y_i = h_s(x_i \| y_{i-1})$.
-3. Output $y = h_s(\langle d \rangle \| y_d)$, where $\langle d \rangle \in \{0,1\}^n$ is an injective $n$-bit binary encoding of $d$.
+Two special cases cover almost all of classical cryptography (stated without general proof on Slide 8):
+1. **$n = p \cdot q$ for distinct primes $p, q$:** $\varphi(n) = (p - 1)(q - 1)$.
+2. **$n = p$ prime:** every nonzero residue mod $p$ is coprime to $p$, so $\mathbb{Z}_p^* = \{1, \dots, p-1\}$ and $\varphi(p) = p - 1$.
 
-*(For arbitrary bitstrings $m \in \{0,1\}^*$, injective bit-padding such as $10^*$ aligns $m$ to $n$-bit blocks with $|m|$ encoded in the final block; restricting $d < 2^n$ is harmless since $n \ge 128$.)*
+### 1.2 Extended Euclidean Algorithm and Square-and-Multiply
 
-#### Theorem 4.9 (Collision Resistance of Strengthened Merkle–Damgård)
+> **Theorem 1.2 (Euclidean Algorithm & Bézout's Identity).** Given integers $a, b$, we can compute $\gcd(a, b)$ in polynomial time, and we can also find integers $u, v \in \mathbb{Z}$ such that $a u + b v = \gcd(a, b)$.
+>
+> **Corollary 1.2 (Efficient Modular Inversion).** If $\gcd(a, n) = 1$, then $a$ is invertible modulo $n$: finding $u, v$ with $a u + n v = 1$ gives $a u \equiv 1 \pmod n$, so $u \equiv a^{-1} \pmod n$.
 
-If $\mathcal{H} = \{h_s : \{0,1\}^{2n} \to \{0,1\}^n\}_{s \in \{0,1\}^\lambda}$ is collision-resistant, then $\mathcal{H}^*_{\mathrm{MD}}$ is collision-resistant for variable-input-length (VIL) messages (up to $2^n - 1$ blocks).
+**Proof of Theorem 1.2 (Lecture 14, Slides 10–13).** Assume $a \ge b > 0$. Because any common divisor of $(a, b)$ divides $a \bmod b$ and vice versa, $\gcd(a, b) = \gcd(b, a \bmod b)$. Setting $r_0 = a, r_1 = b$ and iterating Euclidean division $r_{i-1} = r_i q_i + r_{i+1}$ with $0 \le r_{i+1} < r_i$ preserves $\gcd(a, b) = \gcd(r_i, r_{i+1})$ until $r_{t+1} = 0$, returning $\gcd(a, b) = r_t$.
 
-**Proof.** Given $s \in_R \{0,1\}^\lambda$, suppose a PPT adversary $\mathcal{A}(s)$ outputs distinct $x = (x_1, \dots, x_d)$ and $x' = (x'_1, \dots, x'_{d'})$ ($x \neq x'$) with $H^*_s(x) = H^*_s(x')$, and let $y_0, \dots, y_d$ and $y'_0, \dots, y'_{d'}$ be their intermediate chaining values.
-- **Case 1 ($d \neq d'$):** Since $\langle \cdot \rangle$ is injective, $\langle d \rangle \neq \langle d' \rangle$, so $\langle d \rangle \| y_d \neq \langle d' \rangle \| y'_{d'}$ while
-  $$h_s(\langle d \rangle \| y_d) = H^*_s(x) = H^*_s(x') = h_s(\langle d' \rangle \| y'_{d'}),$$
-  directly yielding a collision for $h_s$.
-- **Case 2 ($d = d'$):**
-  - If $y_d \neq y'_d$, then $\langle d \rangle \| y_d \neq \langle d \rangle \| y'_d$, so the final call again yields an immediate collision for $h_s$.
-  - If $y_d = y'_d$, then the inner plain $d$-block Merkle–Damgård evaluations agree on distinct $d$-block inputs; by the FIL Merkle–Damgård reduction (Proposition 4.4 / Lecture 13), scanning backward locates the largest $i \in [d]$ with $(x_i, y_{i-1}) \neq (x'_i, y'_{i-1})$ and $y_i = y'_i$, yielding a collision $(x_i \| y_{i-1},\; x'_i \| y'_{i-1})$ for $h_s$.
+To prove polynomial running time (despite $a$ having $\lambda$ bits, so $O(a)$ steps would be exponential), we claim **remainders at least halve every two steps**: $r_{i+2} \le r_i / 2$ for all $0 \le i \le t - 2$:
+- If $r_{i+1} \le r_i / 2$, then $r_{i+2} < r_{i+1} \le r_i / 2$ immediately.
+- Otherwise $r_i > r_{i+1} > r_i / 2$. Since $q_{i+2} \ge 1$,
+  $$
+  r_{i+2} = r_i \bmod r_{i+1} = r_i - q_{i+2} r_{i+1} \le r_i - r_{i+1} < r_i - \frac{r_i}{2} = \frac{r_i}{2}.
+  $$
+Thus every two steps shrink the remainder by at least $1$ bit, terminating in $O(\log a) = O(\lambda)$ divisions and $O(\log^3 a) = \mathrm{poly}(\lambda)$ bit operations. To compute Bézout coefficients $(u, v)$, reverse the division equations starting from $r_t$ *(demonstrated by example rather than formal induction in class)*:
 
-In all cases our reduction extracts a collision for $h_s$ with the same probability that $\mathcal{A}$ succeeds, contradicting the collision resistance of $\mathcal{H}$. $\blacksquare$
+*Example ($a = 14,\ b = 10$, Slide 13):* $14 = 1 \cdot 10 + 4$, $10 = 2 \cdot 4 + 2$, $4 = 2 \cdot 2 + 0 \implies \gcd(14, 10) = 2$. Reversing:
+$$
+2 = 10 - 2 \cdot 4 = 10 - 2 \cdot (14 - 1 \cdot 10) = (-2) \cdot 14 + 3 \cdot 10 \implies u = -2,\ v = 3. \qquad \square
+$$
 
-### 1.3 Merkle Trees
+#### Modular Exponentiation via Square-and-Multiply (Slide 14)
 
-Instead of chaining linearly, a **Merkle tree** arranges evaluations of $h_s : \{0,1\}^{2n} \to \{0,1\}^n$ in a binary tree: leaves hold message blocks $x_1, \dots, x_d$ (e.g., $d = 2^D$ at depth $D$), and each internal node computes $h_s(\text{left} \| \text{right})$ up to a single $n$-bit root digest. Tracing downward from a root collision to the first node whose two children differ preserves collision resistance (for fixed depth or length-encoded trees), while enabling parallel evaluation across levels and compact $O(\log d)$-sized inclusion proofs (used e.g. in blockchain commitments).
+Computing $a^b \bmod n$ by multiplying $a$ by itself $b$ times would take exponential time when $b$ is $\lambda$-bit. Writing $b = (b_d, \dots, b_0)_2 = \sum_{i=0}^d b_i 2^i$ in binary decomposes
+$$
+a^b \equiv \prod_{i=0}^d a^{b_i 2^i} \equiv (a)^{b_0} \cdot (a^2)^{b_1} \cdot (a^4)^{b_2} \cdots (a^{2^d})^{b_d} \pmod n.
+$$
+Repeatedly squaring $a \mapsto a^2 \mapsto a^4 \mapsto \cdots \bmod n$ and multiplying by the current power whenever $b_i = 1$ requires $O(\log b) = \mathrm{poly}(\lambda)$ modular multiplications.
 
-### 1.4 Practical Compression Functions, Davies–Meyer, and the Ideal Cipher Model (ICM)
+### 1.3 Prime Generation, Primality Testing, and `FACTORING`
 
-Real-world hashes (MD5, SHA-1, SHA-2) follow strengthened Merkle–Damgård using fast heuristic compression functions rather than algebraic number-theoretic or lattice constructions. A standard block-cipher-based design is the **Davies–Meyer construction**:
-$$h(x_1, x_2) = E_{x_1}(x_2) \oplus x_2,$$
-where the message block $x_1$ serves as the key and the chaining value $x_2$ serves as both plaintext and feed-forward mask (preventing trivial inversion even when an attacker picks $x_1$). Crucially, Davies–Meyer *cannot* be proven collision-resistant solely from assuming $E$ is a PRP: modifying $E$ at two points so $E'_{0^n}(0^n) = 0^n$ and $E'_{1^n}(1^n) = 1^n$ preserves PRP security yet produces $h(0^n, 0^n) = 0^n = h(1^n, 1^n)$. Instead, Davies–Meyer is proven collision-resistant in the **Ideal Cipher Model (ICM)**, where $E_K(\cdot)$ is modeled as an independent truly random permutation for each key $K$, accessible solely via forward ($E_K$) and inverse ($E_K^{-1}$) oracle queries.
+Constructing RSA moduli requires generating random $\lambda$-bit primes efficiently:
+- **Theorem (Prime Number Theorem — PNT, stated without proof):** Primes are infinite and the prime-counting function $\pi(x) = \#\{\text{primes} \le x\}$ satisfies $\pi(x) \ge x / \log x$. Consequently, sampling $x \gets [2^\lambda - 1]$ uniformly yields a prime with non-negligible probability
+  $$
+  \Pr[x \text{ prime} : x \in [2^\lambda - 1]] \ge \frac{(2^\lambda - 1)/\log(2^\lambda - 1)}{2^\lambda - 1} \approx \frac{1}{3\lambda}.
+  $$
+- **Fact (`PRIMES` $\in \mathbf{P}$, stated without proof):** Testing whether a candidate integer $n$ is prime runs in polynomial time—deterministically via **AKS** (theoretical, slow) and practically via the randomized PPT **Miller–Rabin** algorithm (which fixes the false positives of the Fermat test on **Carmichael numbers**). Repeating random sampling + primality testing $O(\lambda^2)$ times generates a $\lambda$-bit prime with overwhelming probability.
 
-### 1.5 Hash-Based MACs and the Random Oracle Model (ROM)
+> **Assumption 1.3 (`FACTORING` Is a OWF).** Sampling random $\lambda$-bit primes $p, q$ and outputting $n = p \cdot q$ defines a one-way function: no PPT adversary given $(1^\lambda, n)$ recovers $(p, q)$ except with negligible probability.
+
+The best classical factoring algorithm is the **Number Field Sieve**, which runs in sub-exponential time ($\approx 2^{n^\alpha}$ for $0 < \alpha < 1$, not polynomial); **Shor's algorithm** solves factoring in quantum polynomial time.
+
+### 1.4 Euler's Theorem, Fermat's Little Theorem, and Cyclicity of $\mathbb{Z}_p^*$
+
+> **Theorem 1.4 (Euler's Theorem & Fermat's Little Theorem).** For all $a \in \mathbb{Z}_n^*$:
+> - **(i) Euler's Theorem:** $a^{\varphi(n)} \equiv 1 \pmod n$ (so $\varphi(n)$ is the order of $\mathbb{Z}_n^*$).
+> - **(ii) Modular exponent reduction:** $a^b \equiv a^{b \bmod \varphi(n)} \pmod n$ for any integer $b \ge 0$.
+> - **(iii) Fermat's Little Theorem:** When $n = p$ is prime, $a^{p-1} \equiv 1 \pmod p$ (so $p - 1$ is the order of $\mathbb{Z}_p^*$).
+
+**Proof (Lecture 14, Slides 17–19).**
+- `(i)` follows from **Lagrange's theorem** *(stated without proof)*: the cyclic subgroup $\{a^0, a^1, \dots, a^{d-1}\}$ generated by $a$ has multiplicative order $d$ dividing the group size $|\mathbb{Z}_n^*| = \varphi(n)$, so $\varphi(n) = d \cdot k$ and $a^{\varphi(n)} = (a^d)^k \equiv 1^k \equiv 1 \pmod n$.
+- `(ii)` follows from `(i)`: writing $b = q \cdot \varphi(n) + (b \bmod \varphi(n))$ gives $a^b \equiv (a^{\varphi(n)})^q \cdot a^{b \bmod \varphi(n)} \equiv a^{b \bmod \varphi(n)} \pmod n$.
+- `(iii)` follows from `(i)` by setting $n = p$ prime, where $\varphi(p) = p - 1$. $\qquad \square$
+
+*(Remark on Slide 18: `(iii)` motivates the naive **Fermat primality test**—given $n$, check $a^{n-1} \bmod n$ for random bases $a$; if $\not\equiv 1$ then $n$ is definitely composite, whereas if $\equiv 1$ say "probably prime". Carmichael numbers are composite integers that pass for every coprime $a$, motivating Miller–Rabin.)*
+
+**Cyclicity of $\mathbb{Z}_p^*$ (Slides 19–20):** For every prime $p$, the group $\mathbb{Z}_p^*$ is **cyclic** *(stated without proof; a generator can also be found efficiently)*: there exists a **generator** $g \in \mathbb{Z}_p^*$ whose powers enumerate the entire group,
+$$
+\{g^0, g^1, g^2, \dots, g^{p-2}\} = \mathbb{Z}_p^*.
+$$
+*Example in $\mathbb{Z}_7^* = \{1, 2, 3, 4, 5, 6\}$ (Slides 19–20):* $g = 3$ is a generator ($\{3^0, 3^1, 3^2, 3^3, 3^4, 3^5\} = \{1, 3, 2, 6, 4, 5\}$), whereas $2$ is **not** a generator because $2^0=1, 2^1=2, 2^2=4, 2^3=1 \pmod 7$ cycles at order $3$.
+
+### 1.5 Diffie–Hellman Key Exchange and the DL / CDH / DDH Assumptions
+
+Diffie and Hellman proposed sharing a secret key over a public channel observed by a **passive** eavesdropper Eve (initially over $\mathbb{G} = \mathbb{Z}_p^*$, though as Lecture 15 shows, $\mathbb{Z}_p^*$ itself fails DDH and must be replaced by a prime-order group):
+
+```text
+Alice (samples x <- Z_{p-1})                         Bob (samples y <- Z_{p-1})
+                     X = g^x mod p
+                  ------------------>    (Eve observes X, Y)
+                     Y = g^y mod p
+                  <------------------
+SK = (g^y)^x = g^{xy} mod p                          SK = (g^x)^y = g^{xy} mod p
+```
+
+Analyzing passive security motivates three progressively stronger hardness assumptions (Slides 21–22):
+- **Discrete Logarithm (`DL`) Assumption:** $f(x) = g^x \bmod p$ is a one-way function: given $g^x \bmod p$ for random $x$, no PPT adversary recovers $x$ except with negligible probability. The best classical algorithm is **Index Calculus** (sub-exponential time in $\mathbb{Z}_p^*$).
+- **Computational Diffie–Hellman (`CDH`) Assumption:** Given $(g^x, g^y)$ for independent random $x, y$, no PPT adversary computes $g^{xy}$ with non-negligible probability (capturing that Eve cannot compute the DH session key $SK$).
+- **Decisional Diffie–Hellman (`DDH`) Assumption:** Given $(g^x, g^y, Z)$ for independent random $x, y, z$, no PPT adversary distinguishes a real DH tuple from a random group element:
+  $$
+  (g^x,\ g^y,\ g^{xy}) \approx_c (g^x,\ g^y,\ g^z).
+  $$
+  `DDH` is needed in cryptography because downstream symmetric primitives (like AES or PRF-OTP) require a **pseudorandom** key, not merely one that is hard to compute in full.
+
+**Assumption Hierarchy (Slide 22):**
+$$
+\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL}.
+$$
+Indeed, an adversary breaking `DL` recovers $x$ and computes $(g^y)^x = g^{xy}$ (breaking `CDH`), while an adversary breaking `CDH` computes $g^{xy}$ and tests $Z \stackrel{?}{=} g^{xy}$ (breaking `DDH`). Conversely, **nobody knows whether $\mathrm{DL} \implies \mathrm{CDH}$**, and Lecture 15 proves that `DDH` **does not hold** in $\mathbb{Z}_p^*$ even though `DL` appears hard there.
+
+---
+
+## 2. DDH-Friendly Groups and Cryptographic Primitives from Number Theory (Lecture 15, Slides 1–9)
+
+### 2.1 Why DDH Fails in $\mathbb{Z}_p^*$
+
+> **Proposition 2.1 (`DDH` Is Easy in $\mathbb{Z}_p^*$).** For any odd prime $p$, the DDH problem in $\mathbb{Z}_p^* = \langle g \rangle$ is broken in polynomial time with advantage $1/4$.
+
+**Proof (Lecture 15, Slides 1–3).** Define the set of **quadratic residues** modulo $p$:
+$$
+\mathrm{QR}_p = \{ y \in \mathbb{Z}_p^* : y = x^2 \text{ for } x \in \mathbb{Z}_p^* \} = \{ y : y = g^z,\ z \text{ even} \}.
+$$
+We can efficiently test whether $y \in \mathrm{QR}_p$ via **Euler's Criterion** ($y^{(p-1)/2} \equiv 1 \pmod p$):
+- If $y = g^{2z'}$ (even exponent), then $y^{(p-1)/2} \equiv g^{z'(p-1)} = (g^{p-1})^{z'} \equiv 1 \pmod p$ by Fermat's Little Theorem.
+- If $y = g^{2z'+1}$ (odd exponent), then $y^{(p-1)/2} \equiv (g^{2z'+1})^{(p-1)/2} = (g^{p-1})^{z'} \cdot g^{(p-1)/2} \equiv 1 \cdot g^{(p-1)/2} \not\equiv 1 \pmod p$, since $g$ has order $p - 1 > (p-1)/2$.
+
+Thus half of $\mathbb{Z}_p^*$ are squares and half are non-squares. For random $x, y, z \gets \mathbb{Z}_{p-1}$:
+- $g^z \in \mathrm{QR}_p$ with probability $1/2$ (since $z$ is even w.p. $1/2$).
+- $g^{xy} \in \mathrm{QR}_p$ iff $xy$ is even, which happens iff $x$ is even or $y$ is even (or both), i.e. with probability $1 - \frac{1}{2}\cdot\frac{1}{2} = \frac{3}{4}$.
+
+A PPT distinguisher given $(X = g^x,\ Y = g^y,\ Z)$ simply checks $Z^{(p-1)/2} \stackrel{?}{\equiv} 1 \pmod p$ and outputs $1$ iff $Z \in \mathrm{QR}_p$, achieving distinguishing advantage $|3/4 - 1/2| = 1/4$. $\qquad \square$
+
+*(Classroom Q&A: restricting $x, y$ to be odd fails too—$g^x$ would no longer be uniform and $g^{xy}$ would always be a non-square while $g^z$ is a non-square w.p. $1/2$. The real fix is changing the group so every group element is a square.)*
+
+### 2.2 DDH-Friendly Groups: Safe-Prime $\mathrm{QR}_p$, Elliptic Curves, and $\mathsf{GGen}$
+
+Two standard group families restore `DDH` hardness (Slides 3–4):
+1. **Quadratic residues modulo a safe prime:** Choose $p = 2q + 1$ where both $p$ and $q$ are prime. Then $\mathbb{G} = \mathrm{QR}_p$ is still **cyclic** and has **prime order** $q = (p-1)/2$. All elements are squares, no nontrivial subgroups exist, and no `DDH` attack faster than solving `DL` is known.
+2. **Prime-order Elliptic Curves:** Consider a cubic curve modulo a prime $p$ (standard Weierstrass form $y^2 \equiv x^3 + ax + b \pmod p$ plus a formal identity point at infinity). Defining $P + Q = R$ geometrically by intersecting the line through $P, Q$ with the curve at $-R$ and reflecting across the $x$-axis gives an abelian group (group-law proof omitted). **Why Elliptic Curves are preferred in practice:** Index Calculus exploits modular arithmetic structure in $\mathbb{Z}_p^*/\mathrm{QR}_p$, whereas only slower generic algorithms work on elliptic curves; thus equivalent security needs ~300–340-bit EC parameters instead of ~2048-bit modular integers.
+
+Going forward, abstract the group setup with a PPT generator $(\mathbb{G}, g, q) \gets \mathsf{GGen}(1^\lambda)$ outputting a cyclic group $\mathbb{G} = \langle g \rangle$ of prime order $q$ (with $|q|$ chosen for $\lambda$-bit security against best-known attacks). Three practical caveats noted in Lecture 15:
+- **Active security (MitM):** Unauthenticated Diffie–Hellman is passive-secure only; defending against active tampering requires authenticating messages via digital signatures (deferred until signatures are introduced).
+- **Group elements vs. random key bits:** A DDH-derived key $g^{xy}$ is pseudorandom in $\mathbb{G}$, not automatically a uniform bitstring; practical protocols (such as TLS 1.3) pass $g^{xy}$ through a **KDF / computational extractor** (heuristically SHA-2 / HKDF).
+- **Parameter backdoors:** In standardized elliptic-curve PRGs (e.g., NIST Dual_EC revealed by Snowden), choosing a second public element $h = g^x$ while secretly retaining $x$ lets the parameter creator predict future PRG outputs.
+
+### 2.3 Rebuilding PRGs, PRFs, and CRHs from Number Theory
+
+Algebraic hardness yields all symmetric primitives—and also CRHs, overcoming the OWF black-box barrier (Slides 5–9):
+
+1. **PRG from `DDH` (Slides 5–6):** For $(\mathbb{G}, g, q) \gets \mathsf{GGen}(1^\lambda)$,
+   $$
+   G_{g, q}(x, y) = (g^x,\ g^y,\ g^{xy}) \in \mathbb{G}^3 \qquad \bigl((x, y) \gets \mathbb{Z}_q^2\bigr)
+   $$
+   is immediately a PRG over $\mathbb{G}^3$ by `DDH`. Reusing $x$ improves stretch to length-doubling ($\mathbb{Z}_q^{\ell+1} \to \mathbb{G}^{2\ell+1}$):
+   $$
+   G_{g, q}(x, y_1, \dots, y_\ell) = (g^x,\ g^{y_1}, g^{xy_1},\ g^{y_2}, g^{xy_2},\ \dots,\ g^{y_\ell}, g^{xy_\ell}).
+   $$
+   A simple **hybrid argument** replaces $g^{xy_1}, \dots, g^{xy_\ell}$ with independent random $g^{z_1}, \dots, g^{z_\ell}$ one by one, losing a factor $\ell$ in distinguishing advantage ($\ell \cdot \varepsilon$). *(Remark on **reduction tightness**: random self-reducibility of `DDH` can amplify a single `DDH` challenge into $\ell$ tuples simultaneously, avoiding the $\ell$-factor loss—important when sizing real-world primes, though omitted in detail.)*
+
+2. **Naor–Reingold PRF from `DDH` (Slides 6–8):** Let $\vec{a} = (a_0, a_1, \dots, a_n) \gets \mathbb{Z}_q^{n+1}$ be the secret key and $x = (x_1, \dots, x_n) \in \{0,1\}^n$. Define $F_{q, g, \vec{a}} : \{0,1\}^n \to \mathbb{G}$ by
+   $$
+   F_{q, g, \vec{a}}(x_1, \dots, x_n) = g^{\, a_0 \prod_{i=1}^n a_i^{x_i}}.
+   $$
+   As Slide 7 illustrates, this is **"GGM in disguise"**: place $g^{a_0}$ at the tree root; at level $i \in \{1, \dots, n\}$, apply the secret-keyed 2-way expander $G_{q, g, a_i}(g^b) = G_0(g^b) \parallel G_1(g^b) = (g^b,\ g^{a_i b})$ (left branch `0` keeps the exponent unchanged; right branch `1` multiplies the exponent by $a_i$). Security follows by the same level-by-level GGM induction under `DDH` (full proof left as an extension of Lecture 8).
+
+3. **CRH from `DL` (Slides 8–9):** Over any cyclic group $\mathbb{G}$ of **prime order** $q$ with public elements $(g_1, g_2) \in \mathbb{G}^2$ (where $g_2 = g$ and $g_1 \gets \mathbb{G}$ is uniform), define $H_{g_1, g_2} : \mathbb{Z}_q^2 \to \mathbb{G}$ by
+   $$
+   H_{g_1, g_2}(x_1, x_2) = g_1^{x_1} \cdot g_2^{x_2}.
+   $$
+
+   > **Theorem 2.2 (Collision Resistance from `DL`).** If the `DL` assumption holds over prime-order $\mathsf{GGen}(1^\lambda)$, then $\{H_{g_1, g_2}\}$ is collision-resistant.
+
+   **Proof (Lecture 15, Slides 8–9).** Given a PPT collision finder $A_{\mathrm{CR}}$ against $\{H_{g_1, g_2}\}$, build a PPT solver $A_{\mathrm{DL}}$ against the `DL` challenger $\mathcal{C}_{\mathrm{DL}}$ receiving $(\mathbb{G}, g, y = g^x, q)$:
+   1. $A_{\mathrm{DL}}$ sets $g_2 = g$ and $g_1 = y$, and runs $A_{\mathrm{CR}}(\mathbb{G}, g_1, g_2, q)$.
+   2. When $A_{\mathrm{CR}}$ returns a valid collision $(x_1, x_2) \neq (x'_1, x'_2)$ with $g_1^{x_1} g_2^{x_2} = g_1^{x'_1} g_2^{x'_2}$, rearranging gives
+      $$
+      g_1^{x_1 - x'_1} = g_2^{x'_2 - x_2}.
+      $$
+   3. Because $(x_1, x_2) \neq (x'_1, x'_2)$ and $g_2 = g \neq 1_{\mathbb{G}}$ has **prime order** $q$, we must have $x_1 - x'_1 \not\equiv 0 \pmod q$ (otherwise $1_{\mathbb{G}} = g_2^{x'_2 - x_2}$ would force $x_2 \equiv x'_2 \pmod q$, contradicting distinctness). Since $q$ is prime, $(x_1 - x'_1)^{-1} \bmod q$ always exists, so $A_{\mathrm{DL}}$ computes and outputs
+      $$
+      \log_g y = (x'_2 - x_2)(x_1 - x'_1)^{-1} \bmod q
+      $$
+      with the exact same probability that $A_{\mathrm{CR}}$ succeeds, contradicting `DL`. $\qquad \square$
+
+---
+
+## 3. Public-Key Encryption: RSA, Trapdoor Permutations, and ElGamal (Lecture 16, Slides 1–17)
+
+### 3.1 The Asymmetric Paradigm, PKI, and Identity-Based Encryption Overview
+
+Public-key cryptography removes the pre-shared key assumption and splits into two core primitives (Slide 1):
+- **Public-Key Encryption (PKE):** Bob generates $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$ and publishes $pk$; Alice encrypts $c \gets \mathsf{Enc}(pk, m)$ using only $pk$, and Bob recovers $m = \mathsf{Dec}(sk, c)$ using $sk$.
+- **Digital Signatures (DSIG):** Alice holds $(sk, pk)$, signs $\sigma \gets \mathsf{Sign}(sk, m)$, and anyone verifies $\mathsf{Vrfy}(pk, m, \sigma) \in \{0, 1\}$ (Accept/Reject) using only $pk$—providing non-repudiation (in contrast to zero-knowledge). *(Formal DSIG security is covered later; Part VI §4 contains the provisional Bianco treatment.)*
+
+**Implicit necessary assumption — Public-Key Infrastructure (PKI, Slide 2):** Both primitives silently assume Alice and Bob **trust that $pk$ actually belongs to its claimed owner**; otherwise Eve substitutes her own $pk_E$ in a MitM attack (just as unauthenticated DH falls to MitM unless messages are authenticated). In practice, **Certificate Authorities (CAs)** *certify* public keys by signing `(identity, pk)` bindings, forming certificate chains anchored in root CA public keys hardwired into operating systems and browsers (with certificate expiration and revocation lists CRLs/OCSP forming the primary practical bottleneck).
+
+**Identity-Based Encryption overview (Shamir 1984, Slide 3):** To eliminate certificates (since a raw 2000-bit `pk` reveals no human identity), Shamir proposed using an arbitrary identifier such as $\mathrm{ID}_{\mathrm{Bob}}$ (email, SSN) directly as Bob's public key. Because anyone knows $\mathrm{ID}_{\mathrm{Bob}}$, Bob cannot generate his matching secret key alone; a central **Key Generation Center (KGC)** holding a master secret key `MSK` issues $\mathrm{SK}_{\mathrm{Bob}}$. IBE trades PKI management for **key escrow** (the KGC can decrypt all ciphertexts unless decentralized via MPC) and leads toward fine-grained **Attribute-Based Encryption** *(context only in L16; see Part VI §7 for provisional formalizations)*.
+
+### 3.2 PKE Security Definitions: `IND-CPA` and `IND-CCA`
+
+> **Definition 3.1 (`IND-CPA` and `IND-CCA` for PKE, Slides 5–6).** For a PKE scheme $\Pi = (\mathsf{KGen}, \mathsf{Enc}, \mathsf{Dec})$:
+> - **$\mathsf{Game}^{\mathrm{cpa}}_{\Pi, A}(\lambda, b)$:** Challenger samples $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$ and sends $pk$ to $A$; $A$ outputs equal-length $(m^*_0, m^*_1)$; Challenger sends $c^* \gets \mathsf{Enc}(pk, m^*_b)$; $A$ outputs $b' \in \{0, 1\}$. $\Pi$ is **IND-CPA secure** if $\mathsf{Game}^{\mathrm{cpa}}_{\Pi, A}(\lambda, 0) \approx_c \mathsf{Game}^{\mathrm{cpa}}_{\Pi, A}(\lambda, 1)$ for all PPT $A$.
+> - **$\mathsf{Game}^{\mathrm{cca}}_{\Pi, A}(\lambda, b)$:** Identical to CPA, except $A$ additionally has oracle access to $\mathsf{Dec}_{sk}(\cdot)$ before and after the challenge on any ciphertext $c \neq c^*$.
+
+**Key consequence vs. SKE:** Because $A$ receives $pk$ upfront, $A$ can run $\mathsf{Enc}(pk, \cdot)$ locally without an encryption oracle. Consequently, **no deterministic PKE scheme can be `IND-CPA` secure** (given $c^*$, $A$ simply tests whether $\mathsf{Enc}(pk, m^*_0) = c^*$).
+
+### 3.3 Textbook RSA, Randomized Padding, and the `RSA` Assumption
+
+The first concrete PKE scheme (Rivest–Shamir–Adleman) builds on modular arithmetic mod $n = pq$ (Slides 4–5):
+- **$\mathsf{KGen}(1^\lambda)$:** Sample random $\lambda$-bit primes $p, q$, set $n = p \cdot q$ and $\varphi(n) = (p-1)(q-1)$, pick $e, d$ satisfying $e \cdot d \equiv 1 \pmod{\varphi(n)}$ (e.g., fixed $e$ coprime to $\varphi(n)$ and $d = e^{-1} \bmod \varphi(n)$ via Extended Euclidean). Output $pk = (n, e)$, $sk = (n, d)$.
+- **$\mathsf{Enc}_{pk}(m \in \mathbb{Z}_n^*)$:** $c = m^e \bmod n$.
+- **$\mathsf{Dec}_{sk}(c)$:** $c^d \bmod n$.
+
+**Correctness:** Since $ed = t \cdot \varphi(n) + 1$ for some integer $t$, Euler's theorem gives $c^d \equiv (m^e)^d \equiv (m^{\varphi(n)})^t \cdot m \equiv 1 \cdot m \equiv m \pmod n$.
+
+**Security status of RSA (Slides 5, 7–9):**
+1. **Textbook RSA is not `IND-CPA` secure** because $\mathsf{Enc}$ is deterministic.
+2. **Randomized padding (`PKCS #1 v1.5` idea):** Define $c = (m \parallel r)^e \bmod n$ for random $r$ (plus structural formatting bits).
+   - **Randomness length:** $|r|$ must be $\omega(\log \lambda)$; if $|r| = O(\log \lambda)$, $A$ can enumerate all $2^{|r|} = \mathrm{poly}(\lambda)$ candidates and test $(m^*_b \parallel r)^e \stackrel{?}{=} c^*$.
+   - **1-bit messages ($|m| = 1$):** Provably `IND-CPA` secure—not from `FACTORING` directly, but under the **RSA Assumption** (given $(n, e)$ and $x^e \bmod n$ for $x \gets \mathbb{Z}_n^*$, no PPT adversary outputs $x$ except with negligible probability). Clearly $\mathrm{RSA} \implies \mathrm{FACTORING}$ (factoring $n$ reveals $\varphi(n)$ and $d = e^{-1} \bmod \varphi(n)$), whereas whether $\mathrm{FACTORING} \implies \mathrm{RSA}$ remains open.
+   - **Practical lengths ($|m| \approx |r|$):** CPA security of PKCS #1 v1.5 padding under the RSA assumption alone remains **unproven** (CCA-secure OAEP in the ROM is left in provisional Part VI §4.1).
+
+### 3.4 Trapdoor Permutations (`TDP`) and `IND-CPA` PKE from Any `TDP`
+
+Plain OWFs/OWPs cannot yield PKE via black-box constructions; what RSA exemplifies is a **trapdoor permutation (TDP)** (Slides 9–11):
+
+> **Definition 3.2 (Trapdoor Permutation — `TDP`).** A **trapdoor permutation** is a triple of PPT algorithms $\Pi = (\mathsf{KGen}, f, f^{-1})$ where $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$, $f_{pk} : \mathcal{X} \to \mathcal{X}$ is an efficiently computable permutation, $f^{-1}_{sk}(f_{pk}(x)) = x$ for all $x \in \mathcal{X}$, and $f_{pk}$ is one-way given only $pk$.
+
+In RSA, $f_{pk}(x) = x^e \bmod n$ and $f^{-1}_{sk}(y) = y^d \bmod n$ over $\mathcal{X} = \mathbb{Z}_n^*$, which is one-way under the `RSA` assumption.
+
+> **Theorem 3.3 (`TDP`s Imply `IND-CPA` PKE).** If trapdoor permutations exist, then `IND-CPA`-secure PKE exists for messages of arbitrary polynomial length.
+
+**Proof sketch (Lecture 16, Slides 10–11).** By Goldreich–Levin (or specific predicates like RSA's LSB), every one-way permutation $f_{pk}$ admits a hard-core predicate $h_{pk} : \mathcal{X} \to \{0, 1\}$. For 1-bit messages $m \in \{0, 1\}$, define
+$$
+\mathsf{Enc}(pk, m) = \bigl(f_{pk}(r),\ h_{pk}(r) \oplus m\bigr) \qquad (r \gets \mathcal{X}),
+$$
+with decryption $\mathsf{Dec}(sk, (c_0, c_1)) = c_1 \oplus h_{pk}(f^{-1}_{sk}(c_0))$. Given $f_{pk}(r)$, $h_{pk}(r) \approx_c U_1$ masks $m$ just like OTP (see Part VI Problem 6.1 for the formal reduction). Multi-bit messages $m \in \{0, 1\}^n$ can be encrypted bit-by-bit using independent randomness $r_1, \dots, r_n$, yielding long ciphertexts. $\qquad \square$
+
+### 3.5 ElGamal PKE, Full `IND-CPA` Proof, and `IND-CCA` Insecurity
+
+Under `DDH`, **ElGamal PKE** encrypts entire group elements in a single compact ciphertext without bit-by-bit Goldreich–Levin (Slides 12–17):
+- **$\mathsf{KGen}(1^\lambda)$:** Sample $(\mathbb{G}, g, q) \gets \mathsf{GGen}(1^\lambda)$ and $x \gets \mathbb{Z}_q$; set $pk = (\mathbb{G}, g, q, h = g^x)$ and $sk = x$.
+- **$\mathsf{Enc}(pk, m \in \mathbb{G})$:** Sample $r \gets \mathbb{Z}_q$ and output $c = (c_1, c_2) = (g^r,\ h^r \cdot m)$.
+- **$\mathsf{Dec}(sk, (c_1, c_2))$:** Output
+  $$
+  \frac{c_2}{(c_1)^x} = \frac{h^r \cdot m}{(g^r)^x} = \frac{h^r \cdot m}{(g^x)^r} = \frac{h^r \cdot m}{h^r} = m.
+  $$
+
+> **Theorem 3.4 (`IND-CPA` Security of ElGamal).** Under the `DDH` assumption for $\mathsf{GGen}$, ElGamal PKE is `IND-CPA` secure.
+
+**Proof (Lecture 16, Slides 13–15).** Let $G(\lambda, b) = \mathsf{Game}^{\mathrm{cpa}}_{\Pi, A}(\lambda, b)$, where $A$ receives $pk = h = g^x$, submits $(m^*_0, m^*_1)$, and receives $(c^*_1 = g^r,\ c^*_2 = h^r \cdot m^*_b)$. Define hybrid $H(\lambda, b)$ identically except $c^*_2 = g^z \cdot m^*_b$ for an independent random $z \gets \mathbb{Z}_q$.
+1. **$\forall b \in \{0, 1\},\ G(\lambda, b) \approx_c H(\lambda, b)$:** Build a PPT reduction $\mathcal{B}$ against the `DDH` challenger $\mathcal{C}$ giving $(\mathbb{G}, g, q, X = g^x, Y = g^r, Z)$ (where $Z = g^{rx}$ or $Z = g^z$):
+   - $\mathcal{B}$ sends $pk = X$ to $A$, receives $(m^*_0, m^*_1)$, returns $(Y,\ Z \cdot m^*_b)$ to $A$, and forwards $A$'s output bit $b'$ to $\mathcal{C}$.
+   - If $Z = g^{xr}$, then $(Y, Z \cdot m^*_b) = (g^r, X^r \cdot m^*_b)$, matching $A$'s view in $G(\lambda, b)$ identically.
+   - If $Z = g^z$, then $(Y, Z \cdot m^*_b) = (g^r, g^z \cdot m^*_b)$, matching $A$'s view in $H(\lambda, b)$ identically.
+   By `DDH`, no PPT $A$ distinguishes $G(\lambda, b)$ from $H(\lambda, b)$ (zero reduction loss).
+2. **$H(\lambda, 0) \equiv H(\lambda, 1)$:** Since $z \gets \mathbb{Z}_q$ is independent of $(g, x, r, m^*_0, m^*_1)$, $g^z$ is uniform in $\mathbb{G}$ and hence $c^*_2 = g^z \cdot m^*_b$ is identically distributed to a uniform $V \gets \mathbb{G}$ independent of $b$. Thus $(c^*_1 = g^r,\ c^*_2 = g^z \cdot m^*_b) \equiv (c^*_1 = g^r,\ c^*_2 = V)$, giving $H(\lambda, 0) \equiv H(\lambda, 1)$.
+
+By transitivity, $G(\lambda, 0) \approx_c H(\lambda, 0) \equiv H(\lambda, 1) \approx_c G(\lambda, 1)$. $\qquad \square$
+
+#### Why ElGamal (and RSA) Fail `IND-CCA`: Re-Randomization & Partial Homomorphism (Slides 16–17)
+
+Neither padded RSA nor ElGamal achieves `IND-CCA` security. Given any ElGamal challenge ciphertext $c^* = (c_1, c_2) = (g^r, h^r \cdot m)$:
+- **Re-randomization attack (Slide 16):** Sample $\tilde{r} \gets \mathbb{Z}_q \setminus \{0\}$ and compute
+  $$
+  \tilde{c} = \bigl(c_1 \cdot g^{\tilde{r}},\ c_2 \cdot h^{\tilde{r}}\bigr) = \bigl(g^{r + \tilde{r}},\ h^{r + \tilde{r}} \cdot m\bigr) \neq c^*.
+  $$
+  Even without knowing $m$ or $sk$, the CCA adversary produces a fresh valid encryption of the *exact same* plaintext $m^*_b$, queries $\mathsf{Dec}_{sk}(\tilde{c})$, and recovers $m^*_b$ with probability $1$.
+- **Partially homomorphic property (Slide 17):** Given two ciphertexts $c = (g^r, h^r \cdot m)$ and $c' = (g^{r'}, h^{r'} \cdot m')$, component-wise multiplication yields
+  $$
+  \tilde{c} = (c_1 \cdot c'_1,\ c_2 \cdot c'_2) = \bigl(g^{r + r'},\ h^{r + r'} \cdot (m \cdot m')\bigr),
+  $$
+  an encryption of the product $m \cdot m'$ (which both enables another CCA attack via multiplying by an encryption of a known $m' \neq 1$, and provides useful **partial multiplicative homomorphism** for privacy-preserving computation). Going further to **Fully Homomorphic Encryption (FHE)**—evaluating *arbitrary* functions $f$ on encrypted data without decrypting—remained an open problem for decades until Craig Gentry's breakthrough construction *(mentioned for context)*.
+
+---
+
+# Part VI — Post-Lecture-16 Material and Provisional Sections [Provisional — Bianco 2025/26]
+
+> **Provenance:** Sourced from Simone Bianco's 2025/26 notes (*Cryptography.pdf*, remaining uncovered portions of §4.7–Ch. 9) and Katz–Lindell (cross-checked with Laurenti's notes where noted). **Not yet verified against Prof. Venturi's 2026/27 Lectures 17+.** Topics already verified in 2026/27 Lectures 14–16 (VIL Strengthened MD, AES Davies–Meyer intuition, Number Theory brush-up, $\mathrm{QR}_p$/EC/DDH primitives, Textbook/padded RSA, TDPs, and ElGamal PKE) have been promoted into Part IV §4 and Part V §§1–3 above.
+
+---
+
+## 1. Uncovered §4.7 Topics — Ideal Cipher Model, Hash-Based MACs, and the Random Oracle Model [Provisional — Bianco 2025/26]
+
+*(Lecture 14 introduced $\mathsf{cmps}(s, x) = \mathrm{AES}_s(x) \oplus x$ heuristically; the formal Ideal Cipher Model, Random Oracle Model, and HMAC analysis below remain provisional until covered in 2026/27.)*
+
+### 1.1 Davies–Meyer in the Ideal Cipher Model (ICM)
+
+Writing the generic block-cipher compression design as $h(x_1, x_2) = E_{x_1}(x_2) \oplus x_2$ (with key $x_1$ and plaintext/feed-forward mask $x_2$), notice again why PRP security alone fails: modifying $E$ at two points so $E'_{0^n}(0^n) = 0^n$ and $E'_{1^n}(1^n) = 1^n$ preserves PRP security yet creates $h(0^n, 0^n) = 0^n = h(1^n, 1^n)$. In the **Ideal Cipher Model (ICM)**, $E_K(\cdot)$ is instead modeled as an independent truly random permutation for every key $K$, accessible solely via forward ($E_K$) and inverse ($E_K^{-1}$) oracle queries, under which Davies–Meyer achieves collision resistance up to query bound $O(q^2 / 2^n)$ *(Laurenti Theorem 24, proof omitted)*.
+
+### 1.2 Hash-Based MACs and the Random Oracle Model (ROM)
 
 Consider the **secret-prefix MAC** $\mathrm{Tag}(K, m) = H(K \| m)$. If $H$ is modeled as a public random oracle, then $H(K \| m)$ is a secure PRF and hence a UFCMA-secure MAC (without querying $K \| m$, the output is uniform and independent of prior tags). However, if $H$ is instantiated via Merkle–Damgård, $\mathrm{Tag}(K, m) = H(K \| m)$ fails to a **length-extension attack**: given $\tau = H(K \| m)$ and $|K \| m|$, an adversary continues the compression chain from state $\tau$ on an extra block $m'$ to forge a valid tag for $m \| \mathrm{pad} \| m'$ without knowing $K$. **HMAC** defeats length-extension via nested double-hashing with inner and outer padded keys:
 $$\mathrm{HMAC}(K, m) = H\big((K \oplus \mathrm{opad}) \| H((K \oplus \mathrm{ipad}) \| m)\big).$$
 
 #### Assumption 4.1 (Random Oracle Model — ROM)
 
-In the **Random Oracle Model (ROM)**, a hash function $H : \{0,1\}^* \to \{0,1\}^n$ (or $\{0,1\}^{\ell(n)} \to \{0,1\}^n$) is sampled uniformly at random from all functions with that domain and codomain, and all parties (honest algorithms and adversaries) evaluate $H$ exclusively through oracle queries.
-
-*(Caveat: Davies–Meyer ICM collision resistance—query bound $O(q^2/2^n)$ in Laurenti Theorem 24—and the full security proof of HMAC are stated without proof here.)*
+In the **Random Oracle Model (ROM)**, a hash function $H : \{0,1\}^* \to \{0,1\}^n$ (or $\{0,1\}^{\ell(n)} \to \{0,1\}^n$) is sampled uniformly at random from all functions with that domain and codomain, and all parties (honest algorithms and adversaries) evaluate $H$ exclusively through oracle queries. *(Full HMAC security proof omitted.)*
 
 ---
 
@@ -2456,97 +2770,9 @@ Formally define **semantic security for random messages (SSRM)**, where the chal
 
 ---
 
-## 3. Chapter 5 — Number Theory in Cryptography [Provisional — Bianco 2025/26]
+## 3. Bianco Chapter 5 Solved Exercise (§5.4, Problem 5.1) [Provisional — Bianco 2025/26]
 
-### 5.1 Brush-Up on Number Theory
-
-Recall the three basic algebraic structures over $\mathbb{Z}_n = \{0, \dots, n-1\}$ ($n \ge 1$):
-- **Group $(G, \circ)$:** closed, associative binary operation with identity and inverses for every element (e.g., $(\mathbb{Z}_n, +)$ and $(\mathbb{Z}_n^*, \cdot)$, whereas $(\mathbb{Z}_n, \cdot)$ is not a group when $n > 1$ since non-coprime elements like $0$ lack inverses).
-- **Ring $(R, +, \cdot)$:** $(R, +)$ is an abelian group, and $\cdot$ is associative, has identity $1$, and distributes over $+$ (e.g., $(\mathbb{Z}_n, +, \cdot)$).
-- **Field $(\mathbb{F}, +, \cdot)$:** commutative ring where $(\mathbb{F} \setminus \{0\}, \cdot)$ is also an abelian group (e.g., $\mathbb{Z}_p$ for prime $p \in \mathbb{P}$).
-
-We write $a \equiv b \pmod n$ when $n \mid (a - b)$, and $a \bmod n \in \{0, \dots, n-1\}$ for the remainder. Let $\mathbb{Z}_n^* = \{a \in \mathbb{Z}_n \mid \exists b \in \mathbb{Z}_n,\; ab \equiv 1 \pmod n\}$.
-
-#### Proposition 5.1 (Characterization of $\mathbb{Z}_n^*$)
-
-For every $a \in \mathbb{Z}_n$ ($n \ge 2$), $a \in \mathbb{Z}_n^*$ iff $\gcd(a, n) = 1$.
-
-**Proof.** Let $d = \gcd(a, n)$. If $ab \equiv 1 \pmod n$, then $ab - kn = 1$ for some $k \in \mathbb{Z}$, so $d \mid 1 \implies d = 1$. Conversely, if $d = 1$, Bézout's identity yields $k_1, k_2 \in \mathbb{Z}$ with $k_1 a + k_2 n = 1$, so $(k_1 \bmod n) \in \mathbb{Z}_n$ is $a^{-1} \bmod n$. $\blacksquare$
-
-Hence $|\mathbb{Z}_n^*| = \varphi(n)$ (**Euler's totient function**), with $\varphi(p) = p - 1$ for prime $p$ and $\varphi(pq) = (p-1)(q-1)$ for distinct primes $p, q$ (via CRT: $\mathbb{Z}_{pq}^* \cong \mathbb{Z}_p^* \times \mathbb{Z}_q^*$).
-
-#### Lemma 5.1 & Algorithm 5.1 (Euclidean Algorithm and Modular Inversion)
-
-**Lemma 5.1:** For integers $a \ge b > 0$, $\gcd(a, b) = \gcd(b, a \bmod b)$ (writing $a = qb + x$ shows that common divisors of $a, b$ are identical to common divisors of $b, x$).
-
-**Algorithm 5.1 (Euclidean Algorithm):** Given $0 < a \le b$, set $r_0 := b, r_1 := a, i := 1$; while $r_i \neq 0$, compute $r_{i-1} = r_i q_i + r_{i+1}$ with $r_{i+1} = r_{i-1} \bmod r_i$ and increment $i$; return $r_{i-1}$. Because $r_{i+2} < r_i / 2$, termination takes $O(|a| + |b|)$ divisions (bit-complexity $O((|a|+|b|)^2)$).
-
-*Example $(14, 10)$ & Extended Euclidean Algorithm:*
-1. $14 = 10 \cdot 1 + 4$ ($q_1 = 1, r_2 = 4$); $10 = 4 \cdot 2 + 2$ ($q_2 = 2, r_3 = 2$); $4 = 2 \cdot 2 + 0$ ($r_4 = 0 \implies \gcd = 2$).
-2. Back-substituting: $2 = r_1 - 2r_2 = r_1 - 2(r_0 - r_1) = (-2)\cdot 14 + 3\cdot 10 = -28 + 30$.
-When $\gcd(a, n) = 1$, back-substitution on $(a, n)$ yields $ka + hn = 1$, giving $a^{-1} \equiv k \bmod n$.
-
-#### Modular Exponentiation (Square-and-Multiply)
-
-For $a \in \mathbb{Z}_n$ and $b = \sum_{i=0}^t b_i 2^i$ ($t = \lfloor \log_2 b \rfloor$), repeated squaring computes $a^b \equiv \prod_{i=0}^t (a^{2^i})^{b_i} \pmod n$ using $t$ squarings and at most $t$ multiplications ($\le 2t$ modular multiplications), running in $\mathrm{poly}(|b|, |n|)$ time.
-
-#### Prime Generation and Primality Testing
-
-By the **Prime Number Theorem**, $\pi(x) \sim x / \ln x$ and $\pi(x) \ge \frac{x}{3\log_2 x}$ for large $x$. Thus a uniform integer in $[1, 2^\lambda - 1]$ (or $[2^{\lambda-1}, 2^\lambda - 1]$) is prime w.p. $\ge \frac{1}{3\lambda}$; testing $3\lambda^2$ independent candidates fails w.p. $\le (1 - \frac{1}{3\lambda})^{3\lambda^2} \le e^{-\lambda} = \mathrm{negl}(\lambda)$.
-- **Fermat's Little Theorem:** For prime $p$ and $a \not\equiv 0 \pmod p$, $a^{p-1} \equiv 1 \pmod p$.
-- **Euler's Theorem:** For $n \ge 1$ and $a \in \mathbb{Z}_n^*$, $a^{\varphi(n)} \equiv 1 \pmod n$, hence $a^b \equiv a^{b \bmod \varphi(n)} \pmod n$.
-
-The naive Fermat test ($a^{n-1} \stackrel{?}{\equiv} 1 \pmod n$) is fooled by **Fermat liars** and **Carmichael numbers** (e.g., $561 = 3 \cdot 11 \cdot 17$), composite $n$ passing for every $a \in \mathbb{Z}_n^*$. Instead, **Miller–Rabin (1980)** writes $n - 1 = 2^s u$ ($u$ odd) and tests square roots of $1 \pmod n$ across $t$ random bases in PPT (rejecting every composite w.p. $\ge 3/4$ per round, error $\le 4^{-t}$), while **AKS (2002)** decides primality deterministically in polynomial time via $(X+a)^n \equiv X^n + a \pmod{X^r - 1, n}$.
-
----
-
-### 5.2 The DL, CDH, and DDH Assumptions
-
-Let $\mathrm{GroupGen}(1^\lambda)$ be a PPT algorithm outputting $(G, g, q)$ where $G = \langle g \rangle$ is a cyclic group of order $q$ ($|q| \ge \lambda$, typically prime) with efficient group operations and uniform sampling in $\mathbb{Z}_q$.
-
-- **Assumption 5.1 (Discrete Logarithm — DL):** For all PPT $\mathcal{A}$,
-  $$\Pr\big[\mathcal{A}(1^\lambda, G, g, q, g^x) = x \;:\; (G, g, q) \leftarrow \mathrm{GroupGen}(1^\lambda),\; x \in_R \mathbb{Z}_q\big] \le \mathrm{negl}(\lambda).$$
-  *(For $G = \mathbb{Z}_p^*$, $q = p-1$ and $x \in_R \mathbb{Z}_{p-1}$. DL immediately makes $f(x) = g^x$ a OWF.)*
-- **Algorithm 5.2 (Diffie–Hellman Key Exchange):** Given public $(G, g, q) \leftarrow \mathrm{GroupGen}(1^\lambda)$, Alice samples $x \in_R \mathbb{Z}_q$ and sends $X = g^x$; Bob samples $y \in_R \mathbb{Z}_q$ and sends $Y = g^y$; both derive the shared key $K = Y^x = X^y = g^{xy}$.
-- **Assumption 5.2 (Computational Diffie–Hellman — CDH):** For all PPT $\mathcal{A}$,
-  $$\Pr\big[\mathcal{A}(1^\lambda, G, g, q, g^x, g^y) = g^{xy} \;:\; (G, g, q) \leftarrow \mathrm{GroupGen}(1^\lambda),\; x, y \in_R \mathbb{Z}_q\big] \le \mathrm{negl}(\lambda).$$
-- **Assumption 5.3 (Decisional Diffie–Hellman — DDH):** For $(G, g, q) \leftarrow \mathrm{GroupGen}(1^\lambda)$ and $x, y, z \in_R \mathbb{Z}_q$,
-  $$\big\{(G, g, q, g^x, g^y, g^{xy})\big\} \approx_c \big\{(G, g, q, g^x, g^y, g^z)\big\}.$$
-
-**Hierarchy:** $\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL} \implies \mathrm{OWF}$. (Solving DL recovers $x$ and computes $(g^y)^x = g^{xy}$; solving CDH lets one test $Z \stackrel{?}{=} g^{xy}$. Neither converse holds in general.)
-
-#### Proposition 5.2 (DDH Does Not Hold in $\mathbb{Z}_p^*$)
-
-For odd primes $p > 2$, DDH fails in $G = \mathbb{Z}_p^* = \langle g \rangle$.
-
-**Proof.** Define the quadratic-residue subgroup $\mathrm{QR}_p = \{y \in \mathbb{Z}_p^* \mid \exists k \in \mathbb{Z},\; y \equiv g^{2k} \pmod p\}$. By **Euler's Criterion**, $y \in \mathrm{QR}_p \iff y^{(p-1)/2} \equiv 1 \pmod p$: if $y \equiv g^{2k}$ then $(g^{2k})^{(p-1)/2} \equiv 1$, whereas if $y \equiv g^{2k'+1}$ then $(g^{2k'+1})^{(p-1)/2} \equiv g^{(p-1)/2} \equiv -1 \not\equiv 1 \pmod p$ (since $o(g) = p-1$). A PPT distinguisher $\mathcal{A}(p, g, X, Y, Z)$ outputs $1$ iff $Z^{(p-1)/2} \equiv 1 \pmod p$:
-- For $Z = g^z$ ($z \in_R \mathbb{Z}_{p-1}$), $z$ is even w.p. $1/2$, so $\Pr[\mathcal{A} = 1] = 1/2$.
-- For $Z = g^{xy}$ ($x, y \in_R \mathbb{Z}_{p-1}$), $xy$ is even iff $x$ or $y$ is even, so $\Pr[\mathcal{A} = 1] = 1 - \frac{1}{2}\cdot\frac{1}{2} = \frac{3}{4}$.
-Hence $\mathcal{A}$ distinguishes with advantage $1/4$ (or $1/2$ by checking compatibility of $X^{(p-1)/2}, Y^{(p-1)/2}, Z^{(p-1)/2}$). $\blacksquare$
-
-**DDH-friendly groups:** (1) $\mathrm{QR}_p$ for a **safe prime** $p = 2q + 1$ ($q$ Sophie Germain prime), which has prime order $q$ and eliminates nontrivial subgroups; (2) prime-order elliptic curve groups $y^2 \equiv x^3 + ax + b \pmod p$ (with point at infinity $\mathcal{O}$). Note that unauthenticated DH remains vulnerable to active **Man-in-the-Middle** attacks (Eve intercepts $X, Y$ and substitutes $X' = g^{x'}, Y' = g^{y'}$ to share $K_{AE} = g^{xy'}$ and $K_{EB} = g^{x'y}$), requiring MACs or digital signatures + PKI.
-
----
-
-### 5.3 Building Cryptographic Tools Through Number Theory
-
-While $\mathrm{OWF} \to \mathrm{PRG} \to \mathrm{PRF} \to \mathrm{PRP}$ cannot yield CRHs in a black-box manner (Impagliazzo–Rudich separation), DDH/DL yield all of them algebraically: $\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL} \implies \mathrm{CRH}$.
-
-1. **Direct PRG from DDH:** Define $G_{G,g,q} : \mathbb{Z}_q^2 \to G^3$ by $G_{G,g,q}(x, y) = (g^x, g^y, g^{xy})$, and polynomial-stretch $G^t_{G,g,q} : \mathbb{Z}_q^{t+1} \to G^{2t+1}$ by $(g^x, g^{y_1}, g^{xy_1}, \dots, g^{y_t}, g^{xy_t})$. Under DDH (with uniform bit-encoding of $G$), this is pseudorandom.
-2. **Direct PRF from DDH (Naor–Reingold):** Mirroring the GGM tree algebraically with key $\vec{a} = (a_0, a_1, \dots, a_n) \in_R \mathbb{Z}_q^{n+1}$, define $F_{\vec{a}} : \{0,1\}^n \to G$ by
-   $$F_{\vec{a}}(x_1, \dots, x_n) = g^{a_0 \prod_{i=1}^n a_i^{x_i}}.$$
-   Starting from $g^{a_0}$ at the root, level $i$ maps state $h \in G$ to $(h, h^{a_i})$ depending on bit $x_i$. Under **DDH**, $((g^{b_1}, g^{a_i b_1}), \dots, (g^{b_t}, g^{a_i b_t}))$ is indistinguishable from uniform pairs in $G^2$, so level-wise induction proves $F_{\vec{a}}$ is a PRF. *(This relies strictly on DDH, not DL: in pairing groups where DDH is easy, $\hat{e}(F_{\vec{a}}(00), F_{\vec{a}}(11)) = \hat{e}(F_{\vec{a}}(01), F_{\vec{a}}(10))$ breaks pseudorandomness.)*
-3. **Direct CRH from DL:** For prime-order $(G, g, q)$ and public seed $(g_1, g_2) \in_R G^2$, define $H_{g_1, g_2} : \mathbb{Z}_q^2 \to G$ by $H_{g_1, g_2}(x_1, x_2) = g_1^{x_1} g_2^{x_2}$.
-
-**Theorem (CRH from DL):** Under the DL assumption for prime-order $(G, g, q)$, $\{H_{g_1, g_2}\}$ is collision-resistant.
-
-**Proof.** Suppose $\mathcal{A}_{\mathrm{CRH}}$ finds a collision w.p. $\varepsilon(\lambda)$. Given DL challenge $(G, g, q, y = g^\alpha)$, $\mathcal{A}_{\mathrm{DL}}$ samples $i \in_R \{1,2\}$ and $b \in_R \mathbb{Z}_q$, sets $g_i = y$ and $g_j = g^b$ ($j \neq i$), and runs $\mathcal{A}_{\mathrm{CRH}}(g_1, g_2)$ to obtain $(x_1, x_2), (x'_1, x'_2)$. Since $y$ and $g^b$ are uniform in $G$, $(g_1, g_2) \sim U_{G^2}$ is independent of $i$. Whenever $\mathcal{A}_{\mathrm{CRH}}$ outputs a valid collision $(x_1, x_2) \neq (x'_1, x'_2)$, at least one coordinate differs mod $q$, so $x_i \not\equiv x'_i \pmod q$ holds w.p. $\ge 1/2$. Since $q$ is prime, $(x_i - x'_i)^{-1} \bmod q$ exists and
-$$g_1^{x_1} g_2^{x_2} = g_1^{x'_1} g_2^{x'_2} \implies y^{x_i - x'_i} = g^{b(x'_j - x_j)} \implies \alpha = b(x'_j - x_j)(x_i - x'_i)^{-1} \bmod q,$$
-solving DL w.p. $\ge \frac{1}{2}\varepsilon(\lambda)$. $\blacksquare$
-
----
-
-### 5.4 Solved Exercises (Bianco Ch. 5) [Provisional — Bianco 2025/26]
+*(The 2-generator DL collision-resistant hash function and number-theory brush-up are now verified in Part V §§1–2; this $n$-generator generalization remains from Bianco §5.4.)*
 
 #### Problem 5.1
 
@@ -2565,81 +2791,11 @@ so $\mathcal{A}_{\mathrm{DL}}$ succeeds w.p. $\ge \frac{1}{n\lambda^c}$, contrad
 
 ---
 
-## 4. Chapter 6 — Public-Key Encryption and Digital Signatures [Provisional — Bianco 2025/26]
+## 4. RSA-OAEP, Digital Signatures, and Bianco Chapter 6 Exercises [Provisional — Bianco 2025/26]
 
-### 6.1 The Asymmetric-Key Paradigm
+*(PKE definitions, Textbook/padded RSA, TDPs, and ElGamal PKE are now verified in Part V §3; RSA-OAEP, formal Digital Signatures beyond L16's overview, and Bianco Ch. 6 exercises remain provisional below.)*
 
-Unlike symmetric-key encryption, **Public-Key Encryption (PKE)** separates keys into a public encryption key $pk$ and a secret decryption key $sk$.
-
-#### Definition 6.1 (Public-Key Encryption Scheme)
-
-A **PKE scheme** is a tuple of PPT algorithms $\Pi = (\mathrm{KGen}, \mathrm{Enc}, \mathrm{Dec})$:
-- $\mathrm{KGen}(1^\lambda) \to (pk, sk) \in \mathcal{K}_{\mathrm{pub}} \times \mathcal{K}_{\mathrm{sec}}$,
-- $\mathrm{Enc}(pk, m) \to c \in \mathcal{C}$ (randomized), for $m \in \mathcal{M}$,
-- $\mathrm{Dec}(sk, c) \to m \in \mathcal{M} \cup \{\perp\}$,
-
-satisfying **correctness**: $\Pr[\mathrm{Dec}(sk, \mathrm{Enc}(pk, m)) = m] = 1$ (or $\ge 1 - \mathrm{negl}(\lambda)$) for all $(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda)$ and $m \in \mathcal{M}$.
-
-#### CPA and CCA Security for PKE
-
-Because $pk$ is given to $\mathcal{A}$ upfront, $\mathcal{A}$ can compute $\mathrm{Enc}(pk, \cdot)$ locally, so an encryption oracle is unnecessary and $\mathrm{Enc}$ **must** be randomized (deterministic PKE fails CPA immediately by encrypting $m_0^*, m_1^*$ directly).
-- **$\mathrm{Game}^{\mathrm{CPA}}_{\Pi, \mathcal{A}}(\lambda, b)$:**
-  1. Challenger samples $(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda)$ and sends $pk$ to $\mathcal{A}$.
-  2. $\mathcal{A}$ chooses $m_0^*, m_1^* \in \mathcal{M}$ ($|m_0^*| = |m_1^*|$); challenger replies with $c^* \leftarrow \mathrm{Enc}(pk, m_b^*)$.
-  3. $\mathcal{A}$ outputs $b' \in \{0,1\}$.
-  $\Pi$ is **CPA-secure** if $\mathrm{Game}^{\mathrm{CPA}}_{\Pi, \mathcal{A}}(\lambda, 0) \approx_c \mathrm{Game}^{\mathrm{CPA}}_{\Pi, \mathcal{A}}(\lambda, 1)$ for all PPT $\mathcal{A}$.
-- **$\mathrm{Game}^{\mathrm{CCA}}_{\Pi, \mathcal{A}}(\lambda, b)$ (adaptive CCA-2):** Same as CPA, except $\mathcal{A}$ may submit up to $\mathrm{poly}(\lambda)$ decryption queries $\tilde{c}_i \in \mathcal{C}$ both before sending $(m_0^*, m_1^*)$ and after receiving $c^*$ (subject to $\tilde{c}_i \neq c^*$ post-challenge), receiving $\mathrm{Dec}(sk, \tilde{c}_i)$. $\Pi$ is **CCA-secure** if $\mathrm{Game}^{\mathrm{CCA}}_{\Pi, \mathcal{A}}(\lambda, 0) \approx_c \mathrm{Game}^{\mathrm{CCA}}_{\Pi, \mathcal{A}}(\lambda, 1)$ for all PPT $\mathcal{A}$.
-
-#### Algorithm 6.1 & Theorem 6.1 (ElGamal PKE and CPA-Security)
-
-Given $(G, g, q) \leftarrow \mathrm{GroupGen}(1^\lambda)$, **ElGamal PKE** over $\mathcal{M} = G$ is:
-- $\mathrm{KGen}(1^\lambda)$: sample $(G, g, q) \leftarrow \mathrm{GroupGen}(1^\lambda)$ and $x \in_R \mathbb{Z}_q$; set $pk = (G, g, q, h = g^x)$ and $sk = x$.
-- $\mathrm{Enc}(pk, m)$: sample $r \in_R \mathbb{Z}_q$ and output $c = (c_1, c_2) = (g^r,\; h^r \cdot m)$.
-- $\mathrm{Dec}(sk, (c_1, c_2))$: output $c_2 \cdot c_1^{-x}$ (correct since $g^{xr} m / (g^r)^x = m$).
-
-**Theorem 6.1:** If the DDH assumption holds for $\mathrm{GroupGen}$, then $\Pi_{\mathrm{ElGamal}}$ is CPA-secure.
-
-**Proof.** Fix $b \in \{0,1\}$, let $G(\lambda, b) = \mathrm{Game}^{\mathrm{CPA}}_{\Pi_{\mathrm{ElGamal}}, \mathcal{A}}(\lambda, b)$, and define hybrid $H(\lambda, b)$ identical to $G(\lambda, b)$ except the challenge ciphertext is $(g^r, g^z \cdot m_b^*)$ for independent $z \in_R \mathbb{Z}_q$.
-1. *$G(\lambda, b) \approx_c H(\lambda, b)$:* Construct a PPT DDH distinguisher $\mathcal{A}'(G, g, q, X, Y, Z)$:
-   - Forward $pk = (G, g, q, X)$ to $\mathcal{A}$.
-   - On challenge $(m_0^*, m_1^*)$, return $c^* = (Y, Z \cdot m_b^*)$, and output $\mathcal{A}$'s guess $b'$.
-   If $Z = g^{xy}$ ($X = g^x, Y = g^y$), $c^* = (g^y, X^y \cdot m_b^*)$ simulates $G(\lambda, b)$; if $Z = g^z$, $c^* = (g^y, g^z \cdot m_b^*)$ simulates $H(\lambda, b)$. By DDH, $G(\lambda, b) \approx_c H(\lambda, b)$.
-2. *$H(\lambda, 0) \equiv H(\lambda, 1)$:* Because $z \in_R \mathbb{Z}_q$ is independent of $(g, X, Y)$, $g^z \cdot m_b^*$ is uniform in $G$ and independent of $m_b^*$, hence of $b$.
-By transitivity, $G(\lambda, 0) \approx_c H(\lambda, 0) \equiv H(\lambda, 1) \approx_c G(\lambda, 1)$. $\blacksquare$
-
-**CCA-2 insecurity of ElGamal:** Multiplicative malleability breaks CCA-2: after receiving $c^* = (c_1^*, c_2^*)$, picking any $m' \in G \setminus \{1\}$ yields $\tilde{c} = (c_1^*, c_2^* \cdot m') \neq c^*$, whose decryption $m_b^* \cdot m'$ immediately distinguishes $m_0^*$ from $m_1^*$ with probability $1$.
-
----
-
-### 6.2 RSA Encryption and Trapdoor Permutations
-
-#### Assumption 6.1 (FACTORING) & Algorithm 6.2 (Textbook RSA)
-
-Let $\mathrm{GenModulus}(1^\lambda)$ sample two independent random $\lambda$-bit primes $p, q \in \mathbb{P}$ and output $n = pq$. The **FACTORING assumption** states that for every PPT $\mathcal{A}$,
-$$\Pr\big[\mathcal{A}(1^\lambda, n) = (p', q') \text{ with } p', q' > 1,\; p'q' = n \;:\; n \leftarrow \mathrm{GenModulus}(1^\lambda)\big] \le \mathrm{negl}(\lambda).$$
-
-**Textbook RSA PKE** over $\mathcal{M} = \mathcal{C} = \mathbb{Z}_n$ (or $\mathbb{Z}_n^*$):
-- $\mathrm{KGen}(1^\lambda)$: sample distinct $\lambda$-bit primes $p, q$, set $n = pq$ and $\varphi(n) = (p-1)(q-1)$, pick $e$ with $\gcd(e, \varphi(n)) = 1$, compute $d = e^{-1} \bmod \varphi(n)$, and output $pk = (n, e)$, $sk = (n, d)$.
-- $\mathrm{Enc}(pk, m) = m^e \bmod n$, $\mathrm{Dec}(sk, c) = c^d \bmod n$.
-Since $ed = 1 + k\varphi(n)$, Euler's theorem gives $(m^e)^d \equiv m \cdot (m^{\varphi(n)})^k \equiv m \pmod n$ for all $m \in \mathbb{Z}_n^*$ (and all $m \in \mathbb{Z}_n$ via CRT). Textbook RSA is deterministic and therefore **not CPA-secure**; simple randomized padding $\bar{m} = m \| r$ requires $|r| = \omega(\log \lambda)$ to resist brute-forcing $r$ and still lacks a multi-bit CPA proof under RSA alone.
-
-#### Definition 6.2 (Trapdoor Permutation — TDP) & Assumption 6.2 (RSA)
-
-A **TDP** is a triple of PPT algorithms $(\mathrm{KGen}, f, f^{-1})$ where:
-1. $\mathrm{KGen}(1^\lambda) \to (pk, sk)$ defines an efficiently sampleable domain $X_{pk}$;
-2. $f(pk, \cdot) : X_{pk} \to X_{pk}$ is an efficiently computable permutation;
-3. **Trapdoor invertibility:** $f^{-1}(sk, f(pk, x)) = x$ is efficiently computable using $sk$ for all $x \in X_{pk}$;
-4. **One-wayness:** Given only $pk$, no PPT adversary inverts $f(pk, x)$ for $x \in_R X_{pk}$ with more than negligible probability.
-
-The **RSA assumption** states that $f_{\mathrm{RSA}}((n, e), x) = x^e \bmod n$ over $X_{pk} = \mathbb{Z}_n^*$ is a TDP. Clearly $\mathrm{RSA} \implies \mathrm{FACTORING}$ (factoring $n$ reveals $\varphi(n)$ and $d = e^{-1} \bmod \varphi(n)$).
-
-#### Theorem 6.2 (CPA-Secure PKE from any TDP)
-
-Let $(\mathrm{KGen}, f, f^{-1})$ be a TDP with hard-core predicate $h(pk, \cdot) : X_{pk} \to \{0,1\}$ (which exists after Goldreich–Levin, and directly for RSA via the LSB). For 1-bit messages $m \in \{0,1\}$,
-$$\mathrm{Enc}(pk, m) = \big(f(pk, r),\; h(pk, r) \oplus m\big) \;\;(r \in_R X_{pk}), \qquad \mathrm{Dec}\big(sk, (c_0, c_1)\big) = c_1 \oplus h\big(pk, f^{-1}(sk, c_0)\big)$$
-is CPA-secure *(proved in Problem 6.1)*. Encrypting an $\ell$-bit message bit-by-bit using independent $r_1, \dots, r_\ell \in_R X_{pk}$ extends this to any $\ell = \mathrm{poly}(\lambda)$ via an $\ell$-step hybrid.
-
-#### Algorithm 6.3 & Theorem 6.3 (RSA-OAEP)
+### 4.1 RSA-OAEP (CCA-2 RSA in the Random Oracle Model)
 
 To achieve CCA-2 security (PKCS #1 v2.0), Bellare–Rogaway **Optimal Asymmetric Encryption Padding (OAEP)** wraps $m$ in a 2-round Feistel padding with redundancy $0^{\lambda_1}$: fix RSA keys $(n, e), (n, d)$, parameters $\lambda_0, \lambda_1$ with $\ell + \lambda_0 + \lambda_1 < |n|$, and hashes $H : \{0,1\}^{\lambda_0} \to \{0,1\}^{\ell + \lambda_1}$, $H' : \{0,1\}^{\ell + \lambda_1} \to \{0,1\}^{\lambda_0}$.
 - $\mathrm{Enc}(pk, m)$ ($m \in \{0,1\}^\ell$): sample $r \in_R \{0,1\}^{\lambda_0}$, set $s = (m \| 0^{\lambda_1}) \oplus H(r)$ and $t = r \oplus H'(s)$, interpret $s \| t \in \mathbb{Z}_n^*$ (resampling on negligible failure), and output $c = (s \| t)^e \bmod n$.
@@ -2649,7 +2805,7 @@ To achieve CCA-2 security (PKCS #1 v2.0), Bellare–Rogaway **Optimal Asymmetric
 
 ---
 
-### 6.3 Digital Signatures
+### 4.2 Digital Signatures (`Game^{UFCMA}`, Textbook RSA, and Full-Domain Hash)
 
 #### Definition 6.3 & $\mathrm{Game}^{\mathrm{UFCMA}}$
 
@@ -2685,11 +2841,11 @@ Because $f(pk, \cdot)$ is a permutation on $X_{pk}$, every simulated RO answer i
 
 ---
 
-### 6.4 Solved Exercises (Bianco Ch. 6) [Provisional — Bianco 2025/26]
+### 4.3 Solved Exercises (Bianco Ch. 6) [Provisional — Bianco 2025/26]
 
 #### Problem 6.1
 
-Prove Theorem 6.2 (1-bit CPA-secure PKE from a TDP $(\mathrm{KGen}, f, f^{-1})$ and hard-core predicate $h$).
+Prove Theorem 3.3 (Part V) / Theorem 6.2 (1-bit CPA-secure PKE from a TDP $(\mathrm{KGen}, f, f^{-1})$ and hard-core predicate $h$).
 
 **Proof.** Suppose $\mathcal{A}_{\mathrm{CPA}}$ breaks CPA-security with advantage $\Pr[\mathcal{A}_{\mathrm{CPA}}(pk, \mathrm{Enc}(pk, m_1^*)) = 1] - \Pr[\mathcal{A}_{\mathrm{CPA}}(pk, \mathrm{Enc}(pk, m_0^*)) = 1] \ge \lambda^{-c}$. Build a PPT predictor $\mathcal{A}_{\mathrm{HCP}}(pk, y = f(pk, x))$ ($x \in_R X_{pk}$):
 1. Forward $pk$ to $\mathcal{A}_{\mathrm{CPA}}$ and receive challenge bits $(m_0^*, m_1^*) \in \{0,1\}^2$.
@@ -2858,7 +3014,7 @@ contradicting passive security of $\Sigma$. $\blacksquare$
 
 ### 8.1 Lattices and Post-Quantum Hardness
 
-All classical number-theoretic assumptions from Chapters 5–6 (Factoring, RSA, DL, CDH, DDH) break against **Quantum Turing Machines (QTMs)** via **Shor's algorithm**. **Post-Quantum Cryptography (PQC)** (standardized by NIST since 2017) seeks schemes executable on classical computers yet conjectured hard against quantum attackers, prominently via **lattices**.
+All classical number-theoretic assumptions from Part V (Factoring, RSA, DL, CDH, DDH) break against **Quantum Turing Machines (QTMs)** via **Shor's algorithm**. **Post-Quantum Cryptography (PQC)** (standardized by NIST since 2017) seeks schemes executable on classical computers yet conjectured hard against quantum attackers, prominently via **lattices**.
 
 #### Definition 8.1 (Lattice and Worst-Case Lattice Problems)
 
@@ -2943,7 +3099,9 @@ For any invertible $H \in \mathbb{Z}_q^{n \times n}$, $(HG)\vec{z} \equiv \vec{u
 
 ### 9.1 Encryption with a Central Authority
 
-**Identity-Based Encryption (IBE)** eliminates public-key certificates by letting any arbitrary string $\mathrm{ID} \in \mathcal{ID}$ (such as an email address) serve directly as a user's public key, backed by a central Private Key Generator (PKG) holding a master secret $msk$ (trading PKI overhead for **key escrow**).
+*(Lecture 16 introduced Shamir's IBE / KGC concept at a high level in Part V §3.1; the formal definitions, DBDH/$\mathrm{BB}_1$ construction, and transforms below remain provisional.)*
+
+**Identity-Based Encryption (IBE)** eliminates public-key certificates by letting any arbitrary string $\mathrm{ID} \in \mathcal{ID}$ (such as an email address) serve directly as a user's public key, backed by a central Private Key Generator (PKG, called KGC in Lecture 16) holding a master secret $msk$ (trading PKI overhead for **key escrow**).
 
 #### Definition 9.1 (IBE Scheme) and Security Notions
 

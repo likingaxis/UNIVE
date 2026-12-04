@@ -6,7 +6,7 @@ https://github.com/dventuri83/dventuri83.github.io/tree/master/assets/pdf
 ## Preparazione all'esame 2026/27
 
 - [Metodo di studio](Assets/Cryptography_Study_Method_Charter.md) e [roadmap verso l'esame](Assets/Cryptography_Exam_Roadmap_Nov2026_Jan2027.md).
-- [Compendio L1–L13](crittografia_L1_L13.md) per localizzare teoria, prove ed esercizi. I riferimenti per singola lezione raccolgono slide, trascrizioni e appunti già disponibili.
+- [Compendio unificato L1–L16 + coda provvisoria](<crittografia unico.md>) e i file divisi per limiti di contesto ChatGPT: [Compendio L1–L13](crittografia_L1_L13.md), [Compendio L14–L16](crittografia_L14_L16.md) e [Coda provvisoria post-L16](crittografia_post_L16.md) *(il precedente [Post-L13](crittografia_post_L13.md) resta conservato su disco come riferimento storico)*. I riferimenti per singola lezione raccolgono slide, trascrizioni e appunti già disponibili.
 
 - [CR UNICO](<CR UNICO.md>) raccoglie la sintesi personale, scritta a parole proprie, e gli schemi delle dimostrazioni da ricostruire.
 - [CR Exercises](<CR Exercises.md>) raccoglie esercizi risolti e controesempi scritti con lo stesso stile personale di sintesi.
@@ -109,10 +109,29 @@ Materiali locali osservati il 18 novembre 2026; data di acquisizione e verifica 
 
 Per questa lezione il riferimento sono le [slide ufficiali nel vault](Assets/SLIDES/crypto_lecture11_2627.pdf), confrontate con il [PDF del professore](https://dventuri83.github.io/assets/pdf/crypto_lecture11_2627.pdf) il 3 dicembre 2026. La [cartella delle registrazioni](https://drive.google.com/drive/folders/1UXWFOeRwDLUJ31Oz9DDMQR44lojX8OMx) risulta vuota.
 
-## Materiale per lo studio — lezioni 14–16
+## Materiale per lo studio — lezione 14
 
-Trascrizioni automatiche generate il 3 dicembre 2026 dalle [registrazioni del corso](https://drive.google.com/drive/folders/1FAZ3UigeubPjO5E0TOV-o7XYfT1DagxQ) con Qwen3-ASR 1.7B. Le slide del professore sono il riferimento per formule e notazione.
+Slide scaricate localmente il 4 dicembre 2026 dalla [pagina ufficiale del corso](https://dventuri83.github.io/teaching/1_crypto/) e confrontate visivamente su tutte le 22 pagine insieme alla trascrizione automatica (generata il 3 dicembre 2026 con Qwen3-ASR 1.7B). Contenuto effettivo: controesempio VIL su Merkle–Damgård, *Strengthened Merkle–Damgård* e prova, barriera $\mathrm{OWF} \not\to \mathrm{CRH}$, euristica Davies–Meyer su AES, aritmetica modulare, $\mathbb{Z}_n^*$, algoritmo di Euclide esteso, *square-and-multiply*, PNT, primality testing (`AKS`/`Miller–Rabin`), assunzione `FACTORING`, teoremi di Eulero e Fermat, ciclicità di $\mathbb{Z}_p^*$, scambio chiavi Diffie–Hellman e gerarchia `DDH` / `CDH` / `DL`.
 
-- [Trascrizione della lezione 14](<Assets/TRANSCRIPTION/CR LESSON 14 Transcripted.md>) e [slide ufficiali](https://dventuri83.github.io/assets/pdf/crypto_lecture14_2627.pdf).
-- [Trascrizione della lezione 15](<Assets/TRANSCRIPTION/CR LESSON 15 Transcripted.md>) e [slide ufficiali](https://dventuri83.github.io/assets/pdf/crypto_lecture15_2627.pdf).
-- [Trascrizione della lezione 16](<Assets/TRANSCRIPTION/CR LESSON 16 Transcripted.md>) e [slide ufficiali](https://dventuri83.github.io/assets/pdf/crypto_lecture16_2627.pdf).
+- [Slide ufficiali 2026/27 — lezione 14](Assets/SLIDES/crypto_lecture14_2627.pdf) (22 pagine, [fonte online](https://dventuri83.github.io/assets/pdf/crypto_lecture14_2627.pdf)).
+- [Trascrizione della lezione 14](<Assets/TRANSCRIPTION/CR LESSON 14 Transcripted.md>) (contiene possibili errori ASR; le slide restano la fonte primaria per formule e notazione).
+
+L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.
+
+## Materiale per lo studio — lezione 15
+
+Slide scaricate localmente il 4 dicembre 2026 e controllate visivamente su tutte le 9 pagine insieme alla trascrizione automatica. Contenuto effettivo: fallimento di `DDH` in $\mathbb{Z}_p^*$ tramite residui quadratici $\mathrm{QR}_p$ (criterio di Eulero e distinguisher con vantaggio $1/4$), gruppi sicuri ($\mathrm{QR}_p$ con primi sicuri $p = 2q+1$ e curve ellittiche), astrazione $\mathsf{GGen}(1^\lambda)$, PRG da `DDH` (con estensione dello stretch e nota sulla *tightness*), PRF di Naor–Reingold come GGM algebrico, e CRH da `DL` ($H_{g_1,g_2}(x_1,x_2) = g_1^{x_1} g_2^{x_2}$) con riduzione diretta.
+
+- [Slide ufficiali 2026/27 — lezione 15](Assets/SLIDES/crypto_lecture15_2627.pdf) (9 pagine, [fonte online](https://dventuri83.github.io/assets/pdf/crypto_lecture15_2627.pdf)).
+- [Trascrizione della lezione 15](<Assets/TRANSCRIPTION/CR LESSON 15 Transcripted.md>).
+
+L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.
+
+## Materiale per lo studio — lezione 16
+
+Slide scaricate localmente il 4 dicembre 2026 e controllate visivamente su tutte le 17 pagine insieme alla trascrizione automatica (Parti 1 e 2). Contenuto effettivo: paradigma asimmetrico (PKE e DSIG), PKI e certificati CA, panoramica concettuale IBE (Shamir '84 / KGC), RSA *textbook*, definizioni `IND-CPA` e `IND-CCA` per PKE, padding randomizzato (`PKCS #1 v1.5`), assunzione `RSA` ($\mathrm{RSA} \implies \mathrm{FACTORING}$), *Trapdoor Permutations* (`TDP`) e PKE `IND-CPA` da bit hard-core, schema **ElGamal** con prova completa di `IND-CPA` sotto `DDH`, malleabilità per re-randomizzazione (`IND-CCA` violata), cifratura parzialmente omomorfa e cenno a FHE.
+
+- [Slide ufficiali 2026/27 — lezione 16](Assets/SLIDES/crypto_lecture16_2627.pdf) (17 pagine, [fonte online](https://dventuri83.github.io/assets/pdf/crypto_lecture16_2627.pdf)).
+- [Trascrizione della lezione 16](<Assets/TRANSCRIPTION/CR LESSON 16 Transcripted.md>).
+
+L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.

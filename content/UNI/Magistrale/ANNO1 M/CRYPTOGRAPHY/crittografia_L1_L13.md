@@ -1,19 +1,21 @@
 # Cryptography — Unified Study Compendium (Sapienza 2026/27 + Full Syllabus)
 
 > **Purpose:** Self-contained single-file Markdown + LaTeX reference for interactive exam prep with ChatGPT (Prof. Daniele Venturi, Sapienza University of Rome, A.Y. 2026/27).
-> - **Parts I–IV (Lectures 1–13):** Verified against **2026/27** slides (`L1–9, 11–13`), transcripts (`L3–10, 12–13`; no local transcript for `L1, L2, L11`; no separate slide PDF for `L10`), and course notes; supersedes prior years on notation/conventions.
-> - **Part V (Post-L13, §4.7 end–Ch. 9):** `[Provisional — Bianco 2025/26 + Katz–Lindell]`, repaired for mathematical typos, pending 2026/27 Lectures 14+.
+> - **This split (`crittografia_L1_L13.md`):** Verified **2026/27** **Lectures 1–13** (Parts I–III + Part IV §§1–3), synced with `crittografia unico.md` including retroactive `L1–2` transcripts and the full `L1–16` Exam Scope Guide.
+> - **Continuation splits:** Verified **Lectures 14–16** live in `crittografia_L14_L16.md`; the remaining provisional remainder lives in `crittografia_post_L16.md`.
 
 ---
 
-## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–13)
+## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–16)
 
-> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lectures 1, 2, or 11 (L11 checked across all 23 slide pages).
+> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lecture 11 (`L11` checked across all 23 slide pages; `L10` has no separate local slide PDF).
 
-### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–13)
+### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–16)
 
 | Lecture | Topic / Theorem | Classroom Status (Transcript / Slides) |
 | :--- | :--- | :--- |
+| **L1** | **Thm. 1.1** (Perfect secrecy equivalence) exam relevance | Proved in full as a probability warm-up, **not** an exam theory-question target (*"not very deep, so this will not be part of a theoretical question"*) |
+| **L2** | **Shannon's 2nd limitation** (inherent one-time key reuse bound) | **Omitted** (*"proof is a bit more involved and I will just skip it"*; OTP 2-time XOR attack shown directly) |
 | **L3 (L2 ref)** | Matrix $\det(A) \neq 0 \bmod p$ & $\operatorname{SD}(X;Y)$ = max advantage | **Not proved** (*"simple observation"* / standard linear algebra) |
 | **L3** | **Thm. 2.4:** $t$-time MAC key size $\ge (t+1)\lambda$ | **Stated without proof** (*"combinatorial argument like Shannon... not so important"*) |
 | **L3–L4** | Step-3 PRNG `Refresh` (`/dev/random`/`Fortuna`) & multi-source extractors | **Skipped** (*"not going to cover... a little bit more involved"*) |
@@ -27,7 +29,10 @@
 | **L11** *(slides)* | Raw **CBC-MAC** FIL UF-CMA & **E-CBC-MAC** VIL PRF/MAC | Slide 22: FIL marked **`EXERCISE`**; VIL E-CBC-MAC stated as **`FACT`** without proof |
 | **L12** | **$\text{CPA} + \text{AUTH} \implies \text{CCA}$** formal write-up | Slides sketch direct split; transcript recommends 2-reduction $H_\bot$ proof & leaves full write-up as practice (*"fill the dots"*) |
 | **L12–L13** | Homomorphic Enc., TLS 1.2 MtE proof, key agility, rand. MACs, SHA-3 Sponge, Step-1 Compression internals | **Context only / out of depth** (*"not studying in a deep manner / not going to study"*) |
-| **L13** | **Merkle Tree** inclusion protocol & CR proof; **VIL Strengthened MD** | Inclusion protocol skipped; Merkle CR omitted (*"same proof"* as MD); VIL MD deferred to **L14** |
+| **L13** | **Merkle Tree** inclusion protocol & CR proof | Inclusion protocol out of scope; Merkle CR omitted (*"same proof"* as MD); VIL MD & compression heuristics completed in **L14** |
+| **L14** | **OWF $\not\to$ CRH** black-box impossibility, **Davies–Meyer ICM** proof, **PNT**, **AKS/Miller–Rabin**, **Lagrange**, **$\mathbb{Z}_p^*$ cyclicity**, general Bézout back-substitution | **Stated without proof / example only** (Euclidean halving & $(14,10)$ Bézout trace proved; Miller–Rabin/Carmichael intuition via Fermat test; ICM deferred) |
+| **L15** | **Active MitM-secure KE**, **EC group law**, **tight DDH random self-reducibility**, **full Naor–Reingold GGM proof** | **Deferred / intuition only** (active KE postponed to DSIG; EC chord-and-tangent rule & DDH-PRG stretch hybrid sketched; Naor–Reingold linked to GGM) |
+| **L16** | **Multi-bit PKCS #1 v1.5 CPA proof**, **$\text{FACTORING} \implies \text{RSA}$**, **$\text{TDP} \implies \text{PKE}$ formal proof**, **FHE** | Multi-bit RSA proof & $\text{FACTORING} \implies \text{RSA}$ **open**; TDP-to-PKE 1-bit hard-core proof **sketched** (*"five lines"*); FHE context only (IBE deferred/optional) |
 
 ### B. Classroom Exercises & Homework Ledger
 
@@ -36,16 +41,18 @@
 - **L10 (Mid-Course Checkpoint):** Ex. 1 (uniform ciphertexts vs. perfect secrecy); **Ex. 2a** ($n \to 2n$ PRG is OWF, **exam difficulty**); **Ex. 2b `[Tougher Homework]`** ($n \to n+1$ PRG is OWF); Ex. 3 (4 PRF candidates); **Ex. 4 `[Homework]`** (no SKE is unbounded CPA-secure). *(All solved in full.)*
 - **L11 (`Slides 5, 22`):** $0 \parallel F_K(m)$ UF-CMA not PRF (`Slide 5`, solved); raw CBC-MAC FIL UF-CMA (`Slide 22 EXERCISE`).
 - **L12 (`Slides 6, 13`):** PRF-OTP fails CCA (`Slide 6`, solved); **Break MtE in general** (`Slide 13 & Transcript`, solved).
+- **L14–L16:** Extended Euclidean trace on $(14, 10)$ (`L14`, solved); generator $g=3$ vs. $2$ in $\mathbb{Z}_7^*$ (`L14`); breaking DDH in $\mathbb{Z}_p^*$ via $\mathrm{QR}_p$ (`L15`, solved); breaking ElGamal CCA via re-randomization and multiplicative homomorphism (`L16`, solved).
 
 ### C. Prof. Venturi's Exam Calibration, Traps & Strategy Tips
 
-> ### 🎯 KEY EXAM ADVISORIES (Lectures 3, 6, 8, 10, 12)
-> 1. **Proof Style Arc (`L3`):** Early LHL combinatorics are dense, whereas **"later in the course the proofs will be much more intuitive."**
+> ### 🎯 KEY EXAM ADVISORIES (Lectures 1, 3, 6, 8, 10, 12, 14–16)
+> 1. **Exam Format & Practice Arc (`L1`, `L3`):** Written exam with **3 parts** (one per course block), each with **1 exercise + 1 theory question**; practice exercises week-by-week (*understanding theory ≠ solving exercises*). Early probability algebra (`Thm. 1.1`) will **not** be a theory exam question; **"later in the course the proofs will be much more intuitive."**
 > 2. **Two Exercise Types (`L6`):** *(i) Prove secure* (reduction/hybrid) or *(ii) break / disprove in general*. For universal claims (*"for every OWF/PRF"*), build `f_bad`/`F_bad` **on top of an assumed secure primitive** (`L6`, `L10`).
-> 3. **Hybrid "Rule of Thumb" (`L8`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots. Notice zero-loss **"perfect reductions"** (`L6`) vs. $1/2$ or $1/q$ losses.
+> 3. **Hybrid "Rule of Thumb" & Tightness (`L8`, `L15`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots. Notice zero-loss **"perfect reductions"** (`L6`, `L16` ElGamal) vs. $1/2$, $1/q$, or $\ell\cdot\varepsilon$ hybrid losses that govern real-world modulus sizes (`L15`).
 > 4. **Direct Exam Difficulty Benchmark (`L10`):** Ex. 2a ($n \to 2n$) is **"the same degree we might expect at exams"**; Ex. 2b ($n \to n+1$) is **"a bit tougher"** (*"at exams, [exercises are] a little bit easier"*). Exam statements will also specify domains/lengths **"more explicitly"**.
 > 5. **PRF Proof Traps (`L10` Ex. 3):** Don't fall for single-query uniformity (**Trap 1**: C1 $G'(k)\oplus x$). Before reducing, check if the attacker chooses the primitive's key (**clear advice** to refute C2 $F_x(k)$ with `F_bad`). And **"writing a reduction doesn't mean it is correct"**—verify **domain separation** so internal queries don't collide (C3 vs. C4).
 > 6. **Two Hypotheses $\implies$ Two Reductions (`L12`):** For $\text{CPA}+\text{AUTH}\implies\text{CCA}$, *"if I would have to prove this very formally, I would **not** do this reduction directly... make **two reductions**"* via $H_\bot$. Either two-world `Game(...,0/1)` or coin-flip `b <- {0,1}` notation is fine (`L7`).
+> 7. **Number-Theory & PKE Traps (`L14–L16`):** Keep assumption strength straight ($\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL}$, $\mathrm{RSA} \implies \mathrm{FACTORING}$, and DDH **fails** in $\mathbb{Z}_p^*$ even though DL seems hard). Never omit $\omega(\log \lambda)$ padding randomness or confuse **deterministic** PKE (always breaks CPA since $pk$ is public) with **re-randomizable / homomorphic** PKE (ElGamal is CPA-secure yet breaks CCA!).
 
 ---
 
@@ -54,8 +61,9 @@
 - **Part I (L1–4):** §1 SKE & Perfect Secrecy | §2 Shannon Bound & Unconditional MACs | §3 Extractors & LHL | §4 Computational Security & OWFs
 - **Part II (L5–8):** L5 PRGs & Hybrid Argument | L6 Goldreich–Levin & PRG-OTP | L7 PRFs & CPA | L8 GGM (PRF from PRG)
 - **Part III (L9–10):** L9 PRPs, 3-Round Luby–Rackoff, Modes & CTR | L10 Mid-Course Exercises & Homework Solutions
-- **Part IV (L11–13):** §1 Comp. MACs & CBC-MAC | §2 AE (`CPA+AUTH=>CCA`), E&M, MtE, EtM | §3 EtM Proof & CRHs up to Fixed-Length MD
-- **Part V (`[Provisional — Bianco 2025/26]`):** §1 VIL MD, ICM, ROM | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Number Theory | §4 Ch. 6 PKE, RSA, Signatures | §5 Ch. 7 $\Sigma$-Protocols & Fiat–Shamir | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
+- **Part IV (L11–14 opening):** §1 Comp. MACs & CBC-MAC | §2 AE (`CPA+AUTH=>CCA`), E&M, MtE, EtM | §3 EtM Proof & FIL CRHs | §4 VIL Strengthened MD & Compression Heuristics (L14)
+- **Part V (L14–16):** §1 Number Theory, Factoring & DH Assumptions (L14) | §2 $\mathrm{QR}_p$/EC & Primitives from NT (L15) | §3 Public-Key Encryption, RSA, TDPs & ElGamal (L16)
+- **Part VI (`[Provisional — Bianco 2025/26]`):** §1 ICM, ROM & HMAC | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Ex. (5.1) | §4 RSA-OAEP, Digital Signatures & Ch. 6 Ex. (6.1–6.5) | §5 Ch. 7 $\Sigma$-Protocols & Fiat–Shamir | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
 
 | Symbol | Meaning |
 | :--- | :--- |
@@ -65,12 +73,16 @@
 | $X \approx_c Y$, $X \approx_s Y$, $X \equiv Y$ | Computational indistinguishability, $\operatorname{SD}(X;Y)\le\operatorname{negl}(\lambda)$, identical distributions |
 | $\mathcal{R}(n,m)$, $\mathcal{P}(n,n)$ | All functions $\{0,1\}^n\to\{0,1\}^m$; all permutations on $\{0,1\}^n$ |
 | `AUTH`/`INT`, `Weak` vs. `Strong UF-CMA` | Ciphertext integrity; fresh message ($m^*\notin Q$) vs. fresh pair ($(m^*,\tau^*)\notin Q_{\text{pairs}}$) |
+| $\mathbb{Z}_n^*$, $\varphi(n)$, $\mathrm{QR}_p$ | Multiplicative units mod $n$ ($\gcd(a,n)=1$), Euler totient, quadratic residues mod $p$ |
+| $(\mathbb{G}, g, q) \gets \mathsf{GGen}(1^\lambda)$ | Cyclic group of prime order $q$ with generator $g$ |
+| $\mathrm{DL}, \mathrm{CDH}, \mathrm{DDH}$ | Discrete Log, Computational Diffie–Hellman, Decisional Diffie–Hellman assumptions |
+| $\mathrm{TDP}\ (\mathsf{KGen}, f, f^{-1})$ | Trapdoor permutation (public evaluation $f_{pk}$, secret trapdoor inversion $f^{-1}_{sk}$) |
 
 ---
 
 # Part I — Information-Theoretic Foundations and the Transition to Computational Security (Lectures 1–4)
 
-Modern cryptography replaces ad hoc cipher design with **provable security**, which requires three components: a precise mathematical definition of security, an explicit statement of the assumptions, and a mathematical proof that the construction meets the definition under those assumptions.
+Modern cryptography replaces pre-1950 trial-and-error cipher design (e.g., Caesar's 26-shift cipher or Enigma, broken once an attack was found) with **provable security** (initiated by Shannon and revolutionized in the 1980s by Goldwasser–Micali; now required in standards such as TLS 1.3 and NIST post-quantum algorithms). Provable security requires three components: a precise mathematical definition of security, an explicit statement of the assumptions, and a mathematical proof that the construction meets the definition under those assumptions.
 
 ---
 
@@ -78,14 +90,14 @@ Modern cryptography replaces ad hoc cipher design with **provable security**, wh
 
 ### 1.1 Communication Goals and Kerckhoffs's Principle
 
-Alice and Bob communicate over a channel observed or tampered with by an adversary, Eve, giving rise to two baseline security goals:
+Alice and Bob communicate over a channel observed or tampered with by an adversary, Eve, giving rise to two orthogonal baseline security goals:
 
 | Security goal | Adversarial threat | Required guarantee |
 | --- | --- | --- |
 | **Confidentiality** | Eve passively eavesdrops on ciphertext $c$ | Eve learns nothing new about plaintext $m$ beyond her prior knowledge |
-| **Integrity** | Eve intercepts $m$ (or $(m,\tau)$) and injects $m' \neq m$ | Bob detects tampering and rejects the forged message |
+| **Integrity & Authenticity** | Eve intercepts $m$ (or $(m,\tau)$) and injects $m' \neq m$ | Bob detects tampering and verifies that the message genuinely originated from Alice |
 
-In **Secret-Key Encryption (SKE)** (symmetric encryption), Alice and Bob share a secret key $k$ chosen uniformly at random in advance. By **Kerckhoffs's principle**, the encryption and decryption algorithms are completely public; security relies *exclusively* on the secrecy of $k$, since a short key is far easier to protect and rotate than an entire algorithm.
+In **Secret-Key Encryption (SKE)** (symmetric encryption), Alice and Bob share a secret key $k$ chosen uniformly at random in advance. By **Kerckhoffs's principle** (*no security by obscurity*), the encryption and decryption algorithms are completely public; security relies *exclusively* on the secrecy of $k$. Designing and standardizing a sound cipher takes 10–25+ years of research, whereas a compromised short key can simply be replaced. Note also that while brute-forcing a 256-bit key already exceeds the age of the universe, **unconditional security** goes further by removing *all* computational bounds—holding against arbitrary time, memory, or quantum computers.
 
 ```text
 Alice (m in M, k <- K) --[Enc(k, m) = c]--> (Eve observes c) --> Bob (knows k, Dec(k, c) = m)
@@ -115,7 +127,7 @@ A scheme is **unconditionally (information-theoretically) secure** if its securi
 > \Pr[M = m \mid C = c] = \Pr[M = m].
 > $$
 
-The condition $\Pr[C = c] > 0$ avoids conditioning on a zero-probability event. Even if Eve's prior is skewed (e.g., $\Pr[M = \text{"YES"}] = 0.8$), perfect secrecy guarantees her posterior belief after seeing $c$ remains $0.8$.
+The condition $\Pr[C = c] > 0$ avoids conditioning on a zero-probability event. Even if Eve's prior is skewed (e.g., $\Pr[M = \text{"YES"}] = 0.8$ or natural English text frequencies), perfect secrecy guarantees her posterior belief after seeing $c$ remains unchanged. Although no adversary variable appears explicitly in Definition 1.2, Eve is modeled implicitly as knowing the prior distribution $M$ (but not $K$) and conditioning on the observed ciphertext $c$. Since the definition quantifies over **every** distribution $M$, we never need to model how Alice chooses messages in practice.
 
 ### 1.3 The Equivalence Theorem of Perfect Secrecy
 
@@ -137,10 +149,13 @@ Verifying Definition 1.2 over all prior distributions of $M$ is cumbersome. The 
 > $$
 
 Two clarifications prevent common pitfalls with `(iii)`:
-1. It holds over a *random* key $K$, not for a fixed key $k$ (where $\operatorname{Enc}(k, m) = \operatorname{Enc}(k, m')$ for $m \neq m'$ would violate correctness).
+1. It holds over a *random* key $K$, not for a fixed key $k$ (where $\operatorname{Enc}(k, m) = \operatorname{Enc}(k, m')$ for $m \neq m'$ would violate correctness). In `(iii)` the probabilities are purely over $K \gets \mathcal{K}$ (with $m, m', c$ fixed constants), whereas `(i)` and `(ii)` are over $(M, K)$.
 2. It does *not* make the posterior $\Pr[M = m \mid C = c]$ uniform over $\mathcal{M}$; the posterior still equals Alice's prior $\Pr[M = m]$.
 
 As a quick check, for 1-bit XOR encryption $\operatorname{Enc}(k, m) = k \oplus m$ with $k, m \in \{0,1\}$ and uniform $K$, fixing $c = 1$ gives $\Pr[\operatorname{Enc}(K, 0) = 1] = \Pr[K = 1] = 1/2$ and $\Pr[\operatorname{Enc}(K, 1) = 1] = \Pr[K = 0] = 1/2$, and similarly $1/2 = 1/2$ for $c = 0$.
+
+> ### 🎯 [EXAM CALIBRATION — Lecture 1 Transcript]
+> Venturi notes that Theorem 1.1's proof is included as a probability-theory refresher to build intuition for Definition 1.2, **not** as an exam target (*"not very deep, so this will not be part of a theoretical question"*—later exam proofs are reduction/game-based rather than Bayes manipulations).
 
 **Proof of Theorem 1.1.**
 
@@ -185,9 +200,9 @@ $$
 
 **Perfect secrecy** follows from Theorem 1.1`(iii)`: for any $m \in \mathcal{M}$ and $c \in \mathcal{C}$, $K \oplus m = c \iff K = c \oplus m$, which is a single fixed key in $\{0,1\}^\ell$, so $\Pr[\operatorname{Enc}(K, m) = c] = 2^{-\ell}$ independently of $m$.
 
-However, OTP has two fundamental limitations:
+However, OTP has two fundamental limitations (and note that encryption in general never hides the message length $|m| = \ell$, since $\mathcal{M}$ is public):
 1. **Key length equals message length:** $|k| = |m| = \ell$.
-2. **One-time key only (two-time pad attack):** Encrypting two messages $m_1, m_2$ with the same key $k$ yields $c_1 \oplus c_2 = (k \oplus m_1) \oplus (k \oplus m_2) = m_1 \oplus m_2$, canceling $k$ and leaking the XOR of the plaintexts.
+2. **One-time key only (two-time pad attack):** By Kerckhoffs's principle, Eve knows whether Alice reuses a key (and splitting/repeating a half-length key across two halves of a message is equivalent to reusing the same key twice). Encrypting two messages $m_1, m_2$ with the same key $k$ yields $c_1 \oplus c_2 = (k \oplus m_1) \oplus (k \oplus m_2) = m_1 \oplus m_2$, canceling $k$ and leaking the XOR of the plaintexts—and if Eve knows $m_1$ (a known/chosen-plaintext preview), she immediately recovers $m_2 = c_1 \oplus c_2 \oplus m_1$.
 
 ---
 
@@ -203,15 +218,18 @@ The key-length barrier of OTP is inherent to perfect secrecy itself, not a quirk
 > |\mathcal{K}| \ge |\mathcal{M}|.
 > $$
 
-Note that $|\mathcal{K}|$ and $|\mathcal{M}|$ are set cardinalities: for $\mathcal{M} = \{0,1\}^\ell$, $|\mathcal{K}| \ge 2^\ell$, so fixed-length binary keys need at least $\ell$ bits. Intuitively, if $|\mathcal{K}| < |\mathcal{M}|$, decrypting an intercepted $c$ under every key yields at most $|\mathcal{K}|$ candidate plaintexts, immediately ruling out at least one plaintext and violating perfect secrecy.
+Note that $|\mathcal{K}|$ and $|\mathcal{M}|$ are set cardinalities: finite sets of size $|\mathcal{S}|$ require $\lceil \log_2 |\mathcal{S}| \rceil$ bits to represent, so for $\mathcal{M} = \{0,1\}^\ell$, $|\mathcal{K}| \ge 2^\ell$ means fixed-length binary keys need at least $\ell$ bits. Keys strictly *longer* than the message ($|\mathcal{K}| > |\mathcal{M}|$) are completely fine (one can simply ignore excess key bits and OTP with the prefix). Intuitively, if $|\mathcal{K}| < |\mathcal{M}|$, decrypting an intercepted $c$ under every key yields at most $|\mathcal{K}|$ candidate plaintexts, immediately ruling out at least one plaintext and violating perfect secrecy. (In practice, high-assurance military links still pair post-quantum/QKD key exchange with OTP because OTP resists even quantum adversaries.)
 
-**Proof of Theorem 2.1.** Suppose toward a contradiction that $\Pi$ is perfectly secret with $|\mathcal{K}| < |\mathcal{M}|$. Because perfect secrecy holds for every message distribution, let $M$ be **uniform** over $\mathcal{M}$ ($\Pr[M = m] = 1/|\mathcal{M}| > 0$ for all $m \in \mathcal{M}$), and fix any $c \in \mathcal{C}$ with $\Pr[C = c] > 0$ (which exists since $\sum_{c \in \mathcal{C}} \Pr[C = c] = 1$). Let
+**Proof of Theorem 2.1.** Suppose toward a contradiction that $\Pi$ is perfectly secret with $|\mathcal{K}| < |\mathcal{M}|$. Because perfect secrecy holds for every message distribution, fix $M$ **uniform** over $\mathcal{M}$ *before and independently of* the encryption scheme ($\Pr[M = m] = 1/|\mathcal{M}| > 0$ for every $m \in \mathcal{M}$, unaffected by the choice of $c$ or $\mathcal{M}'$ below), and fix any $c \in \mathcal{C}$ with $\Pr[C = c] > 0$ (which exists since $\sum_{c \in \mathcal{C}} \Pr[C = c] = 1$). Let
 
 $$
 \mathcal{M}' = \{ \operatorname{Dec}(k, c) : k \in \mathcal{K} \}.
 $$
 
 Because $\operatorname{Dec}(\cdot, c)$ is deterministic, $|\mathcal{M}'| \le |\mathcal{K}| < |\mathcal{M}|$, so there exists $m \in \mathcal{M} \setminus \mathcal{M}'$ with $\operatorname{Dec}(k, c) \neq m$ for all $k \in \mathcal{K}$. By correctness ($\operatorname{Dec}(k, \operatorname{Enc}(k, m)) = m$), no key $k \in \mathcal{K}$ satisfies $\operatorname{Enc}(k, m) = c$, forcing $\Pr[M = m \mid C = c] = 0 \neq 1/|\mathcal{M}| = \Pr[M = m]$, a contradiction. Thus $|\mathcal{K}| \ge |\mathcal{M}|$. $\qquad \square$
+
+> ### ⚠️ [PROOF OMITTED — Lecture 2 Transcript]
+> Shannon also proved a second theorem showing that the **one-time key reuse restriction is inherent** to every perfectly secret SKE scheme (not just OTP); Venturi omits this proof (*"a bit more involved and I will just skip it"*), noting that $|\mathcal{K}| \ge |\mathcal{M}|$ already suffices to motivate moving to computational security.
 
 ### 2.2 Game-Based Perfect Secrecy
 
@@ -233,7 +251,7 @@ outputs guess b' in {0, 1}        b' in {0, 1}
 >
 > equivalently $\operatorname{Game}_{\mathcal{A}}(0, m_0, m_1) \equiv \operatorname{Game}_{\mathcal{A}}(1, m_0, m_1)$ or $\Pr[b' = 1 \mid b = 1] = \Pr[b' = 1 \mid b = 0]$, over $K \gets \mathcal{K}$ and $\mathcal{A}$'s randomness.
 
-The definition requires the *difference* of probabilities to be zero, not that each probability is $0$ or $1/2$ (an adversary that always outputs $b' = 1$ yields $1 - 1 = 0$).
+The definition requires the *difference* of probabilities to be zero, not that each probability is $0$ or $1/2$ (an adversary that always outputs $b' = 1$ yields $1 - 1 = 0$, and what $b'=1$ signifies internally to $\mathcal{A}$ is arbitrary). Quantifying over all $m_0, m_1$ ensures that even two messages differing in a single bit (or any predicate) remain indistinguishable. While introducing $\mathcal{A}$ is unnecessary for unconditional security itself, this exact challenger–adversary game becomes the template for computational security (where $\mathcal{A}$ becomes PPT and the zero bound relaxes to $\operatorname{negl}(\lambda)$).
 
 > **Theorem 2.2 (Equivalence of Game-Based and Shannon Perfect Secrecy).** An SKE scheme $\Pi = (\operatorname{Enc}, \operatorname{Dec})$ satisfies Definition 1.2 if and only if it satisfies Definition 2.1.
 
@@ -251,7 +269,7 @@ $$
 \operatorname{Tag} : \mathcal{K} \times \mathcal{M} \to \mathcal{T}.
 $$
 
-Alice sends $(m, \tau)$ in the clear with $\tau = \operatorname{Tag}(k, m)$; upon receiving $(m', \tau')$, Bob accepts $m'$ iff $\operatorname{Tag}(k, m') = \tau'$. Eve succeeds in a **MAC forgery** if, after observing legitimate pair(s), she outputs a fresh message $m' \neq m$ with a valid tag $\tau' = \operatorname{Tag}(k, m')$. Unlike perfect secrecy, MAC security permits a tiny forgery probability $\varepsilon$ (e.g., $2^{-80}$ or $2^{-128}$).
+Alice sends $(m, \tau)$ in the clear with $\tau = \operatorname{Tag}(k, m)$; upon receiving $(m', \tau')$, Bob accepts $m'$ iff $\operatorname{Tag}(k, m') = \tau'$. Eve succeeds in a **MAC forgery** if, after observing legitimate pair(s), she outputs a fresh message $m' \neq m$ with a valid tag $\tau' = \operatorname{Tag}(k, m')$. Replaying $(m, \tau)$ unchanged does *not* count as a forgery ($m' \neq m$ excludes replay attacks, which applications prevent separately via nonces, counters, or timestamps). Notice also that Eve is free to reuse the observed tag value $\tau' = \tau$ on a *different* message $m' \neq m$, and that unlike perfect secrecy, MAC security permits a tiny forgery probability $\varepsilon$ (e.g., $2^{-80}$ or $2^{-128}$) taken strictly over the uniform key $K \gets \mathcal{K}$.
 
 > **Definition 2.2 (One-Time $\varepsilon$-Statistical MAC Security).** A deterministic MAC $\operatorname{Tag} : \mathcal{K} \times \mathcal{M} \to \mathcal{T}$ is **one-time $\varepsilon$-statistically secure** if for every pair of distinct messages $m, m' \in \mathcal{M}$ ($m \neq m'$) and every $\tau, \tau' \in \mathcal{T}$ with $\Pr[\operatorname{Tag}(K, m) = \tau] > 0$,
 >
@@ -265,7 +283,7 @@ Alice sends $(m, \tau)$ in the clear with $\tau = \operatorname{Tag}(k, m)$; upo
 > \Pr_{K \gets \mathcal{K}}\bigl[\operatorname{Tag}(K, m) = \tau \;\big|\; \operatorname{Tag}(K, m_1) = \tau_1, \dots, \operatorname{Tag}(K, m_t) = \tau_t\bigr] \le \varepsilon.
 > $$
 
-Here *"one-time"* restricts Alice to authenticating at most one message under $k$; Eve remains computationally unbounded. Three Lecture 2 exercises illustrate the definition:
+Here *"one-time"* restricts Alice to authenticating at most one message under $k$; Eve remains computationally unbounded. Three Lecture 2 exercises illustrate the definition (where the game lets $\mathcal{A}$ choose $m$ directly under cryptography's worst-case/pessimistic modeling):
 
 1. **$\varepsilon = 0$ is impossible ($|\mathcal{M}| \ge 2$, finite $\mathcal{T}$):** Guessing $\tau' \gets \mathcal{T}$ uniformly at random for any $m' \neq m$ matches $\operatorname{Tag}(k, m')$ with probability $1/|\mathcal{T}|$, so $\varepsilon \ge 1/|\mathcal{T}| > 0$.
 2. **OTP fails as a MAC:** If $\operatorname{Tag}(k, m) = k \oplus m$, seeing $(m, \tau)$ in the clear reveals $k = \tau \oplus m$, allowing forgery on any $m'$ with probability $1$.
@@ -283,7 +301,7 @@ Adversary A                                        Challenger C (samples k <- K)
 
 ### 2.4 Pairwise Independent Hash Families and Affine Hashing over $\mathbb{Z}_p$
 
-A single public hash function allows anyone to forge tags, so Alice and Bob use a public **keyed hash family** $\mathcal{H} = \{h_k : \mathcal{M} \to \mathcal{T}\}_{k \in \mathcal{K}}$ indexed by a secret key $k \gets \mathcal{K}$.
+A single public hash function allows anyone to forge tags, so Alice and Bob use a public **keyed hash family** $\mathcal{H} = \{h_k : \mathcal{M} \to \mathcal{T}\}_{k \in \mathcal{K}}$ indexed by a secret key $k \gets \mathcal{K}$ (distinct from unkeyed/public-seed cryptographic hashes like SHA or MD5 studied in Lectures 13–14). Requiring $m \neq m'$ in Definition 2.4 is essential: if $m = m'$, $(h_K(m), h_K(m))$ lies on the diagonal and can never be uniform over $\mathcal{T} \times \mathcal{T}$.
 
 > **Definition 2.4 (Pairwise Independent Hash Family).** A keyed hash family $\mathcal{H} = \{h_k : \mathcal{M} \to \mathcal{T}\}_{k \in \mathcal{K}}$ is **pairwise independent** if for every pair of distinct inputs $m, m' \in \mathcal{M}$ ($m \neq m'$) and all $\tau, \tau' \in \mathcal{T}$, over $K \gets \mathcal{K}$,
 >
@@ -353,7 +371,7 @@ Degree-$t$ polynomials over $\mathbb{Z}_p$ similarly yield $(t+1)$-wise independ
 
 > ### ⚠️ [PROOF OMITTED & CONTEXT — Lecture 3 Transcript]
 > - **Theorem 2.4 ($(t+1)\lambda$ bound) & linear algebra prerequisite:** Venturi omits the combinatorial proof of Theorem 2.4 (focus on the takeaway: linear key growth rules out unbounded-message unconditional MACs) and uses $\det(A) \neq 0 \pmod p \implies$ invertibility without proof.
-> - **L2 exercise recap:** Showing $\varepsilon = 0$ statistical security is impossible for MACs was assigned at the end of Lecture 2 (*no local L2 transcript exists*).
+> - **L2 exercise recap:** Showing $\varepsilon = 0$ statistical security is impossible for MACs (and proving equivalence with the one-time MAC game) was assigned at the end of Lecture 2; the affine family $h_{a,b}(m) = (am + b) \bmod p$ was previewed at the end of L2 and proved in L3.
 
 Together with Shannon's bound $|\mathcal{K}| \ge |\mathcal{M}|$, Theorem 2.4 shows that reusing a single short key across arbitrarily many messages is impossible under unconditional security.
 
@@ -1811,7 +1829,7 @@ which is non-negligible. **End of proof.**
 
 ---
 
-# Part IV — Message Authentication, Authenticated Encryption, and Collision-Resistant Hashing (Lectures 11–13)
+# Part IV — Message Authentication, Authenticated Encryption, and Collision-Resistant Hashing (Lectures 11–14 Opening)
 
 Symmetric encryption (CTR, CBC) ensures **confidentiality** against passive CPA eavesdroppers, leaving open **computational integrity** (MACs without one-time key limits) and **chosen-ciphertext (CCA) security** against active ciphertext tampering. Resolving both leads to **collision-resistant hash functions (CRHs)** at the Minicrypt/Cryptomania boundary.
 
@@ -2270,8 +2288,7 @@ Merkle trees provide: (1) **parallelism** across nodes at each level, and (2) **
 
 > ### ⚠️ [OMITTED & DEFERRED IN LECTURE 13 — Transcript Lines 171, 197, 203, 243–245]
 > - **Formal Merkle inclusion-proof protocol:** **Out of scope** (*"I'm not going to formalize this, okay, because we are not going to study this kind of proof in this course"*).
-> - **Merkle-tree CR proof:** **Omitted in lecture** because it mirrors the fixed-length MD backward-scan proof (*"we are not going to prove the security of the Merkle tree, but actually the proof is actually the same"*).
-> - **Step 1 compression functions & Step 2 VIL Strengthened MD:** Only fixed-length ($d$ blocks) MD is proved in Lecture 13; **variable-input-length Strengthened Merkle–Damgård** (and the unpadded VIL MD counterexample) plus compression-function constructions are **deferred to Part V** (*"not go much into the details... mostly theoretical"*, *"I'm gonna prove in the next lecture"*).
+> - **Merkle-tree CR proof:** **Omitted in lecture** because it mirrors the fixed-length MD backward-scan proof (*"we are not going to prove the security of the Merkle tree, but actually the proof is actually the same"*). *(Variable-input-length Strengthened MD and compression-function constructions follow directly in §4 below from Lecture 14.)*
 
 #### The Fixed-Length Merkle–Damgård (MD) Transform
 For $d$ blocks $x = (x_1, \dots, x_d) \in (\{0,1\}^n)^d$, set $y_0 = 0^n$, compute $y_i = \mathsf{cmps}_s(x_i, y_{i-1})$ for $i = 1, \dots, d$, and output $H_s(x) = y_d \in \{0,1\}^n$:
@@ -2300,6 +2317,6 @@ In both cases $B$ outputs a valid collision for $\mathsf{cmps}_s$ in polynomial 
 
 *(Why compare the full pair $(x_j, y_{j-1})$ rather than just $y_{j-1} \neq y'_{j-1}$? Two chains can agree on $y_{j-1} = y'_{j-1}$—always true at $y_0 = y'_0 = 0^n$—while differing on $x_j \neq x'_j$; checking the full $2n$-bit input pair handles both cases uniformly.)*
 
-*(Note for Part V: Unpadded MD fails for variable lengths—e.g., if $\mathsf{cmps}_s(0^n, 0^n) = 0^n$, prepending $0^n$ blocks creates collisions. Part V covers **Strengthened MD** with a length-encoding final block, **Davies–Meyer** in the **Ideal Cipher Model**, and the **Random Oracle Model / HMAC**.)*
+---
 
 ---
