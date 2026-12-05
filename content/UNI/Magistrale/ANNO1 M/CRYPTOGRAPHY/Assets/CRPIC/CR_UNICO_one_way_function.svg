@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300" role="img" aria-labelledby="owf-title owf-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="owf-title">One-Way Function: Easy to Compute, Hard to Invert on Average</title>
+  <desc id="owf-desc">Top band shows evaluating y = f_lambda(x) from x is efficient in polynomial time. Bottom band shows inverting y to find any preimage x prime with f_lambda(x prime) = y is hard on average: every PPT adversary succeeds with negligible probability.</desc>
+  <defs>
+    <marker id="owf-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+    <marker id="owf-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="738" height="298" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top band: Easy to compute -->
+  <rect x="20" y="20" width="700" height="118" rx="12" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <path d="M172 92 H562" fill="none" stroke="#2a9d8f" stroke-width="3" marker-end="url(#owf-teal)"/>
+
+  <rect x="38" y="42" width="126" height="74" rx="10" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="101" y="76" text-anchor="middle" font-size="26" font-weight="700" font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#115e59">x</text>
+  <text x="101" y="102" text-anchor="middle" font-size="13" fill="#57534e">Input ∈ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan><tspan baseline-shift="sub" font-size="9.5">λ</tspan></text>
+
+  <rect x="576" y="42" width="126" height="74" rx="10" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="639" y="76" text-anchor="middle" font-size="26" font-weight="700" font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#115e59">y</text>
+  <text x="639" y="102" text-anchor="middle" font-size="13" fill="#57534e"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="9.5">λ</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>) ∈ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan><tspan baseline-shift="sub" font-size="9.5">λ</tspan></text>
+
+  <text x="370" y="53" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59">Evaluate <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="12">λ</tspan>: efficient</text>
+  <text x="370" y="76" text-anchor="middle" font-size="14" fill="#1f1d1a">Compute <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="10">λ</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>) in polynomial time</text>
+
+  <!-- Bottom band: Hard to invert -->
+  <rect x="20" y="154" width="700" height="126" rx="12" fill="#fbecee" stroke="#e05a6d" stroke-width="1.6"/>
+  <path d="M568 224 H178" fill="none" stroke="#e05a6d" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#owf-rose)"/>
+
+  <rect x="38" y="176" width="126" height="74" rx="10" fill="#ffffff" stroke="#e05a6d" stroke-width="1.6"/>
+  <text x="101" y="210" text-anchor="middle" font-size="26" font-weight="700" font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#9f1239">x′</text>
+  <text x="101" y="236" text-anchor="middle" font-size="13" fill="#57534e">Any preimage</text>
+
+  <rect x="576" y="176" width="126" height="74" rx="10" fill="#ffffff" stroke="#e05a6d" stroke-width="1.6"/>
+  <text x="639" y="210" text-anchor="middle" font-size="26" font-weight="700" font-family="Georgia, 'Times New Roman', serif" font-style="italic" fill="#9f1239">y</text>
+  <text x="639" y="236" text-anchor="middle" font-size="13" fill="#57534e">Given output</text>
+
+  <text x="370" y="187" text-anchor="middle" font-size="17" font-weight="700" fill="#9f1239">Invert <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="12">λ</tspan>: hard on average</text>
+  <text x="370" y="210" text-anchor="middle" font-size="14" fill="#1f1d1a">Given <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>, find <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′ ∈ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan><tspan baseline-shift="sub" font-size="10">λ</tspan> such that <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan><tspan baseline-shift="sub" font-size="10">λ</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan></text>
+  <text x="370" y="264" text-anchor="middle" font-size="13" font-weight="600" fill="#9f1239">For uniform random inputs, every PPT adversary succeeds with at most negl(λ) probability</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" role="img" aria-labelledby="pnp-title pnp-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="pnp-title">P vs. NP Complexity Classes</title>
+  <desc id="pnp-desc">Two side-by-side diagrams comparing the two possibilities for P versus NP. Left panel shows P strictly contained inside NP (P != NP). Right panel shows P and NP collapsing into a single class (P = NP).</desc>
+
+  <rect x="1" y="1" width="638" height="263" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Left panel: P != NP -->
+  <rect x="24" y="20" width="280" height="196" rx="12" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.4"/>
+  <ellipse cx="164" cy="118" rx="112" ry="76" fill="#eef0fb" stroke="#4338ca" stroke-width="2"/>
+  <text x="164" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#312e81" font-family="Georgia, 'Times New Roman', serif" font-style="italic">NP</text>
+  <text x="164" y="90" text-anchor="middle" font-size="11.5" fill="#4338ca">efficiently verifiable</text>
+
+  <ellipse cx="164" cy="144" rx="64" ry="38" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="2"/>
+  <text x="164" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#115e59" font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</text>
+  <text x="164" y="160" text-anchor="middle" font-size="11" fill="#1f6f66">efficiently solvable</text>
+
+  <text x="164" y="242" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan> ≠ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">NP</tspan>  <tspan font-size="12.5" font-weight="500" fill="#57534e">(necessary, not sufficient)</tspan></text>
+
+  <!-- Right panel: P = NP -->
+  <rect x="336" y="20" width="280" height="196" rx="12" fill="#ffffff" stroke="#d6d0c4" stroke-width="1.4"/>
+  <ellipse cx="476" cy="118" rx="112" ry="76" fill="#fbecee" stroke="#e05a6d" stroke-width="2"/>
+  <text x="476" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="#9f1239"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">NP</tspan></text>
+  <text x="476" y="138" text-anchor="middle" font-size="12" fill="#9f1239">all verifiable problems</text>
+  <text x="476" y="154" text-anchor="middle" font-size="12" fill="#9f1239">are efficiently solvable</text>
+
+  <text x="476" y="242" text-anchor="middle" font-size="14.5" font-weight="700" fill="#9f1239"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">NP</tspan>  <tspan font-size="12.5" font-weight="500" fill="#57534e">(no OWFs exist)</tspan></text>
+</svg>

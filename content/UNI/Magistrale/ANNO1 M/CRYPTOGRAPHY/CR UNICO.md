@@ -665,7 +665,6 @@ Let $X$ and $Y$ be two discrete random variables over the same finite domain $\m
 Their **statistical distance** is defined as:
 $$\boxed{\operatorname{SD}(X; Y) = \frac{1}{2} \sum_{z \in \mathcal{Z}} \left|\Pr[X=z] - \Pr[Y=z]\right|}$$
 The factor $\frac{1}{2}$ normalizes $\operatorname{SD}(X; Y)$ into $[0, 1]$: every probability excess where $\Pr[X=z] > \Pr[Y=z]$ is matched by an equal deficit where $\Pr[X=z] < \Pr[Y=z]$, so summing absolute differences counts the total shifted probability mass twice.
-4
 
 | Statistical distance | Meaning |
 | --- | --- |
@@ -898,3 +897,108 @@ Substituting $2^{\ell - k} \le 4\varepsilon^2$ back into our bound on $\operator
 $$\begin{aligned} \operatorname{Col}(Y) &\le \frac{1 + 2^{\ell - k}}{2^{d+\ell}} \\ &\le \frac{1 + 4\varepsilon^2}{2^{d+\ell}} \\ &= \frac{1 + 4\varepsilon^2}{|\mathcal{Y}|} \end{aligned}$$
 By the Auxiliary Collision-Probability Lemma applied to $Y = (S, h_S(X))$ and $U_{\mathcal{Y}} = (S, U_\ell)$:
 $$\boxed{\operatorname{SD}\big((S, h_S(X)); (S, U_\ell)\big) \le \varepsilon} \quad \square$$
+
+## Computational Foundations
+So far, we have studied several cryptographic constructions—such as the One-Time Pad, statistical MACs, and randomness extractors—that impose no limits on the adversary's memory, running time, or computational power.
+To overcome information-theoretic barriers such as Shannon's key-length bound for perfect secrecy, we move to a computationally bounded model.
+Instead of requiring security against every possible adversary, we require security only against every **computationally efficient** adversary.
+
+![[CR_UNICO_info_vs_comp_security.svg|640]]
+
+The goal is to establish that no efficient adversary can break the relevant security property with a significant probability or advantage.
+
+### Security parameter
+We introduce a **security parameter** $\lambda \in \mathbb{N}$ that governs the security level of the scheme (for example, as a variable key length).
+It allows us to study how the computational cost of both legitimate operations and attacks scales as we increase $\lambda$.
+In complexity analysis, we distinguish between **polynomial** growth (such as $\lambda^2$) and **exponential** growth (such as $2^\lambda$):
+
+![[CR_UNICO_poly_vs_exp_growth.svg|600]]
+
+An algorithm runs in **polynomial time** if there exists a constant $c > 0$ such that its running time $T(\lambda)$ is bounded by:
+$$T(\lambda) = O(\lambda^c)$$
+
+> [!attention]
+> Whenever we refer to **efficient computation**, we mean **polynomial time** in the security parameter $\lambda$.
+
+#### Probabilistic Polynomial Time (PPT)
+A **PPT** adversary stands for **Probabilistic Polynomial-Time** adversary.
+This means that the adversary $\mathcal{A}$:
+- can generate and use random bits during its execution,
+- has a running time bounded by a polynomial in the security parameter $\lambda$.
+
+Formally, for a PPT adversary $\mathcal{A}$, there exists a polynomial $p$ such that its running time satisfies:
+$$T_{\mathcal{A}}(\lambda) \le p(\lambda)$$
+
+### $P$ vs. $NP$
+Recall the two fundamental complexity classes of decision problems:
+- **$P$:** the set of decision problems that can be solved in deterministic polynomial time.
+- **$NP$:** the set of decision problems whose positive solutions (certificates/witnesses) can be verified in deterministic polynomial time.
+
+![[CR_UNICO_p_vs_np.svg|600]]
+
+We do not know whether $P = NP$; however, even $P \neq NP$ is **not sufficient** to establish the existence of secure cryptographic constructions based on one-way functions.
+The condition $P \neq NP$ guarantees only **worst-case hardness**—meaning that no polynomial-time algorithm solves *every* instance, so at least some hard instances exist (even though their certificates can be verified in polynomial time).
+Cryptography, by contrast, requires **average-case hardness** on randomly sampled instances.
+To see why, imagine a problem with many possible instances in which only $1\%$ are hard to solve (so $99\%$ are easy).
+An adversary intercepting a randomly generated key or ciphertext would have a **$99\%$ chance** of hitting an easy instance and breaking it immediately.
+
+![[CR_UNICO_worst_vs_avg_case.svg|600]]
+
+### Negligible functions
+We need a formal way to bound the probability that a PPT adversary succeeds in inverting a one-way function or breaking a scheme.
+A constant error bound is not enough, because repeating an attack over polynomially many independent attempts amplifies a non-negligible success probability.
+Therefore, we define a **negligible function** to bound the adversary's success probability so that it remains tiny even after polynomially many independent attempts.
+
+A non-negative function:
+$$\varepsilon : \mathbb{N} \rightarrow \mathbb{R}_{\ge 0}$$
+is **negligible** ($\varepsilon \in \operatorname{negl}$) if it decreases faster than the inverse of every positive polynomial:
+$$\boxed{\forall c > 0,\ \exists \lambda_0 \in \mathbb{N} \text{ such that } \forall \lambda \ge \lambda_0, \quad \varepsilon(\lambda) < \frac{1}{\lambda^c}}$$
+
+#### Closure properties of negligible functions
+1. **Closure under addition:** if $\varepsilon_1$ and $\varepsilon_2$ are negligible functions, then their sum $\varepsilon(\lambda) = \varepsilon_1(\lambda) + \varepsilon_2(\lambda)$ is also negligible:
+$$\boxed{\varepsilon_1(\lambda) + \varepsilon_2(\lambda) \in \operatorname{negl}}$$
+
+> [!idea]- Proof of closure under addition
+> Let $c > 0$ be arbitrary.
+> Applying the definition of a negligible function with exponent $c + 1$, there exist $\lambda_1, \lambda_2 \in \mathbb{N}$ such that:
+> $$\forall \lambda \ge \lambda_1, \quad \varepsilon_1(\lambda) < \frac{1}{\lambda^{c+1}}$$
+> $$\forall \lambda \ge \lambda_2, \quad \varepsilon_2(\lambda) < \frac{1}{\lambda^{c+1}}$$
+> Set $\lambda_0 = \max(\lambda_1, \lambda_2, 2)$.
+> Then, for every $\lambda \ge \lambda_0$ (using $\lambda \ge 2 \implies \frac{2}{\lambda} \le 1$):
+> $$\varepsilon_1(\lambda) + \varepsilon_2(\lambda) < \frac{1}{\lambda^{c+1}} + \frac{1}{\lambda^{c+1}} = \frac{2}{\lambda^{c+1}} \le \frac{1}{\lambda^c}$$
+> Since $c > 0$ was arbitrary, $\varepsilon_1 + \varepsilon_2$ is negligible. $\square$
+
+2. **Closure under polynomial scaling:** if $\varepsilon(\lambda)$ is negligible and $p(\lambda)$ is a positive polynomial, then:
+$$\boxed{p(\lambda) \cdot \varepsilon(\lambda) \in \operatorname{negl}}$$
+
+> [!info]- Proof of closure under polynomial scaling
+> Let $c > 0$ be arbitrary.
+> Since $p$ is a positive polynomial, there exist a constant $d > 0$ and $\lambda_1 \in \mathbb{N}$ such that:
+> $$\forall \lambda \ge \lambda_1, \quad p(\lambda) \le \lambda^d$$
+> Since $\varepsilon$ is negligible, applying the definition with exponent $c + d$ gives $\lambda_2 \in \mathbb{N}$ such that:
+> $$\forall \lambda \ge \lambda_2, \quad \varepsilon(\lambda) < \frac{1}{\lambda^{c+d}}$$
+> Choose $\lambda_0 = \max(\lambda_1, \lambda_2, 1)$.
+> Then, for every $\lambda \ge \lambda_0$:
+> $$p(\lambda)\varepsilon(\lambda) \le \lambda^d \varepsilon(\lambda) < \lambda^d \cdot \frac{1}{\lambda^{c+d}} = \frac{1}{\lambda^c}$$
+> Since $c > 0$ was arbitrary:
+> $$\boxed{p(\lambda)\varepsilon(\lambda) \in \operatorname{negl}} \quad \square$$
+
+### One-Way Functions (OWFs)
+A family of deterministic functions:
+$$f = \{f_\lambda : \mathcal{X}_\lambda \rightarrow \mathcal{Y}_\lambda\}_{\lambda \in \mathbb{N}}$$
+with efficiently samplable input domains $\mathcal{X}_\lambda$ is a **one-way function (OWF)** if it satisfies two properties:
+- **Easy to compute:** there exists a deterministic polynomial-time algorithm that computes $f_\lambda(x)$ for every $\lambda \in \mathbb{N}$ and every $x \in \mathcal{X}_\lambda$.
+- **Hard to invert on average:** no PPT adversary $\mathcal{A}$ can invert $f_\lambda$ with non-negligible probability, meaning that for every PPT adversary $\mathcal{A}$:
+$$\boxed{\Pr\left[\operatorname{Game}^{\mathrm{OWF}}_{\mathcal{A}, f}(\lambda) = 1\right] \le \operatorname{negl}(\lambda)}$$
+
+![[CR_UNICO_one_way_function.svg|640]]
+
+#### Security game for One-Way Functions
+We formalize the "hard to invert on average" property via the inversion security game $\operatorname{Game}^{\mathrm{OWF}}_{\mathcal{A}, f}(\lambda)$ between a Challenger $\mathcal{C}$ and a PPT adversary $\mathcal{A}$:
+
+![[CR_UNICO_owf_game.svg|600]]
+
+1. The challenger samples $x \gets \mathcal{X}_\lambda$ uniformly, computes $y = f_\lambda(x)$, and sends the unary security parameter $1^\lambda$ together with $y$ to $\mathcal{A}$.
+2. The PPT adversary $\mathcal{A}$ computes and returns a candidate preimage $x'$.
+3. $\mathcal{A}$ wins if and only if $x'$ is a valid domain element that maps to $y = f_\lambda(x)$ (it need not equal the original $x$):
+$$\boxed{\operatorname{WIN} \iff x' \in \mathcal{X}_\lambda \land f_\lambda(x') = f_\lambda(x)}$$

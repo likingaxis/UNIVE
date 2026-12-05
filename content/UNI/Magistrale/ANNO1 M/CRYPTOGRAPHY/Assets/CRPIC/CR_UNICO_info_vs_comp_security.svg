@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" role="img" aria-labelledby="ivc-title ivc-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="ivc-title">Information-Theoretic Security vs. Computational Security</title>
+  <desc id="ivc-desc">Two side-by-side comparison cards: Information-theoretic security assumes an unbounded adversary with unlimited computation, no computational hardness assumptions, and security based on information and probability. Computational security assumes a computationally bounded adversary, efficient computation, computational hardness assumptions, and security against feasible attacks.</desc>
+
+  <rect x="1" y="1" width="718" height="268" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Left Card: Information-theoretic security -->
+  <rect x="24" y="22" width="320" height="226" rx="12" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <!-- Infinity icon -->
+  <path d="M56 54 c-6 0 -10 -4 -10 -9 c0 -5 4 -9 10 -9 c5 0 8 3 12 9 c4 6 7 9 12 9 c6 0 10 -4 10 -9 c0 -5 -4 -9 -10 -9 c-5 0 -8 3 -12 9 c-4 6 -7 9 -12 9 z" fill="none" stroke="#4338ca" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="104" y="49" font-size="16" font-weight="700" fill="#312e81">Information-theoretic</text>
+  <text x="104" y="68" font-size="16" font-weight="700" fill="#312e81">security</text>
+  <text x="46" y="96" font-size="13.5" font-weight="600" fill="#4338ca">Unbounded adversary</text>
+  <line x1="46" y1="110" x2="322" y2="110" stroke="#c7d2fe" stroke-width="1.4"/>
+
+  <circle cx="53" cy="136" r="3" fill="#4338ca"/>
+  <text x="66" y="140" font-size="13.5" fill="#1f1d1a">Unlimited computation</text>
+
+  <circle cx="53" cy="166" r="3" fill="#4338ca"/>
+  <text x="66" y="170" font-size="13.5" fill="#1f1d1a">No computational hardness</text>
+  <text x="66" y="187" font-size="13.5" fill="#1f1d1a">assumptions</text>
+
+  <circle cx="53" cy="213" r="3" fill="#4338ca"/>
+  <text x="66" y="217" font-size="13.5" fill="#1f1d1a">Security based on information</text>
+  <text x="66" y="234" font-size="13.5" fill="#1f1d1a">and probability</text>
+
+  <!-- Right Card: Computational security -->
+  <rect x="376" y="22" width="320" height="226" rx="12" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <!-- Chip/CPU icon -->
+  <rect x="404" y="34" width="22" height="22" rx="3" fill="none" stroke="#2a9d8f" stroke-width="2.2"/>
+  <rect x="410" y="40" width="10" height="10" rx="1.5" fill="#2a9d8f"/>
+  <path d="M411 29 V34 M419 29 V34 M411 56 V61 M419 56 V61 M399 41 H404 M399 49 H404 M426 41 H431 M426 49 H431" stroke="#2a9d8f" stroke-width="2" stroke-linecap="round"/>
+
+  <text x="444" y="49" font-size="16" font-weight="700" fill="#115e59">Computational</text>
+  <text x="444" y="68" font-size="16" font-weight="700" fill="#115e59">security</text>
+  <text x="398" y="96" font-size="13.5" font-weight="600" fill="#1f6f66">Computationally bounded adversary</text>
+  <line x1="398" y1="110" x2="674" y2="110" stroke="#99f6e4" stroke-width="1.4"/>
+
+  <circle cx="405" cy="136" r="3" fill="#2a9d8f"/>
+  <text x="418" y="140" font-size="13.5" fill="#1f1d1a">Efficient computation (PPT)</text>
+
+  <circle cx="405" cy="166" r="3" fill="#2a9d8f"/>
+  <text x="418" y="170" font-size="13.5" fill="#1f1d1a">Computational hardness</text>
+  <text x="418" y="187" font-size="13.5" fill="#1f1d1a">assumptions</text>
+
+  <circle cx="405" cy="213" r="3" fill="#2a9d8f"/>
+  <text x="418" y="217" font-size="13.5" fill="#1f1d1a">Security against feasible attacks</text>
+</svg>
