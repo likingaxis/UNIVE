@@ -149,3 +149,41 @@ Quando nella routing table coesistono rotte statiche e rotte apprese dinamicamen
 
 > [!note] Indirizzo IP statico vs rotta statica
 > Dichiarare `iface eth0 inet static` in `/etc/network/interfaces` configura un **indirizzo IP statico** sull'interfaccia (generando una rotta *directly connected* per la sua subnet e, se presente `gateway`, una default route `0.0.0.0/0`); le **rotte statiche** verso reti remote si aggiungono invece con `ip route add` (oppure `ip route` in `zebra.conf`).
+
+## Netfilter e `iptables`
+Oltre a decidere verso dove inoltrare un pacchetto consultando la routing table, un router Linux può filtrare il traffico (decidere se lasciar proseguire o scartare i pacchetti in transito o in ingresso) oppure riscrivere indirizzi IP e porte nell'intestazione (NAT).
+Queste funzioni si basano su due componenti distinte:
+- **Netfilter:** framework integrato nel **kernel Linux** che intercetta ed elabora i pacchetti in punti precisi dello stack di rete chiamati **hook**.
+- **`iptables`:** strumento da riga di comando (*frontend* in spazio utente) con cui si definiscono le regole applicate da Netfilter ai pacchetti in ingresso, in transito e in uscita.
+
+### Tabelle e chain predefinite
+Le regole di `iptables` sono organizzate in **tabelle** e **chain** (catene):
+- **Tabelle:** definiscono *cosa* fare con il pacchetto, cioè lo scopo della regola (filtraggio, NAT, modifica dell'header, gestione del *connection tracking*). Nei laboratori si utilizzano principalmente `filter` (controllo del traffico) e `nat` (traduzione di indirizzi e porte).
+
+![[net-lab-iptables-tables.svg|600]]
+
+- **Chain predefinite (*built-in*):** definiscono *quando* e *dove* intercettare il pacchetto lungo lo stack di rete del kernel, mappando i **5 hook di Netfilter**:
+  - `PREROUTING`: intercetta i pacchetti in ingresso **prima** della decisione di routing (usata ad esempio in tabella `nat`).
+  - `INPUT`: intercetta i pacchetti destinati al nodo stesso (processi locali), che non devono essere inoltrati ad altri nodi.
+  - `FORWARD`: intercetta i pacchetti in semplice transito attraverso il nodo, destinati a un altro host o rete.
+  - `OUTPUT`: intercetta i pacchetti generati localmente dai processi del nodo e diretti verso l'esterno.
+  - `POSTROUTING`: intercetta **tutti** i pacchetti in uscita dal nodo **dopo** la decisione di routing.
+
+Un pacchetto non attraversa tutte le chain: un pacchetto in transito verso un altro nodo salta `INPUT` e `OUTPUT`, seguendo direttamente il percorso `PREROUTING → Routing decision → FORWARD → POSTROUTING`; al contrario, un pacchetto generato localmente attraversa `OUTPUT → POSTROUTING`.
+
+![[net-lab-netfilter-flow.svg|600]]
+
+### Come si scrive una regola in `iptables`
+Una regola combina una serie di criteri di matching con un'azione finale (*target*, introdotta da `-j`). Ad esempio:
+```bash
+iptables -A INPUT -p tcp --dport 22 -i eth1 -j ACCEPT
+```
+- `-A INPUT`: aggiunge (*append*) la regola in coda alla chain `INPUT` (pacchetti destinati al nodo locale).
+- `-p tcp`: seleziona solo i pacchetti del protocollo **TCP**.
+- `--dport 22`: seleziona i pacchetti con **porta di destinazione `22`** (es. SSH).
+- `-i eth1`: limita il match ai pacchetti **in ingresso sull'interfaccia `eth1`**.
+- `-j ACCEPT`: stabilisce l'azione (*jump*) da eseguire in caso di corrispondenza, ovvero **accettare** il pacchetto.
+
+> [!info] Tabella di default (`-t`)
+> Quando non viene specificata alcuna tabella, `iptables` inserisce la regola nella tabella **`filter`** per default. Per operare su un'altra tabella è necessario indicarla esplicitamente con l'opzione `-t` (es. `iptables -t nat ...`).
+

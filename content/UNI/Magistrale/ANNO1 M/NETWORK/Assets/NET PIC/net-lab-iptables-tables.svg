@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 286" role="img" aria-labelledby="ipt-tables-title ipt-tables-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="ipt-tables-title">Principali tabelle e catene iptables utilizzate nel corso</title>
+  <desc id="ipt-tables-desc">Due pannelli affiancati: a sinistra la tabella filter per il controllo del traffico con le catene INPUT, FORWARD e OUTPUT; a destra la tabella nat per la traduzione degli indirizzi con PREROUTING, OUTPUT e POSTROUTING.</desc>
+
+  <rect x="1" y="1" width="638" height="284" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">iptables: principali tabelle e catene</text>
+
+  <!-- Left panel: filter -->
+  <rect x="24" y="46" width="284" height="202" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="44" y="70" font-size="14" font-weight="700" fill="#065f46" font-family="Consolas, Menlo, monospace">filter</text>
+  <text x="44" y="89" font-size="12" fill="#047857">Controllo e filtraggio del traffico</text>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="44" y="104" width="244" height="36" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="166" y="127" fill="#065f46">INPUT</text>
+
+    <rect x="44" y="150" width="244" height="36" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="166" y="173" fill="#065f46">FORWARD</text>
+
+    <rect x="44" y="196" width="244" height="36" rx="7" fill="#ffffff" stroke="#6ee7b7" stroke-width="1.3"/>
+    <text x="166" y="219" fill="#065f46">OUTPUT</text>
+  </g>
+
+  <!-- Right panel: nat -->
+  <rect x="332" y="46" width="284" height="202" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="352" y="70" font-size="14" font-weight="700" fill="#1e3a8a" font-family="Consolas, Menlo, monospace">nat</text>
+  <text x="352" y="89" font-size="12" fill="#1d4ed8">Traduzione degli indirizzi e porte</text>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="352" y="104" width="244" height="36" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+    <text x="474" y="127" fill="#1e3a8a">PREROUTING</text>
+
+    <rect x="352" y="150" width="244" height="36" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+    <text x="474" y="173" fill="#1e3a8a">OUTPUT</text>
+
+    <rect x="352" y="196" width="244" height="36" rx="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.3"/>
+    <text x="474" y="219" fill="#1e3a8a">POSTROUTING</text>
+  </g>
+
+  <!-- Footer caption -->
+  <text x="320" y="271" text-anchor="middle" font-size="11.5" fill="#475569">Principali tabelle e chain predefinite utilizzate nei laboratori (tabella di default: filter).</text>
+</svg>

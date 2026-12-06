@@ -157,5 +157,3 @@ A differenza di `network ... area ...` (che attiva OSPF sulle interfacce locali 
   - `-n`: evita la risoluzione DNS degli indirizzi IP in hostname.
   - `-v`: abilita l'output dettagliato (*verbose*).
   - `'udp port 67 or udp port 68'`: filtro di cattura (*capture filter*) per isolare i soli pacchetti DHCP (porta `67` lato server, `68` lato client).
-
-	
