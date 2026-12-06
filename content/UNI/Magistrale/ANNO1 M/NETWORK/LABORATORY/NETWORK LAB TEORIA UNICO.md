@@ -107,10 +107,11 @@ Prima di raggiungere la sincronizzazione completa (`Full`), due router OSPF adia
 ![[net-lab-ospf-neighbor-states.svg|580]]
 
 ### Tipi di LSA e ruolo di DR / BDR
-In laboratorio vengono analizzati due tipi principali di **LSA** (*Link-State Advertisement*), che insieme descrivono l'intera topologia dell'area:
-- **LSA Type 1 (*Router LSA*):** generato da ogni router; descrive i collegamenti del router e i relativi costi.
+In laboratorio vengono analizzati tre tipi principali di **LSA** (*Link-State Advertisement*), che descrivono la topologia intra-area e la raggiungibilità inter-area:
+- **LSA Type 1 (*Router LSA*):** generato da ogni router; descrive i collegamenti del router all'interno della propria area e i relativi costi.
 - **LSA Type 2 (*Network LSA*):** descrive un segmento di transito condiviso (multi-accesso), la sua subnet mask e i router OSPF collegati.
   Viene generato dal **Designated Router (DR)** eletto sul segmento, affiancato da un **Backup Designated Router (BDR)** pronto a subentrare in caso di guasto, evitando che tutti i router debbano formare una *full mesh* di adiacenze tra loro.
+- **LSA Type 3 (*Summary LSA*):** usato in configurazioni multi-area e generato dagli **ABR** (*Area Border Router*) per annunciare verso le altre aree la raggiungibilità e il costo delle subnet di ciascuna area.
 
 ![[net-lab-ospf-dr-bdr.svg|640]]
 
@@ -119,3 +120,32 @@ In laboratorio vengono analizzati due tipi principali di **LSA** (*Link-State Ad
 - **Stub network (*rete terminale*):** sottorete terminale (ad esempio una LAN collegata a un solo router) che non porta ad altre reti oltre sé stessa.
 
 ![[net-lab-transit-vs-stub.svg|640]]
+
+### Costi OSPF ed ECMP
+In `ospfd.conf` è possibile assegnare manualmente un costo a ciascuna interfaccia (tramite `ip ospf cost <costo>`).
+Il costo complessivo di un percorso $P$ dalla sorgente alla destinazione è la somma dei costi $c(e)$ delle singole interfacce $e$ attraversate **in uscita** lungo il cammino:
+$$\text{Cost}(P) = \sum_{e \in P} c(e)$$
+OSPF confronta i cammini possibili e installa quello con costo totale minimo.
+Nell'esempio seguente, per andare da `r1` a `r4`, il percorso superiore via `r2` (`eth1`) ha costo $65 + 10 = 75$, mentre quello inferiore via `r3` (`eth2`) ha costo $10 + 10 = 20$: `r1` sceglie quindi il percorso via `r3`.
+Quando esistono più percorsi con lo stesso costo minimo, OSPF può installare e utilizzare più *next hop* contemporaneamente: questa proprietà si chiama **ECMP (*Equal-Cost Multipath*)**.
+
+![[net-lab-ospf-cost.svg|600]]
+
+### OSPF Multi-area
+Quando una rete cresce, suddividerla in più **aree OSPF** limita l'estensione del flooding e riduce la dimensione dell'LSDB di ciascun router, diminuendo la complessità computazionale dei calcoli e ricalcoli SPF (Dijkstra) in caso di guasti o variazioni topologiche.
+
+- **Area 0 (*Backbone Area*):** area centrale a cui si collegano le altre aree per scambiare traffico inter-area.
+- **Backbone Router:** router che dispone di almeno un'interfaccia (es. `eth0`, `eth1`, ...) appartenente all'Area 0.
+- **ABR (*Area Border Router*):** router che collega più aree OSPF (in pratica l'Area 0 e almeno un'altra area) e mantiene una **LSDB separata** per ciascuna area a cui appartiene.
+  Il ruolo di ABR non si dichiara con un comando esplicito: un router lo assume automaticamente non appena ha interfacce configurate in almeno due aree distinte.
+- **Scambio tra aree (LSA Type 3):** gli ABR non propagano i dettagli topologici interni di un'area verso le altre, ma comunicano raggiungibilità e costi delle subnet inter-area mediante **LSA Type 3** (*Summary LSA*), eventualmente aggregati in un unico prefisso con la direttiva `area <id> range <prefisso>/<mask>`.
+
+![[net-lab-ospf-multiarea.svg|600]]
+
+## Routing statico e dinamico: selezione delle rotte
+Quando nella routing table coesistono rotte statiche e rotte apprese dinamicamente (ad esempio tramite OSPF), la scelta del percorso segue due regole distinte:
+- **Prefissi di lunghezza diversa (*Longest Prefix Match*):** vince sempre la rotta con il **prefisso più lungo (più specifico)** rispetto all'IP di destinazione, indipendentemente dal fatto che sia statica o dinamica (es. una `/27` prevale su una `/24`, e una `/24` appresa via OSPF prevale su una default route `0.0.0.0/0`).
+- **Stesso identico prefisso (*Administrative Distance*):** se una rotta statica e una rotta OSPF coprono esattamente lo stesso prefisso, decide la priorità della sorgente (in Quagga: *directly connected* `0` < *statica* `1` < *OSPF* `110`), quindi prevale la rotta statica.
+
+> [!note] Indirizzo IP statico vs rotta statica
+> Dichiarare `iface eth0 inet static` in `/etc/network/interfaces` configura un **indirizzo IP statico** sull'interfaccia (generando una rotta *directly connected* per la sua subnet e, se presente `gateway`, una default route `0.0.0.0/0`); le **rotte statiche** verso reti remote si aggiungono invece con `ip route add` (oppure `ip route` in `zebra.conf`).
