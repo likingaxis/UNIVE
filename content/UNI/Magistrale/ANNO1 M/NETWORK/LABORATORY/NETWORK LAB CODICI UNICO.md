@@ -294,6 +294,27 @@ Per aprire tunnel cifrati senza avviare una shell remota si usa l'opzione `-N` (
   ```
   quindi verificare con `sshd -t` e riavviare con `/etc/init.d/ssh restart`.
 
+#### Tunneling SSH dietro NAT (combinazione `-R` + `-L`)
+Quando `PC1` e `PC2` si trovano in due LAN private separate dietro NAT (senza accesso diretto) ma entrambi possono raggiungere un server pubblico `S1`, è possibile collegarsi in SSH da `PC1` a `PC2` combinando Remote e Local Port Forwarding (senza dover abilitare `GatewayPorts yes` su `S1`):
+
+![[net-lab-ssh-double-nat-tunnel.svg|620]]
+
+1. **Da `PC2` — Remote Port Forwarding verso `S1`:** espone il server SSH di `PC2` (`127.0.0.1:22`) sulla porta `127.0.0.1:5000` di `S1`:
+   ```bash
+   ssh -N -R 5000:127.0.0.1:22 s1user@IP_S1
+   ```
+2. **Da `PC1` — Local Port Forwarding verso `S1`:** con `GatewayPorts no` (default), la porta `5000` su `S1` è in ascolto solo sul loopback `127.0.0.1`, quindi `PC1` non può raggiungerla direttamente; il tunnel `-L` mappa `127.0.0.1:6000` di `PC1` su `127.0.0.1:5000` di `S1`:
+   ```bash
+   ssh -N -L 6000:127.0.0.1:5000 s1user@IP_S1
+   ```
+3. **Da `PC1` (in un secondo terminale) — connessione SSH verso `PC2`:** ci si collega alla porta locale `6000`, che attraverso i due tunnel (`-L` poi `-R`) raggiunge `sshd` su `PC2:22`:
+   ```bash
+   ssh -p 6000 pc2user@127.0.0.1
+   ```
+
+> [!attention] Tunneling SSH e restrizioni dei firewall
+> Il port forwarding incapsula il traffico applicativo all'interno di una connessione SSH cifrata su **TCP porta `22`**. Il firewall intermedio vede soltanto la connessione SSH esterna verso la porta `22`, mentre le porte di inoltro (es. `5000` e `6000`) restano locali sugli host. Di conseguenza, un filtraggio basato solo sulle porte non è sufficiente a impedire il trasporto di altro traffico applicativo attraverso un tunnel SSH consentito.
+
 ## Comandi di verifica e cattura da terminale
 - `ip route`: mostra le voci presenti nella routing table dell'host.
 - `ip -br addr`: mostra in formato compatto (*brief*) le interfacce di rete, il loro stato e gli indirizzi IP assegnati.

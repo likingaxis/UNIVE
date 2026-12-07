@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 370" role="img" aria-labelledby="nat-tun-title nat-tun-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="nat-tun-title">Tunneling SSH tra due host dietro NAT tramite server pubblico S1</title>
+  <desc id="nat-tun-desc">PC1 (SSH client) nella Private LAN 1 dietro R1 NAT e PC2 (SSH server) nella Private LAN 2 dietro R2 NAT non possono comunicare direttamente. PC2 apre un Remote Port Forwarding (-R 5000:127.0.0.1:22) verso il server pubblico S1; PC1 apre un Local Port Forwarding (-L 6000:127.0.0.1:5000) verso S1 e poi si connette via SSH a 127.0.0.1:6000 per raggiungere PC2.</desc>
+
+  <defs>
+    <marker id="nt-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="nt-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="638" height="368" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Tunneling SSH dietro NAT: combinazione di -R e -L tramite S1</text>
+
+  <!-- Private LAN 1 (left) -->
+  <rect x="24" y="44" width="186" height="202" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="117" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Private LAN 1</text>
+
+  <!-- Private LAN 2 (right) -->
+  <rect x="430" y="44" width="186" height="202" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="523" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Private LAN 2</text>
+
+  <!-- Physical links -->
+  <g fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round">
+    <line x1="117" y1="124" x2="117" y2="178"/>
+    <line x1="523" y1="124" x2="523" y2="178"/>
+    <path d="M117 228 V288 H212"/>
+    <path d="M523 228 V288 H428"/>
+  </g>
+
+  <!-- Blocked direct link PC1 <-> PC2 -->
+  <line x1="184" y1="100" x2="456" y2="100" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M312 92 L328 108 M328 92 L312 108" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="320" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Nessun accesso diretto (dietro NAT)</text>
+
+  <!-- Tunnel overlay arrows -->
+  <!-- Step 2: PC1 -> S1 (-L) -->
+  <path d="M168 124 C202 168 212 222 238 258" fill="none" stroke="#2563eb" stroke-width="2.3" stroke-dasharray="5 3" marker-end="url(#nt-arrow-blue)"/>
+  <rect x="218" y="138" width="96" height="44" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="266" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">2. Local (-L)</text>
+  <text x="266" y="172" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#1e3a8a">:6000 → S1:5000</text>
+
+  <!-- Step 1: PC2 -> S1 (-R) -->
+  <path d="M472 124 C438 168 428 222 402 258" fill="none" stroke="#059669" stroke-width="2.3" stroke-dasharray="5 3" marker-end="url(#nt-arrow-green)"/>
+  <rect x="326" y="138" width="96" height="44" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/>
+  <text x="374" y="155" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">1. Remote (-R)</text>
+  <text x="374" y="172" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#065f46">S1:5000 → :22</text>
+
+  <!-- PC1 -->
+  <rect x="52" y="76" width="130" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="117" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">PC1</text>
+  <text x="117" y="114" text-anchor="middle" font-size="10.5" fill="#1d4ed8">SSH client (:6000)</text>
+
+  <!-- PC2 -->
+  <rect x="458" y="76" width="130" height="48" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="523" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">PC2</text>
+  <text x="523" y="114" text-anchor="middle" font-size="10.5" fill="#047857">SSH server (sshd :22)</text>
+
+  <!-- R1 (NAT) -->
+  <rect x="52" y="178" width="130" height="50" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="117" y="199" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">R1</text>
+  <text x="117" y="216" text-anchor="middle" font-size="10.5" fill="#475569">Router NAT</text>
+
+  <!-- R2 (NAT) -->
+  <rect x="458" y="178" width="130" height="50" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="523" y="199" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">R2</text>
+  <text x="523" y="216" text-anchor="middle" font-size="10.5" fill="#475569">Router NAT</text>
+
+  <!-- Public network label -->
+  <text x="320" y="218" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Rete pubblica</text>
+  <text x="320" y="233" text-anchor="middle" font-size="10" fill="#64748b">(solo TCP :22 verso S1)</text>
+
+  <!-- S1 (Public server) -->
+  <rect x="212" y="260" width="216" height="62" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.7"/>
+  <text x="320" y="282" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">S1 — Public Server</text>
+  <text x="320" y="300" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#1d4ed8">sshd :22 | 127.0.0.1:5000</text>
+  <text x="320" y="314" text-anchor="middle" font-size="9.5" fill="#475569">(ponte tra i due tunnel SSH)</text>
+
+  <!-- Footer caption -->
+  <text x="320" y="350" text-anchor="middle" font-size="11.5" fill="#475569">3. Su PC1: ssh -p 6000 pc2user@127.0.0.1 attraversa il doppio tunnel (-L poi -R) fino a PC2:22.</text>
+</svg>
