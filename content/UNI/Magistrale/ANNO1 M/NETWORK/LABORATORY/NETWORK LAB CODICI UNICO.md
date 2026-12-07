@@ -148,12 +148,165 @@ A differenza di `network ... area ...` (che attiva OSPF sulle interfacce locali 
     Significa che per raggiungere la subnet `10.0.3.0/31`, `r1` deve passare attraverso `10.0.1.1` (`r2`), utilizzando l'interfaccia `eth1`, con un costo complessivo di `20`.
     In configurazioni multi-area possono comparire anche voci marcate `IA`, che identificano le rotte **inter-area** apprese tramite gli LSA Type 3 degli ABR.
 
+## Configurazione firewall e NAT (`iptables`)
+
+### Sintassi di una regola e parametri principali
+Una regola di `iptables` combina condizioni di **match** (tutto ciò che precede `-j`) con un'azione finale chiamata **target** (ciò che segue `-j`). Ad esempio:
+```bash
+# Consente traffico TCP in ingresso su eth1 diretto alla porta 22 del nodo locale
+iptables -A INPUT -p tcp --dport 22 -i eth1 -j ACCEPT
+
+# Consente traffico TCP in transito dalla subnet 192.168.1.0/24 verso la porta 22
+iptables -A FORWARD -s 192.168.1.0/24 -p tcp --dport 22 -j ACCEPT
+```
+- `-A INPUT` / `-A FORWARD`: aggiunge (*append*) la regola in coda alla chain scelta (`INPUT` per il traffico diretto al nodo locale, `FORWARD` per il traffico in transito).
+- `-s 192.168.1.0/24`: filtra per indirizzo IP o subnet sorgente.
+- `-p tcp`: seleziona solo il protocollo **TCP**.
+- `--dport 22`: seleziona la **porta di destinazione `22`** (es. SSH).
+- `-i eth1`: limita il match ai pacchetti **in ingresso sull'interfaccia `eth1`**.
+- `-j ACCEPT`: stabilisce il **target** (*jump*) da applicare in caso di corrispondenza.
+
+> [!info] Tabella di default (`-t`)
+> Quando non viene specificata alcuna tabella, `iptables` inserisce la regola nella tabella **`filter`** per default. Per operare su un'altra tabella è necessario indicarla esplicitamente con `-t` (es. `iptables -t nat ...`).
+
+![[net-lab-iptables-cheatsheet.svg|620]]
+
+### Ordine delle regole e policy di default
+Le regole di una chain vengono valutate **dall'alto verso il basso** e il processamento si arresta alla prima regola che fa match con un target terminale (`ACCEPT`, `DROP`, `REJECT`).
+Per questo occorre posizionare **prima le regole più specifiche e poi quelle più generali**.
+
+Ad esempio, il seguente ordine è **errato** perché `10.0.0.20` rientra in `10.0.0.0/24` e viene scartato dalla prima regola prima ancora che la seconda venga valutata:
+```bash
+# Ordine errato: la seconda regola non viene mai raggiunta
+iptables -A INPUT -s 10.0.0.0/24 -j DROP
+iptables -A INPUT -s 10.0.0.20 -j ACCEPT
+```
+Invertendo l'ordine si autorizza prima il singolo host e poi si blocca il resto della subnet:
+```bash
+# Ordine corretto: prima l'eccezione specifica, poi la regola generale
+iptables -A INPUT -s 10.0.0.20 -j ACCEPT
+iptables -A INPUT -s 10.0.0.0/24 -j DROP
+```
+Per inserire una regola in una posizione precisa invece che in coda (`-A`), usare `-I <CHAIN> <pos>` con indice a partire da `1` (es. `iptables -I FORWARD 1 ...` inserisce la regola in cima alla chain `FORWARD`).
+
+> [!attention] Policy di default (`-P`)
+> Se un pacchetto attraversa l'intera chain senza fare match con alcuna regola, si applica la **policy di default**, configurabile con `-P`:
+> ```bash
+> iptables -P FORWARD DROP
+> ```
+
+### Firewall stateful (`-m state`)
+Per consentire automaticamente il traffico di ritorno di connessioni già autorizzate si utilizza il modulo di *connection tracking* `-m state` insieme a `--state`:
+```bash
+iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+```
+- `-m state`: abilita il matching sullo stato della connessione tracciata da Netfilter.
+- `--state ESTABLISHED,RELATED`: seleziona i pacchetti appartenenti a flussi già stabiliti o correlati a connessioni esistenti.
+
+> [!example] Esempio stateful: accesso controllato LAN → DMZ
+> ![[net-lab-iptables-dmz-example.svg|600]]
+> ```bash
+> # 1. Consente il traffico appartenente a connessioni già aperte o correlate
+> iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+>
+> # 2. Consente nuove connessioni TCP dalla LAN (eth0) verso la DMZ (eth1) solo su porte 22 e 80
+> iptables -A FORWARD -i eth0 -o eth1 -p tcp \
+>     -m multiport --dports 22,80 \
+>     -m state --state NEW -j ACCEPT
+>
+> # 3. Blocca per default tutto il resto del traffico in transito (incluse nuove connessioni DMZ -> LAN)
+> iptables -P FORWARD DROP
+> ```
+
+### NAT: `SNAT`, `MASQUERADE` e `DNAT`
+Le regole di traduzione degli indirizzi vanno inserite nella tabella `nat` (`-t nat`), nella chain `POSTROUTING` per tradurre la sorgente in uscita oppure `PREROUTING` per tradurre la destinazione in ingresso:
+```bash
+# SNAT (IP pubblico fisso): riscrive il Source IP della LAN verso l'esterno
+iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth2 -j SNAT --to-source 203.0.113.5
+
+# MASQUERADE (IP di uscita dinamico): usa automaticamente l'IP dell'interfaccia eth2
+iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -o eth2 -j MASQUERADE
+
+# DNAT (port forwarding): inoltra il traffico verso 203.0.113.5:8080 al server interno 10.0.1.10:80
+iptables -t nat -A PREROUTING -i eth2 -d 203.0.113.5 -p tcp --dport 8080 -j DNAT --to-destination 10.0.1.10:80
+```
+
+> [!important] Le regole `nat` traducono ma non autorizzano il traffico
+> La tabella `nat` si limita a riscrivere indirizzi IP e porte; affinché i pacchetti attraversino effettivamente il router, devono comunque essere consentiti dalle regole (o dalla policy) della tabella `filter` (ad esempio nella chain `FORWARD`).
+
+### Ispezione delle regole attive
+- `iptables -S`: stampa le regole correnti della tabella `filter` (default) in formato comando.
+- `iptables -t nat -S`: stampa le regole correnti della tabella `nat`.
+- `iptables -L -v -n --line-numbers`: mostra le regole attive in forma tabellare suddivise per chain:
+  - `-L`: elenca (*list*) le regole attive per ogni chain (aggiungere `-t nat` per la tabella NAT).
+  - `-v`: output dettagliato (*verbose*), che mostra anche i contatori `pkts` e `bytes` dei pacchetti transitati per ciascuna regola.
+  - `-n`: formato numerico (*numeric*), stampa IP e porte come numeri (es. `22` invece di `ssh`) evitando risoluzioni DNS.
+  - `--line-numbers`: aggiunge la numerazione progressiva delle regole (`1, 2, ...`), utile per modificarle o inserirle per indice con `-I` o rimuoverle con `-D`.
+
+
+## Configurazione e comandi SSH
+
+### Processi e chiavi SSH
+Occorre distinguere i due processi coinvolti in una connessione SSH:
+- `ssh`: client utilizzato per avviare la connessione verso un server remoto (`ssh utente@destinazione`).
+- `sshd`: demone server che resta in ascolto (di default su TCP porta `22`) e gestisce le connessioni in ingresso.
+
+Generazione di una coppia di chiavi (salvate per default nella directory `~/.ssh/`, es. `/root/.ssh/id_rsa` per la chiave privata e `/root/.ssh/id_rsa.pub` per quella pubblica):
+```bash
+ssh-keygen -t rsa -N "" -f /root/.ssh/id_rsa
+```
+- `-t rsa`: specifica l'algoritmo crittografico (**RSA**).
+- `-N ""`: imposta una **passphrase vuota** per la chiave privata (evita la richiesta interattiva della passphrase).
+- `-f /root/.ssh/id_rsa`: specifica il percorso e il nome file di destinazione (viene creato anche il corrispettivo `.pub`).
+
+Per copiare la chiave pubblica del client nel file `~/.ssh/authorized_keys` dell'utente remoto sul server `s1`:
+```bash
+ssh-copy-id ssh_user@s1
+```
+
+### Metodi di autenticazione e configurazione di `sshd`
+Dal client è possibile forzare un metodo di autenticazione specifico (chiave pubblica oppure password):
+- `ssh -o PreferredAuthentications=publickey ssh_user@s1`: forza l'autenticazione tramite **coppia di chiavi** (*public-key authentication*).
+- `ssh -o PubkeyAuthentication=no ssh_user@s1`: disabilita l'autenticazione a chiave pubblica per quella sessione, forzando l'accesso via **password**.
+
+Per disabilitare definitivamente l'accesso via password lato server, modificare `/etc/ssh/sshd_config`:
+```text
+PubkeyAuthentication yes
+PasswordAuthentication no
+```
+Prima e dopo ogni modifica alla configurazione di `sshd`:
+- `sshd -t`: verifica la sintassi di `/etc/ssh/sshd_config` (non produce output se la configurazione è valida; segnala eventuali errori altrimenti).
+- `/etc/init.d/ssh restart`: riavvia il demone `sshd` per applicare le modifiche.
+
+### Local e Remote Port Forwarding (`-L` / `-R`) e `GatewayPorts`
+Per aprire tunnel cifrati senza avviare una shell remota si usa l'opzione `-N` (*no remote command*):
+- **Local Port Forwarding (`-L`):** apre la porta locale `5000` su `PC1` (`127.0.0.1:5000`) e inoltra le connessioni attraverso il tunnel SSH verso `127.0.0.1:8080` **visto dal server `s1`** (cioè il servizio in ascolto su `s1:8080`):
+  ```bash
+  ssh -N -L 5000:127.0.0.1:8080 ssh_user@s1
+  ```
+- **Remote Port Forwarding (`-R`):** chiede a `sshd` sul server `s1` di aprire la porta `5000` in ascolto e inoltrare le connessioni attraverso il tunnel SSH verso `127.0.0.1:8080` **sul client `PC1`** (esponendo su `s1` un servizio locale di `PC1`):
+  ```bash
+  ssh -N -R 5000:127.0.0.1:8080 ssh_user@s1
+  ```
+- **Gestire `GatewayPorts`:** per default OpenSSH usa `GatewayPorts no`, quindi con `-R` il demone `sshd` fa bind solo su `127.0.0.1:5000` (raggiungibile solo da `s1`). Per esporre la porta inoltrata anche verso altri host esterni (`0.0.0.0:5000`), aggiungere in `/etc/ssh/sshd_config` su `s1`:
+  ```text
+  GatewayPorts yes
+  ```
+  quindi verificare con `sshd -t` e riavviare con `/etc/init.d/ssh restart`.
+
 ## Comandi di verifica e cattura da terminale
 - `ip route`: mostra le voci presenti nella routing table dell'host.
+- `ip -br addr`: mostra in formato compatto (*brief*) le interfacce di rete, il loro stato e gli indirizzi IP assegnati.
 - `ip link set <iface> up` / `ip link set <iface> down` (es. `ip link set eth2 down`): attiva o disattiva un'interfaccia di rete (utile in laboratorio per simulare il guasto di un link e verificare il failover OSPF).
+- `ping -c 2 -W 1 172.16.0.1`: invia esattamente `2` pacchetti ICMP (`-c 2`) con un timeout di `1` secondo per l'attesa della risposta di ciascun pacchetto (`-W 1`).
 - `traceroute <ip>`: mostra la sequenza degli **hop (router)** attraversati e i relativi **tempi di risposta (RTT)** lungo il percorso verso l'indirizzo IP specificato (utile per verificare quale cammino viene scelto; per leggere i costi OSPF usare invece `show ip ospf route` in `ospfd`).
 - `tcpdump -i eth0 -n -v 'udp port 67 or udp port 68'`: cattura il traffico che transita sull'interfaccia usando i seguenti parametri:
   - `-i eth0`: specifica l'interfaccia su cui catturare (`eth0`).
   - `-n`: evita la risoluzione DNS degli indirizzi IP in hostname.
   - `-v`: abilita l'output dettagliato (*verbose*).
   - `'udp port 67 or udp port 68'`: filtro di cattura (*capture filter*) per isolare i soli pacchetti DHCP (porta `67` lato server, `68` lato client).
+- `ss -ltnp`: utilizza *Socket Statistics* per ispezionare le socket attive (utile ad esempio per verificare se una porta è in `LISTEN` su `127.0.0.1` o su `0.0.0.0` e quale processo l'ha aperta):
+  - `-l`: mostra solo le socket in ascolto (`State` = `LISTEN`).
+  - `-t`: filtra solo le socket **TCP**.
+  - `-n`: mostra indirizzi IP e porte in formato numerico (senza risoluzione in nomi di servizio).
+  - `-p`: mostra il processo associato a ciascuna socket (es. `sshd`, `python3`).

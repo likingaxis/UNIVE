@@ -173,17 +173,62 @@ Un pacchetto non attraversa tutte le chain: un pacchetto in transito verso un al
 
 ![[net-lab-netfilter-flow.svg|600]]
 
-### Come si scrive una regola in `iptables`
-Una regola combina una serie di criteri di matching con un'azione finale (*target*, introdotta da `-j`). Ad esempio:
-```bash
-iptables -A INPUT -p tcp --dport 22 -i eth1 -j ACCEPT
-```
-- `-A INPUT`: aggiunge (*append*) la regola in coda alla chain `INPUT` (pacchetti destinati al nodo locale).
-- `-p tcp`: seleziona solo i pacchetti del protocollo **TCP**.
-- `--dport 22`: seleziona i pacchetti con **porta di destinazione `22`** (es. SSH).
-- `-i eth1`: limita il match ai pacchetti **in ingresso sull'interfaccia `eth1`**.
-- `-j ACCEPT`: stabilisce l'azione (*jump*) da eseguire in caso di corrispondenza, ovvero **accettare** il pacchetto.
+### Firewall stateless vs stateful
+I firewall si distinguono in due categorie:
+- **Stateless:** esamina ogni pacchetto in modo isolato, confrontandone i campi dell'intestazione con le regole senza tenere traccia dei pacchetti precedenti.
+- **Stateful:** correla i pacchetti alle connessioni già osservate tramite il meccanismo di **connection tracking**, identificando ciascun flusso TCP o UDP attraverso la **5-tupla**: *Source IP*, *Destination IP*, *Source port*, *Destination port* e *Transport protocol*.
 
-> [!info] Tabella di default (`-t`)
-> Quando non viene specificata alcuna tabella, `iptables` inserisce la regola nella tabella **`filter`** per default. Per operare su un'altra tabella è necessario indicarla esplicitamente con l'opzione `-t` (es. `iptables -t nat ...`).
+| Stato | Significato |
+| --- | --- |
+| `NEW` | Flusso per cui non è ancora stato osservato traffico bidirezionale (es. primo pacchetto `SYN` di una connessione TCP). |
+| `ESTABLISHED` | Flusso per cui è già stato osservato traffico in entrambe le direzioni (es. dal `SYN-ACK` in poi). |
+| `RELATED` | Traffico che avvia un nuovo flusso o messaggio strettamente associato a una connessione già esistente (es. un messaggio ICMP di errore riferito a una connessione attiva, oppure il canale dati secondario di FTP legato al canale di controllo già `ESTABLISHED`). |
+| `INVALID` | Pacchetto non associabile in modo valido ad alcuna connessione tracciata. |
 
+![[net-lab-stateful-conntrack.svg|600]]
+
+### NAT in `iptables`: `SNAT`, `DNAT`, `MASQUERADE` e `PAT`
+Oltre al filtraggio nella tabella `filter`, `iptables` gestisce la traduzione degli indirizzi nella tabella `nat`, intervenendo in due chain diverse a seconda della direzione del traffico:
+- **`SNAT` (*Source Network Address Translation*):** modifica l'**indirizzo IP sorgente** dei pacchetti in uscita nella chain **`POSTROUTING`** (dopo la decisione di routing). Consente agli host della LAN con indirizzi privati (es. `192.168.1.10`) di accedere a Internet presentandosi con un indirizzo IP pubblico fisso del router (es. `203.0.113.5`).
+- **`MASQUERADE`:** variante dinamica di `SNAT` (sempre in **`POSTROUTING`**): invece di specificare un IP sorgente fisso, utilizza automaticamente l'indirizzo corrente dell'interfaccia di uscita (utile quando l'IP pubblico viene assegnato dinamicamente).
+- **`DNAT` (*Destination Network Address Translation*):** modifica l'**indirizzo IP di destinazione** (e opzionalmente la porta, *port forwarding*) dei pacchetti in ingresso nella chain **`PREROUTING`** (prima della decisione di routing, così il router può inoltrare il pacchetto verso il server interno). Permette di esporre verso Internet un servizio ospitato su un server interno/DMZ con IP privato (`10.0.1.10`) tramite l'IP pubblico del router (`203.0.113.5`).
+
+![[net-lab-nat-snat-dnat.svg|620]]
+
+#### PAT (*Port Address Translation*)
+Quando più client della LAN accedono contemporaneamente a Internet condividendo lo stesso IP pubblico del router NAT — perfino usando la stessa porta sorgente locale (es. `50000`) — il router applica il **PAT** (*Port Address Translation*, o *NAPT*), riscrivendo anche la **porta sorgente** con valori distinti (`50000` per Client A, `50001` per Client B) per distinguere i due flussi e recapitare correttamente le risposte di ritorno.
+
+![[net-lab-nat-pat.svg|620]]
+
+## SSH (*Secure Shell*)
+Protocollo applicativo che consente di stabilire una connessione cifrata e autenticata tra un client e un server (di default su **TCP porta `22`**).
+
+### Fasi della connessione e gestione delle chiavi
+Una connessione SSH si articola in **tre fasi principali**:
+1. **Key exchange:** client e server negoziano le **chiavi di sessione** usate per cifrare il traffico della sessione.
+2. **Server authentication:** il server dimostra la propria identità con la propria *Host key* e il client la verifica confrontandola con quelle salvate localmente.
+3. **User authentication:** il client dimostra l'identità dell'utente al server (via password oppure via coppia di chiavi).
+
+![[net-lab-ssh-phases.svg|620]]
+
+I file e le chiavi coinvolti sui due lati sono:
+- **Host key (sul server):** coppia di chiavi identificativa del server SSH.
+- **`known_hosts` (sul client):** file contenente le chiavi pubbliche dei server SSH già conosciuti dal client, usato per autenticare il server.
+- **`authorized_keys` (sul server):** file contenente le chiavi pubbliche degli utenti autorizzati ad accedere al server.
+- **Private key (sul client):** chiave segreta del client usata per dimostrare l'identità dell'utente. **Non viene mai trasmessa in rete**: il client prova di possederla tramite una firma crittografica verificata dal server con la corrispondente chiave pubblica in `authorized_keys`, mentre la cifratura del canale usa le chiavi di sessione negoziate nel *Key exchange*.
+
+![[net-lab-ssh-keys.svg|620]]
+
+### Local e Remote Port Forwarding
+SSH permette di incapsulare traffico TCP all'interno di un tunnel cifrato in due direzioni opposte (i relativi comandi completi sono raccolti in [[NETWORK LAB CODICI UNICO]]):
+- **Local Port Forwarding (`-L`):** serve ad **accedere da `PC1` a un servizio remoto su `S1`** (es. un server HTTP in ascolto su `127.0.0.1:8080` di `S1`). Il client SSH apre una porta locale su `PC1` (es. `127.0.0.1:5000`); collegandosi a quella porta locale, il traffico attraversa il tunnel cifrato fino a `sshd` su `S1`, che lo recapita al servizio remoto sulla porta `8080`.
+- **Remote Port Forwarding (`-R`):** serve a **rendere accessibile su `S1` un servizio locale in esecuzione su `PC1`** (es. un server HTTP su `127.0.0.1:8080` di `PC1`). È sempre `PC1` ad avviare la connessione SSH verso `S1`, chiedendo a `sshd` di aprire automaticamente una porta in ascolto su `S1` (es. `:5000`): chi si collega alla porta `5000` di `S1` viene inoltrato attraverso il tunnel verso `PC1:8080`.
+
+![[net-lab-ssh-port-forwarding.svg|620]]
+
+### `GatewayPorts`
+Quando si attiva un **Remote Port Forwarding** (`-R`), OpenSSH imposta per default `GatewayPorts no`: il demone `sshd` su `S1` effettua il bind della porta inoltrata solo sul loopback (`127.0.0.1:5000`).
+In questa configurazione la porta è raggiungibile soltanto da applicazioni locali su `S1`, mentre ogni connessione proveniente da altri host della rete (es. `S2`) viene rifiutata.
+Abilitando `GatewayPorts yes` in `/etc/ssh/sshd_config` sul server `S1`, `sshd` mette la porta in ascolto su tutte le interfacce (`0.0.0.0:5000`), consentendo anche a dispositivi esterni di raggiungere il servizio esposto tramite il tunnel.
+
+![[net-lab-ssh-gatewayports.svg|620]]
