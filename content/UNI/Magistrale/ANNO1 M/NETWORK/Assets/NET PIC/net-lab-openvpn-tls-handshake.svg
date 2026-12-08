@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 462" role="img" aria-labelledby="ovpn-tls-title ovpn-tls-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="ovpn-tls-title">Negoziazione TLS con autenticazione mutua in OpenVPN</title>
+  <desc id="ovpn-tls-desc">Diagramma di sequenza dell'handshake TLS in OpenVPN tra VPN Client e VPN Server: ClientHello, risposta del server con server.crt, firma con server.key e richiesta certificato client; verifica del certificato server mediante ca.crt; invio di client.crt e prova di possesso di client.key; verifica del certificato client mediante ca.crt (e lettura del CN); derivazione delle chiavi simmetriche tramite scambio chiavi autenticato (Diffie-Hellman) e avvio del tunnel VPN cifrato.</desc>
+
+  <defs>
+    <marker id="tls-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="tls-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#d97706"/>
+    </marker>
+    <marker id="tls-arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="tls-arr-purple-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M10 1L0 5L10 9Z" fill="#7c3aed"/>
+    </marker>
+    <marker id="tls-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#059669"/>
+    </marker>
+    <marker id="tls-arr-green-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M10 1L0 5L10 9Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="1" y="1" width="638" height="460" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">OpenVPN: handshake TLS con autenticazione mutua (mTLS)</text>
+
+  <!-- Actors -->
+  <rect x="28" y="42" width="184" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="120" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">VPN Client</text>
+  <text x="120" y="79" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#1d4ed8">ca.crt, client.crt, client.key</text>
+
+  <rect x="428" y="42" width="184" height="48" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/>
+  <text x="520" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">VPN Server</text>
+  <text x="520" y="79" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#475569">ca.crt, server.crt, server.key</text>
+
+  <!-- Lifelines -->
+  <line x1="120" y1="90" x2="120" y2="424" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <line x1="520" y1="90" x2="520" y2="424" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/>
+
+  <!-- Step 1: ClientHello -->
+  <text x="320" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">1. ClientHello (avvio handshake, cifrari supportati)</text>
+  <line x1="122" y1="120" x2="514" y2="120" stroke="#2563eb" stroke-width="2" marker-end="url(#tls-arr-blue)"/>
+
+  <!-- Step 2: ServerHello + server.crt + CertificateRequest -->
+  <text x="320" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">2. ServerHello + server.crt + prova server.key + DH + CertificateRequest</text>
+  <line x1="518" y1="152" x2="126" y2="152" stroke="#d97706" stroke-width="2" marker-end="url(#tls-arr-amber)"/>
+
+  <!-- Client local verification box -->
+  <rect x="24" y="164" width="232" height="42" rx="7" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.3"/>
+  <text x="140" y="181" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">Verifica del server (lato Client)</text>
+  <text x="140" y="197" text-anchor="middle" font-size="10" fill="#78350f">Controlla firma di server.crt con ca.crt</text>
+
+  <!-- Step 3: client.crt + CertificateVerify + key share -->
+  <text x="320" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">3. client.crt + firma con client.key (CertificateVerify) + parametri DH</text>
+  <line x1="122" y1="237" x2="514" y2="237" stroke="#2563eb" stroke-width="2" marker-end="url(#tls-arr-blue)"/>
+
+  <!-- Server local verification box -->
+  <rect x="366" y="249" width="250" height="42" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="491" y="266" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">Verifica del client (lato Server)</text>
+  <text x="491" y="282" text-anchor="middle" font-size="10" fill="#1d4ed8">Verifica client.crt con ca.crt e legge il CN</text>
+
+  <!-- Step 4: Symmetric key derivation (DH + Finished) -->
+  <rect x="150" y="305" width="340" height="44" rx="8" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+  <text x="320" y="323" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5b21b6">4. Derivazione chiavi simmetriche di sessione (DH)</text>
+  <text x="320" y="340" text-anchor="middle" font-size="10" fill="#6d28d9">Scambio Finished cifrato: entrambi confermano l'handshake</text>
+  <line x1="126" y1="327" x2="148" y2="327" stroke="#7c3aed" stroke-width="2" marker-start="url(#tls-arr-purple-start)"/>
+  <line x1="492" y1="327" x2="514" y2="327" stroke="#7c3aed" stroke-width="2" marker-end="url(#tls-arr-purple)"/>
+
+  <!-- Step 5: Encrypted VPN data channel -->
+  <rect x="150" y="366" width="340" height="42" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="320" y="384" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">5. Tunnel VPN cifrato (traffico IP su tun0)</text>
+  <text x="320" y="400" text-anchor="middle" font-size="10" fill="#047857">Dati protetti con le chiavi simmetriche di sessione</text>
+  <line x1="126" y1="387" x2="148" y2="387" stroke="#059669" stroke-width="2.2" marker-start="url(#tls-arr-green-start)"/>
+  <line x1="492" y1="387" x2="514" y2="387" stroke="#059669" stroke-width="2.2" marker-end="url(#tls-arr-green)"/>
+
+  <!-- Footer note -->
+  <text x="320" y="444" text-anchor="middle" font-size="11" fill="#475569">In rete viaggiano solo i certificati (.crt) e le firme: le chiavi private (.key) non lasciano mai il dispositivo.</text>
+</svg>

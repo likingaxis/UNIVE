@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 318" role="img" aria-labelledby="ovpn-fwd-title ovpn-fwd-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="ovpn-fwd-title">Percorso del pacchetto dal VPN Client a p_host tramite IP forwarding</title>
+  <desc id="ovpn-fwd-desc">Il VPN Client instrada il pacchetto verso tun0 grazie alla rotta ricevuta via push, inviandolo cifrato nel tunnel al VPN Server. Il VPN Server decifra il pacchetto su tun0, usa IP forwarding del kernel Linux per inoltrarlo sull'interfaccia LAN e recapita il pacchetto IP originale a p_host.</desc>
+
+  <defs>
+    <marker id="of-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#059669"/>
+    </marker>
+    <marker id="of-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="of-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="1" y="1" width="638" height="316" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Inoltro del traffico verso la LAN: tun0 → IP forwarding → p_host</text>
+
+  <!-- Stage 1: VPN Client -->
+  <rect x="52" y="44" width="536" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="320" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">VPN Client</text>
+  <text x="320" y="83" text-anchor="middle" font-size="11" fill="#1d4ed8">Routing table (rotta ricevuta con push) → invia su tun0</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="320" y1="94" x2="320" y2="128" stroke="#059669" stroke-width="2.2" marker-end="url(#of-arr-green)"/>
+  <text x="334" y="116" font-size="11" font-weight="700" fill="#047857">Pacchetto cifrato (tunnel OpenVPN)</text>
+
+  <!-- Stage 2: VPN Server -->
+  <rect x="52" y="132" width="536" height="86" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="320" y="153" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">VPN Server (r_server_vpn)</text>
+
+  <!-- Sub-boxes inside VPN Server -->
+  <rect x="74" y="165" width="136" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="142" y="182" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="12" font-weight="700" fill="#1e3a8a">tun0</text>
+  <text x="142" y="196" text-anchor="middle" font-size="9.5" fill="#1d4ed8">decifra e decapsula</text>
+
+  <line x1="210" y1="184" x2="244" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#of-arr-slate)"/>
+
+  <rect x="248" y="165" width="144" height="38" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.4"/>
+  <text x="320" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">IP forwarding</text>
+  <text x="320" y="196" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#475569">ip_forward = 1</text>
+
+  <line x1="392" y1="184" x2="426" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#of-arr-slate)"/>
+
+  <rect x="430" y="165" width="136" height="38" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="498" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Interfaccia LAN</text>
+  <text x="498" y="196" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="9.5" fill="#b45309">es. eth0</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="320" y1="218" x2="320" y2="252" stroke="#d97706" stroke-width="2.2" marker-end="url(#of-arr-amber)"/>
+  <text x="334" y="240" font-size="11" font-weight="700" fill="#b45309">Pacchetto IP originale in chiaro (LAN)</text>
+
+  <!-- Stage 3: p_host -->
+  <rect x="52" y="256" width="536" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="320" y="275" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="13" font-weight="700" fill="#92400e">p_host</text>
+  <text x="320" y="291" text-anchor="middle" font-size="10.5" fill="#b45309">Host nella LAN privata 192.168.0.0/24 (senza OpenVPN)</text>
+</svg>

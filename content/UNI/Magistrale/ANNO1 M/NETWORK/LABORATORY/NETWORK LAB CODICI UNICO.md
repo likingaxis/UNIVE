@@ -315,6 +315,134 @@ Quando `PC1` e `PC2` si trovano in due LAN private separate dietro NAT (senza ac
 > [!attention] Tunneling SSH e restrizioni dei firewall
 > Il port forwarding incapsula il traffico applicativo all'interno di una connessione SSH cifrata su **TCP porta `22`**. Il firewall intermedio vede soltanto la connessione SSH esterna verso la porta `22`, mentre le porte di inoltro (es. `5000` e `6000`) restano locali sugli host. Di conseguenza, un filtraggio basato solo sulle porte non è sufficiente a impedire il trasporto di altro traffico applicativo attraverso un tunnel SSH consentito.
 
+## Configurazione PKI e OpenVPN
+
+### File della PKI e gestione con Easy-RSA / OpenSSL
+OpenVPN con autenticazione mutua (*mutual authentication*, in cui sia client sia server verificano la reciproca identità) impiega sei file principali:
+- `ca.crt` / `ca.key`: certificato pubblico e chiave privata della **CA**.
+- `server.crt` / `server.key`: certificato e chiave privata del **VPN Server**.
+- `client.crt` / `client.key`: certificato e chiave privata del **VPN Client**.
+
+In laboratorio gli strumenti di gestione della PKI si trovano in `/usr/share/easy-rsa` tramite l'eseguibile `./easyrsa`:
+- `./easyrsa init-pki`: inizializza la struttura di directory `pki/` per gestire la PKI sulla CA.
+- `./easyrsa build-ca`: genera il certificato (`pki/ca.crt`) e la chiave privata (`pki/private/ca.key`) della CA.
+
+Per ispezionare un certificato X.509 o verificarne la validità rispetto alla CA fidata tramite `openssl`:
+```bash
+# Mostra il contenuto leggibile del certificato
+openssl x509 -in pki/ca.crt -text -noout
+
+# Verifica un certificato rispetto alla CA fidata
+openssl verify -CAfile pki/ca.crt pki/issued/vpn_server.crt
+```
+
+#### Generazione certificati e parametri Diffie-Hellman
+Esistono due modalità per emettere i certificati di server (o client, sostituendo `server` con `client`):
+1. **Generazione diretta sulla CA** (senza passphrase grazie a `nopass`):
+   ```bash
+   ./easyrsa build-server-full vpn_server nopass
+   ```
+   Il comando esegue tre passaggi in sequenza:
+   1. genera la coppia di chiavi del server (es. `vpn_server.key`);
+   2. crea la richiesta formale di certificazione **CSR** (`vpn_server.req`);
+   3. firma la CSR con la chiave privata della CA generando `vpn_server.crt`.
+   Al termine occorre trasferire su `vpn_server`, attraverso un canale sicuro, la chiave privata (`vpn_server.key`), il certificato firmato (`vpn_server.crt`, che contiene la chiave pubblica) e `ca.crt`.
+
+2. **Generazione distribuita (CSR creata sul server e firmata dalla CA):**
+   ```bash
+   # 1. Sul server: genera chiave privata e richiesta CSR (.req)
+   ./easyrsa gen-req vpn_server nopass
+
+   # 2. Sulla CA (dopo aver trasferito vpn_server.req): importa e firma la richiesta
+   ./easyrsa import-req /percorso/vpn_server.req vpn_server
+   ./easyrsa sign-req server vpn_server
+   ```
+
+Per generare i parametri **Diffie-Hellman** (2048 bit) necessari al server OpenVPN per lo scambio chiavi:
+```bash
+openssl dhparam -out pki/dh.pem 2048
+```
+
+### Preparazione dell'interfaccia `TUN` e configurazione OpenVPN
+Prima di avviare OpenVPN con interfaccia virtuale `TUN` dentro un container Katharà, occorre creare la directory `/dev/net` e il *character device* `/dev/net/tun` con cui il processo OpenVPN scambia i pacchetti IP col kernel:
+```bash
+mkdir -p /dev/net
+mknod /dev/net/tun c 10 200
+chmod 600 /dev/net/tun
+```
+In `mknod /dev/net/tun c 10 200`, `c` indica un *character device*, `10` è il **major number** (identifica il driver `misc` del kernel) e `200` è il **minor number** (identifica lo specifico dispositivo virtuale `tun`).
+
+I parametri di funzionamento vengono raccolti nei file di configurazione `/root/server.conf` (lato server) e `/root/client.conf` (lato client), dove si specificano:
+- `dev tun`: abilita l'interfaccia virtuale di Livello 3 (`tun0`);
+- `proto udp` (oppure `proto tcp`): seleziona il protocollo di trasporto del tunnel;
+- `remote <ip_server> <porta>` (in `client.conf`): indica indirizzo e porta del VPN Server;
+- i percorsi ai file della PKI (`ca`, `cert`, `key` e, lato server, `dh`);
+- `client-to-client` (opzionale in `server.conf`): consente ai client VPN connessi di comunicare tra loro attraverso il server.
+
+Per avviare OpenVPN con un file di configurazione:
+```bash
+openvpn /root/server.conf
+# oppure lato client:
+openvpn /root/client.conf
+```
+
+### IP statici ai client tramite CCD (*Client Configuration Directory*)
+Per assegnare sempre lo stesso indirizzo IP VPN a un determinato client in base al **Common Name (`CN`)** del suo certificato durante la negoziazione TLS:
+1. Aggiungere in `/root/server.conf`:
+   ```text
+   client-config-dir /root/ccd
+   ```
+2. Creare la directory sul VPN Server e ricavare il `CN` esatto dal certificato del client:
+   ```bash
+   mkdir -p /root/ccd
+   openssl x509 -in /root/myclient1.crt -noout -subject
+   ```
+3. Creare dentro `/root/ccd/` un file con lo stesso nome del `CN` (es. `/root/ccd/myclient1`) contenente l'IP statico e la netmask da assegnare:
+   ```text
+   ifconfig-push 10.8.0.100 255.255.255.0
+   ```
+
+![[net-lab-openvpn-ccd.svg|580]]
+
+### Routing verso la LAN del server e filtraggio del traffico
+Un VPN Client può raggiungere anche dispositivi presenti nella LAN privata dietro il VPN Server (es. `p_host` nella subnet `192.168.0.0/24`) pur se questi dispositivi **non hanno OpenVPN installato**:
+
+![[net-lab-openvpn-lan-routing.svg|600]]
+
+1. **Annuncio della LAN al client (`server.conf`):** inserire la direttiva
+   ```text
+   push "route 192.168.0.0 255.255.255.0"
+   ```
+   All'avvio del tunnel, OpenVPN sul client aggiunge automaticamente questa rotta alla routing table Linux, instradando verso `tun0` (anziché verso il default gateway fisico) il traffico diretto a `192.168.0.0/24`.
+2. **Inoltro sul VPN Server:** per trasferire i pacchetti decifrati da `tun0` verso l'interfaccia LAN (es. `eth0`), il VPN Server deve avere **IP forwarding** abilitato (`sysctl -w net.ipv4.ip_forward=1`):
+
+   ![[net-lab-openvpn-packet-forwarding.svg|600]]
+
+3. **Traffico di ritorno da `p_host` verso il VPN Client:**
+   - Se il VPN Server è già il **default gateway** di `p_host`, le risposte tornano automaticamente al VPN Server e vengono reinoltrate nel tunnel.
+   - Se invece `p_host` usa un altro default gateway che non conosce la subnet VPN, esistono due soluzioni:
+     - aggiungere sul default gateway della LAN una rotta statica verso la subnet VPN tramite il VPN Server:
+       ```bash
+       ip route add 10.10.0.0/24 via 192.168.88.100
+       ```
+     - oppure abilitare il **Source NAT (`MASQUERADE`)** sul VPN Server (es. su interfaccia LAN `eth0`), così che i pacchetti arrivino a `p_host` con l'IP LAN del VPN Server stesso, che riceverà direttamente le risposte:
+       ```bash
+       iptables -t nat -A POSTROUTING -s 10.10.0.0/24 -o eth0 -j MASQUERADE
+       ```
+
+4. **Impedire connessioni avviate dalla LAN verso i VPN Client (`iptables` sul VPN Server):**
+   Per consentire ai VPN Client di iniziare connessioni verso `p_host` (e riceverne le risposte) ma impedire che un host della LAN senza OpenVPN avvii nuove connessioni verso i VPN Client, si configurano due regole stateful nella chain `FORWARD`:
+
+   ![[net-lab-openvpn-firewall.svg|600]]
+
+   ```bash
+   # 1. Consente il traffico di ritorno di connessioni già avviate o correlate
+   iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+   # 2. Blocca le nuove connessioni provenienti dalla LAN (eth0) e dirette al tunnel (tun0)
+   iptables -A FORWARD -i eth0 -o tun0 -m state --state NEW -j DROP
+   ```
+
 ## Comandi di verifica e cattura da terminale
 - `ip route`: mostra le voci presenti nella routing table dell'host.
 - `ip -br addr`: mostra in formato compatto (*brief*) le interfacce di rete, il loro stato e gli indirizzi IP assegnati.

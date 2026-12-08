@@ -232,3 +232,73 @@ In questa configurazione la porta è raggiungibile soltanto da applicazioni loca
 Abilitando `GatewayPorts yes` in `/etc/ssh/sshd_config` sul server `S1`, `sshd` mette la porta in ascolto su tutte le interfacce (`0.0.0.0:5000`), consentendo anche a dispositivi esterni di raggiungere il servizio esposto tramite il tunnel.
 
 ![[net-lab-ssh-gatewayports.svg|620]]
+
+## PKI (*Public Key Infrastructure*) e Diffie-Hellman
+
+Nei sistemi che impiegano chiavi pubbliche (come SSH o TLS) occorre un modo affidabile per verificare che una determinata chiave pubblica appartenga realmente al soggetto dichiarato.
+La **PKI (*Public Key Infrastructure*)** risolve questo problema attraverso una o più **CA (*Certification Authority*)**, entità fidate che certificano il legame tra un'identità e la sua chiave pubblica:
+- ogni CA dispone di una propria coppia di chiavi (pubblica e privata);
+- approva le richieste di certificazione firmandole con la propria **chiave privata**;
+- rilascia un certificato digitale (in formato **X.509**) che contiene:
+  - il nome del proprietario (**CN**, *Common Name*);
+  - la chiave pubblica del proprietario;
+  - l'identità della CA che ha emesso il certificato;
+  - il periodo di validità;
+  - la **firma digitale della CA**.
+
+Un certificato X.509 è leggibile in chiaro, ma viene considerato autentico solo dopo la verifica rispetto al certificato fidato della CA (`ca.crt`): ad esempio, quando il server invia `server.crt` al client, è il **client** a utilizzare la chiave pubblica contenuta nel proprio `ca.crt` per verificare che la firma digitale della CA su `server.crt` sia valida (e analogamente, in autenticazione mutua, il server usa `ca.crt` per verificare `client.crt`).
+
+> [!info] Chain of trust
+> In una PKI strutturata, la **Root CA** può delegare l'emissione a una o più **CA intermedie**, formando una catena di fiducia (*chain of trust*).
+> Se un'entità possiede un certificato firmato da una CA intermedia mentre chi verifica si fida solo della Root CA, chi si presenta invia insieme al proprio certificato anche i certificati `.crt` delle CA intermedie, così che il verificatore possa risalire la catena di firme fino alla Root CA fidata.
+
+### Scambio di chiavi Diffie-Hellman (DH)
+Accanto ai certificati per l'autenticazione, il setup TLS/OpenVPN richiede i parametri **Diffie-Hellman** (`dh.pem`).
+**Diffie-Hellman (DH)** è un protocollo crittografico che permette a due parti di **accordarsi su una chiave segreta condivisa** comunicando su un canale insicuro (come Internet), senza mai trasmettere tale chiave in chiaro.
+
+## VPN e OpenVPN
+
+### Architettura di una VPN
+Una **VPN (*Virtual Private Network*)** crea una rete logica privata sopra una rete fisica pubblica (o non fidata) combinando **autenticazione**, **cifratura**, **packet encapsulation** e **routing**.
+In OpenVPN la comunicazione segue un modello **client-server** tra **VPN Client** e **VPN Server**, estendendo la LAN aziendale privata al client remoto attraverso un tunnel cifrato (i comandi e i file di configurazione sono raccolti in [[NETWORK LAB CODICI UNICO]]):
+
+![[net-lab-vpn-architecture.svg|600]]
+
+### Negoziazione TLS e autenticazione mutua (OpenVPN)
+Prima di inoltrare traffico IP nel tunnel, VPN Client e VPN Server stabiliscono la sessione tramite una **negoziazione TLS** con **autenticazione mutua (mTLS)**, in cui entrambi dimostrano la propria identità:
+1. il client avvia l'handshake (`ClientHello`) proponendo i parametri crittografici;
+2. il server risponde inviando il proprio certificato (`server.crt`), dimostrando tramite firma digitale il possesso di `server.key`, proponendo i parametri di scambio chiavi (DH) e richiedendo il certificato del client (`CertificateRequest`);
+3. il client verifica `server.crt` tramite il certificato fidato `ca.crt`, poi invia `client.crt`, dimostra il possesso di `client.key` tramite firma (`CertificateVerify`) e completa lo scambio chiavi;
+4. il server verifica `client.crt` tramite `ca.crt` (estraendo il **CN** del client, usato anche per configurazioni per-utente come la CCD);
+5. entrambi derivano le **chiavi simmetriche di sessione** tramite Diffie-Hellman e avviano il tunnel cifrato.
+
+Durante l'handshake vengono scambiati in rete solo i certificati `.crt` e le prove crittografiche (firme e parametri pubblici DH): le chiavi private (`client.key` e `server.key`) non vengono mai trasmesse, mentre `ca.crt` è pre-installato come ancoraggio di fiducia su entrambi gli endpoint.
+
+![[net-lab-openvpn-tls-handshake.svg|620]]
+
+### Packet Encapsulation
+Il meccanismo fondamentale di una VPN è il **packet encapsulation**.
+Ipotizziamo che un VPN Client (`10.0.0.100`) esegua `ping 10.0.0.1` per raggiungere il server aziendale come se si trovasse nella stessa rete locale:
+1. lo stack IP Linux genera il pacchetto originale (`Src: 10.0.0.100`, `Dst: 10.0.0.1`, payload `ICMP`);
+2. OpenVPN intercetta quel pacchetto, lo **cifra** e lo **incapsula** come payload dentro un nuovo pacchetto IP indirizzato all'IP fisico del VPN Server (`Src: 20.0.0.10`, `Dst: 30.0.0.20`), trasportato su **UDP** (di default porta `1194`) o **TCP**;
+3. all'arrivo sul VPN Server, OpenVPN decapsula e decifra il payload, recuperando il pacchetto IP originale.
+
+L'header IP esterno e l'header UDP/TCP rimangono visibili ai router intermedi per consentire l'instradamento su Internet, mentre il pacchetto IP interno resta protetto dalla cifratura:
+
+![[net-lab-vpn-encapsulation.svg|620]]
+
+### Interfacce virtuali `TUN` vs `TAP` e percorso sul client Linux
+Per consegnare i pacchetti dal kernel Linux al processo OpenVPN esistono due tipi di interfacce virtuali:
+- **`TUN` (Livello 3 — IP):** trasporta direttamente **pacchetti IP**; introduce un overhead ridotto ed è la modalità usata in laboratorio.
+- **`TAP` (Livello 2 — Ethernet):** emula una scheda Ethernet e trasporta interi **frame Ethernet**, con maggiore overhead.
+
+Sul client Linux il percorso di un pacchetto generato da un'applicazione (es. `ping`, `SSH` o `HTTP`) attraversa la routing table, viene indirizzato all'interfaccia virtuale `tun0`, letto da OpenVPN per essere cifrato e incapsulato, e infine reinserito nello stack IP Linux per uscire dall'interfaccia fisica `eth0` verso la rete fisica:
+
+![[net-lab-vpn-tun-flow.svg|600]]
+
+### Trasporto UDP vs TCP (*TCP-over-TCP meltdown*)
+Il tunnel esterno di OpenVPN può usare **UDP** oppure **TCP**, con conseguenze diverse sulle prestazioni:
+- **TCP over UDP (preferibile):** UDP non esegue handshake né ritrasmissioni; di conseguenza, ACK, ritrasmissioni e controllo della congestione sono gestiti solo dal protocollo TCP interno (quando il traffico incapsulato usa TCP, es. SSH o HTTP).
+- **TCP over TCP (*TCP-over-TCP meltdown*):** usare TCP per il tunnel esterno introduce un doppio handshake e due meccanismi indipendenti di affidabilità e controllo della congestione (esterno e interno). In presenza di perdite o ritardi sulla rete fisica, entrambi i livelli TCP ritrasmettono e riducono la finestra in modo non coordinato, amplificando la latenza e degradando il throughput.
+
+![[net-lab-vpn-tcp-over-tcp.svg|620]]

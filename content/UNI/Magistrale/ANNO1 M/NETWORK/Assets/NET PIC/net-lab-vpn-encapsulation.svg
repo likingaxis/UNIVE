@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 318" role="img" aria-labelledby="vpn-enc-title vpn-enc-desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="vpn-enc-title">Incapsulamento e cifratura di un pacchetto in OpenVPN</title>
+  <desc id="vpn-enc-desc">Un pacchetto IP originale con IP sorgente 10.0.0.100, IP destinazione 10.0.0.1 e payload ICMP viene cifrato e incapsulato da OpenVPN in un nuovo pacchetto con Outer IP (Src 20.0.0.10, Dst 30.0.0.20), header UDP porta 1194 e Encrypted VPN payload.</desc>
+
+  <defs>
+    <marker id="ve-arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L10 5L0 9Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="1" y="1" width="638" height="316" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="320" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">OpenVPN: Packet Encapsulation (esempio ping 10.0.0.1)</text>
+
+  <!-- Section 1: Original packet -->
+  <text x="32" y="55" font-size="12" font-weight="700" fill="#334155">1. Pacchetto originale (generato dal client sulla rete VPN)</text>
+
+  <rect x="32" y="65" width="356" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="48" y="85" font-size="12" font-weight="700" fill="#1e3a8a">Inner IP Header</text>
+  <text x="48" y="103" font-family="Consolas, Menlo, monospace" font-size="11" fill="#1d4ed8">Src: 10.0.0.100</text>
+  <text x="206" y="103" font-family="Consolas, Menlo, monospace" font-size="11" fill="#1d4ed8">Dst: 10.0.0.1</text>
+  <text x="48" y="119" font-size="9.5" fill="#475569">Indirizzi privati della rete VPN</text>
+
+  <rect x="394" y="65" width="214" height="62" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="501" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">ICMP</text>
+  <text x="501" y="113" text-anchor="middle" font-size="10.5" fill="#047857">Echo Request (ping)</text>
+
+  <!-- Transformation arrow -->
+  <line x1="320" y1="131" x2="320" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ve-arr-slate)"/>
+  <rect x="336" y="137" width="218" height="22" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="445" y="152" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Cifratura + incapsulamento OpenVPN</text>
+
+  <!-- Section 2: Transmitted packet -->
+  <text x="32" y="185" font-size="12" font-weight="700" fill="#334155">2. Pacchetto trasmesso sulla rete fisica / Internet</text>
+
+  <!-- Outer IP -->
+  <rect x="32" y="195" width="194" height="74" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <text x="46" y="215" font-size="12" font-weight="700" fill="#0f172a">Outer IP Header</text>
+  <text x="46" y="233" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">Src: 20.0.0.10</text>
+  <text x="46" y="249" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#334155">Dst: 30.0.0.20</text>
+  <text x="46" y="263" font-size="9" fill="#64748b">Visibile in chiaro</text>
+
+  <!-- Outer UDP -->
+  <rect x="232" y="195" width="106" height="74" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <text x="285" y="220" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">UDP</text>
+  <text x="285" y="239" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700" fill="#b45309">porta 1194</text>
+  <text x="285" y="257" text-anchor="middle" font-size="9" fill="#78350f">(o TCP)</text>
+
+  <!-- Encrypted payload -->
+  <rect x="344" y="195" width="264" height="74" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <!-- Small padlock icon -->
+  <rect x="364" y="216" width="14" height="11" rx="2" fill="#2563eb"/>
+  <path d="M367 216 V212 C367 209 375 209 375 212 V216" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="386" y="225" font-size="12" font-weight="700" fill="#1e3a8a">Encrypted VPN Payload</text>
+  <rect x="358" y="236" width="236" height="24" rx="5" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="476" y="252" text-anchor="middle" font-family="Consolas, Menlo, monospace" font-size="10" fill="#1e3a8a">[ Inner IP (10.0.0.100→10.0.0.1) | ICMP ]</text>
+
+  <!-- Footer caption -->
+  <text x="320" y="297" text-anchor="middle" font-size="11.2" fill="#475569">Il pacchetto IP originale viaggia cifrato nel payload; l'header IP esterno e UDP restano visibili per il routing.</text>
+</svg>
