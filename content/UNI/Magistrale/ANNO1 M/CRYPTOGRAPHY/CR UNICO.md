@@ -984,12 +984,16 @@ $$\boxed{p(\lambda) \cdot \varepsilon(\lambda) \in \operatorname{negl}}$$
 > $$\boxed{p(\lambda)\varepsilon(\lambda) \in \operatorname{negl}} \quad \square$$
 
 ### One-Way Functions (OWFs)
+Until now, we have studied schemes that no adversary can break even with unlimited computational power.
+In the computational model, breaking a scheme becomes theoretically possible, yet computationally infeasible for any efficient adversary.
+
 A family of deterministic functions:
 $$f = \{f_\lambda : \mathcal{X}_\lambda \rightarrow \mathcal{Y}_\lambda\}_{\lambda \in \mathbb{N}}$$
 with efficiently samplable input domains $\mathcal{X}_\lambda$ is a **one-way function (OWF)** if it satisfies two properties:
-- **Easy to compute:** there exists a deterministic polynomial-time algorithm that computes $f_\lambda(x)$ for every $\lambda \in \mathbb{N}$ and every $x \in \mathcal{X}_\lambda$.
-- **Hard to invert on average:** no PPT adversary $\mathcal{A}$ can invert $f_\lambda$ with non-negligible probability, meaning that for every PPT adversary $\mathcal{A}$:
+- **Efficient computability:** there exists a deterministic polynomial-time algorithm that computes $f_\lambda(x)$ for every $\lambda \in \mathbb{N}$ and every $x \in \mathcal{X}_\lambda$.
+- **Hardness of inversion:** no PPT adversary $\mathcal{A}$ can invert $f_\lambda$ with non-negligible probability, meaning that for every PPT adversary $\mathcal{A}$:
 $$\boxed{\Pr\left[\operatorname{Game}^{\mathrm{OWF}}_{\mathcal{A}, f}(\lambda) = 1\right] \le \operatorname{negl}(\lambda)}$$
+Requiring the winning probability to be $\le \operatorname{negl}(\lambda)$ means that for every constant $c > 0$ and all sufficiently large $\lambda$, the adversary's inversion probability falls below $\frac{1}{\lambda^c}$ (smaller than the inverse of any polynomial in $\lambda$).
 
 ![[CR_UNICO_one_way_function.svg|640]]
 
@@ -1002,3 +1006,87 @@ We formalize the "hard to invert on average" property via the inversion security
 2. The PPT adversary $\mathcal{A}$ computes and returns a candidate preimage $x'$.
 3. $\mathcal{A}$ wins if and only if $x'$ is a valid domain element that maps to $y = f_\lambda(x)$ (it need not equal the original $x$):
 $$\boxed{\operatorname{WIN} \iff x' \in \mathcal{X}_\lambda \land f_\lambda(x') = f_\lambda(x)}$$
+
+We must assume the existence of one-way functions as a computational hypothesis, because their existence implies $P \neq NP$:
+$$\boxed{\text{OWFs exist} \implies P \neq NP}$$
+whereas the converse implication ($P \neq NP \implies \text{OWFs exist}$) has not been proven.
+
+![[CR_UNICO_owf_worst_vs_avg.svg|640]]
+
+This reflects Impagliazzo's key observation: worst-case hardness is not sufficient for cryptography, so we need **average-case hardness**:
+- **Worst-case hardness ($P \neq NP$):** guarantees only that *at least one* hard instance exists for every efficient algorithm, even if $99\%$ of inputs are trivial to solve.
+- **Average-case hardness (OWFs):** measures the adversary's success probability over a uniformly random input $x \gets \mathcal{X}_\lambda$; requiring this probability to be $\le \operatorname{negl}(\lambda)$ forces $f_\lambda$ to be hard across almost the entire domain, leaving at most a negligible fraction of easy instances.
+
+## Computational Indistinguishability
+We now revisit the distinguishing problem in which a distinguisher receives a single sample drawn either from distribution $X_\lambda$ or from distribution $Y_\lambda$.
+Unlike statistical distance (where the distinguisher had unlimited computational power), here the distinguisher $\mathcal{D}$ is a **PPT (Probabilistic Polynomial-Time) distinguisher**.
+The distinguisher knows both distributions, but does not know which one generated the given sample $z$.
+
+![[CR_UNICO_comp_indist_setup.svg|600]]
+
+### Distinguishing game and formal definition
+We model computational indistinguishability through a distinguishing game between a Challenger $\mathcal{C}$ and a PPT distinguisher $\mathcal{D}$:
+
+![[CR_UNICO_comp_indist_game.svg|600]]
+
+We require that any PPT distinguisher's improvement over random guessing ($1/2$) is negligible:
+$$\left|\Pr[b' = b] - \frac{1}{2}\right| \le \operatorname{negl}(\lambda)$$
+Equivalently, we can state the definition directly in terms of the probability of outputting $1$ in each world (the two bounds differ only by a constant factor of $1/2$).
+
+Let $X = \{X_\lambda\}_{\lambda \in \mathbb{N}}$ and $Y = \{Y_\lambda\}_{\lambda \in \mathbb{N}}$ be two **probability ensembles** (families of probability distributions indexed by $\lambda \in \mathbb{N}$).
+They are **computationally indistinguishable**, denoted by:
+$$X \approx_c Y$$
+if, for every PPT distinguisher $\mathcal{D}$, there exists a negligible function $\varepsilon(\lambda) = \operatorname{negl}(\lambda)$ such that:
+$$\boxed{\left|\Pr[\mathcal{D}(1^\lambda, X_\lambda) = 1] - \Pr[\mathcal{D}(1^\lambda, Y_\lambda) = 1]\right| \le \varepsilon(\lambda)}$$
+The quantity inside the absolute value is called the **distinguishing advantage** of $\mathcal{D}$.
+
+### Statistical vs. computational indistinguishability
+Statistical indistinguishability implies computational indistinguishability:
+$$\boxed{X \approx_s Y \implies X \approx_c Y}$$
+This holds because $X \approx_s Y$ bounds *every* distinguisher, including computationally unbounded ones, whereas $X \approx_c Y$ restricts attention to polynomial-time (PPT) distinguishers.
+The converse does **not** hold in general ($X \approx_c Y \nRightarrow X \approx_s Y$).
+
+> [!example]- Distinguishing $X_\lambda = U_\lambda$ from $Y_\lambda = 0 \parallel U_{\lambda-1}$ with a PPT distinguisher
+> To show that two ensembles $X$ and $Y$ are **not** computationally indistinguishable ($X \not\approx_c Y$), it suffices to construct a single PPT distinguisher $\mathcal{D}$ with non-negligible advantage.
+> Consider $X_\lambda = U_\lambda$ (uniform $\lambda$-bit strings) versus $Y_\lambda = 0 \parallel U_{\lambda-1}$ (strings whose first bit is fixed to $0$ and whose remaining $\lambda - 1$ bits are uniform).
+> Formally, given $z \in \{0,1\}^\lambda$, define the $O(1)$-time PPT distinguisher:
+> $$\mathcal{D}(1^\lambda, z) = \begin{cases} 0 & \text{if } z_1 = 0 \\ 1 & \text{if } z_1 = 1 \end{cases}$$
+>
+> ![[CR_UNICO_comp_indist_first_bit.svg|620]]
+>
+> Since $\mathcal{D}$ outputs $1$ with probability $\frac{1}{2}$ on $X_\lambda$ and $0$ on $Y_\lambda$, its advantage is $\left|\frac{1}{2} - 0\right| = \frac{1}{2}$, which is a non-negligible constant; therefore $X \not\approx_c Y$.
+
+### Closure properties of computational indistinguishability
+Computational indistinguishability satisfies two fundamental closure properties:
+1. **Transitivity:** for any three probability ensembles $X, Y, Z$:
+$$\boxed{X \approx_c Y \land Y \approx_c Z \implies X \approx_c Z}$$
+
+> [!info] Proof of transitivity
+> Fix an arbitrary PPT distinguisher $\mathcal{D}$, and define its probabilities of outputting $1$ on the three ensembles:
+> $$p_X = \Pr[\mathcal{D}(1^\lambda, X_\lambda) = 1], \qquad p_Y = \Pr[\mathcal{D}(1^\lambda, Y_\lambda) = 1], \qquad p_Z = \Pr[\mathcal{D}(1^\lambda, Z_\lambda) = 1]$$
+> We want to prove that:
+> $$|p_X - p_Z| \le \operatorname{negl}(\lambda)$$
+> Adding and subtracting $p_Y$ and applying the triangle inequality together with our assumptions $X \approx_c Y$ and $Y \approx_c Z$:
+> $$|p_X - p_Z| = |(p_X - p_Y) + (p_Y - p_Z)| \le \underbrace{|p_X - p_Y|}_{\le\, \varepsilon_1(\lambda)} + \underbrace{|p_Y - p_Z|}_{\le\, \varepsilon_2(\lambda)}$$
+> where $\varepsilon_1$ and $\varepsilon_2$ are negligible functions.
+> Because the sum of two negligible functions is negligible, $|p_X - p_Z| \le \operatorname{negl}(\lambda)$, and therefore:
+> $$\boxed{X \approx_c Z} \qquad \square$$
+
+2. **Closure under efficient transformations:** if $X \approx_c Y$ and $g$ is PPT-computable, then:
+$$\boxed{g(X) \approx_c g(Y)}$$
+
+> [!info] Proof of closure under efficient transformations
+> Assume for contradiction that there exists a PPT distinguisher $\mathcal{A}$ that distinguishes $g(X)$ from $g(Y)$ with non-negligible advantage $\varepsilon(\lambda)$.
+> We construct a PPT distinguisher (reduction) $\mathcal{B}$ that attacks the original ensembles $X$ and $Y$: given $(1^\lambda, z)$ from the challenger, $\mathcal{B}$ computes $g(z)$, runs $\mathcal{A}(1^\lambda, g(z))$ as a black box, and outputs whatever $\mathcal{A}$ outputs.
+> Because both $g$ and $\mathcal{A}$ run in polynomial time, $\mathcal{B}$ is also a PPT distinguisher.
+>
+> ![[CR_UNICO_comp_indist_reduction.svg|580]]
+>
+> By construction, $\mathcal{B}$ on $X_\lambda$ induces the exact same output distribution as $\mathcal{A}$ on $g(X_\lambda)$, and likewise for $Y_\lambda$:
+> $$\Pr[\mathcal{B}(1^\lambda, X_\lambda) = 1] = \Pr[\mathcal{A}(1^\lambda, g(X_\lambda)) = 1]$$
+> $$\Pr[\mathcal{B}(1^\lambda, Y_\lambda) = 1] = \Pr[\mathcal{A}(1^\lambda, g(Y_\lambda)) = 1]$$
+> Computing $\mathcal{B}$'s distinguishing advantage gives:
+> $$\begin{aligned} \operatorname{Adv}_{\mathcal{B}}(\lambda) &= \big|\Pr[\mathcal{B}(1^\lambda, X_\lambda) = 1] - \Pr[\mathcal{B}(1^\lambda, Y_\lambda) = 1]\big| \\ &= \big|\Pr[\mathcal{A}(1^\lambda, g(X_\lambda)) = 1] - \Pr[\mathcal{A}(1^\lambda, g(Y_\lambda)) = 1]\big| \\ &= \operatorname{Adv}_{\mathcal{A}}(\lambda) \end{aligned}$$
+> Since $\mathcal{A}$ has non-negligible distinguishing advantage, $\mathcal{B}$ achieves the same non-negligible advantage against $X$ and $Y$, contradicting the assumption $X \approx_c Y$.
+> Therefore:
+> $$\boxed{g(X) \approx_c g(Y)} \qquad \square$$

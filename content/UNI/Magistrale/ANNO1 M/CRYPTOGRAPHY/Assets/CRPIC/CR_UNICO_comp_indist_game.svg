@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450" role="img" aria-labelledby="cig-title cig-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="cig-title">Computational Indistinguishability Distinguishing Game</title>
+  <desc id="cig-desc">Game between Challenger C and PPT Distinguisher D: C flips a uniform bit b, samples z from X_lambda if b=0 or Y_lambda if b=1, and sends (1^lambda, z) to D. D computes a guess b prime and returns it to C. D wins if and only if b prime equals b.</desc>
+  <defs>
+    <marker id="cig-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="718" height="448" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Lifelines -->
+  <path d="M180 78 V418 M540 78 V418" stroke="#d6d0c4" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Headers -->
+  <rect x="38" y="22" width="284" height="54" rx="11" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="180" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="#312e81">Challenger <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</tspan></text>
+
+  <rect x="398" y="22" width="284" height="54" rx="11" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="540" y="55" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239">PPT Distinguisher <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">D</tspan></text>
+
+  <!-- Step 1: Challenger samples bit b -->
+  <rect x="38" y="94" width="284" height="40" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="180" y="119" text-anchor="middle" font-size="14.5" font-weight="600" fill="#312e81">Sample uniform bit <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> ← {0, 1}</text>
+
+  <!-- Step 2: Challenger samples z -->
+  <rect x="38" y="144" width="284" height="62" rx="9" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="180" y="169" text-anchor="middle" font-size="14.5" fill="#1f1d1a">If <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> = 0:  sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">X</tspan><tspan baseline-shift="sub" font-size="10.5">λ</tspan></text>
+  <text x="180" y="193" text-anchor="middle" font-size="14.5" fill="#1f1d1a">If <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> = 1:  sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Y</tspan><tspan baseline-shift="sub" font-size="10.5">λ</tspan></text>
+
+  <!-- Message 1: C -> D -->
+  <path d="M180 232 H532" fill="none" stroke="#57534e" stroke-width="2.4" marker-end="url(#cig-slate)"/>
+  <rect x="284" y="214" width="152" height="28" rx="7" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1"/>
+  <text x="360" y="233" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f1d1a">Send (1<tspan baseline-shift="super" font-size="10.5">λ</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>)</text>
+
+  <!-- Step 3: D predicts source -->
+  <rect x="398" y="254" width="284" height="64" rx="10" fill="#ffffff" stroke="#fecdd3" stroke-width="1.6"/>
+  <text x="540" y="279" text-anchor="middle" font-size="14" fill="#1f1d1a">Predict the source distribution</text>
+  <text x="540" y="304" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9f1239"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">D</tspan>(1<tspan baseline-shift="super" font-size="11">λ</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>)</text>
+
+  <!-- Message 2: D -> C -->
+  <path d="M540 344 H188" fill="none" stroke="#57534e" stroke-width="2.4" marker-end="url(#cig-slate)"/>
+  <rect x="298" y="326" width="124" height="28" rx="7" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1"/>
+  <text x="360" y="345" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f1d1a">Return <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′</text>
+
+  <!-- Step 4: Win condition -->
+  <rect x="38" y="368" width="284" height="58" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="180" y="393" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">D</tspan> wins iff <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan></text>
+  <text x="180" y="414" text-anchor="middle" font-size="13" fill="#1f6f66">Indistinguishable iff |Pr[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>] − 1/2| ≤ negl(λ)</text>
+
+  <rect x="398" y="376" width="284" height="42" rx="9" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.3"/>
+  <text x="540" y="402" text-anchor="middle" font-size="13.5" font-weight="600" fill="#92600a">Random guessing already gives Pr = 1/2</text>
+</svg>
