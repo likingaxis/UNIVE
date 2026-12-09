@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="prg-exp-title prg-exp-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="prg-exp-title">Pseudorandom Generator Expansion</title>
+  <desc id="prg-exp-desc">A deterministic polynomial-time generator G stretches a short uniformly random seed s of length lambda (illustrated as 4 bits: 1 0 1 1) into a longer pseudorandom output G(s) of length lambda plus ell(lambda) (illustrated as 12 bits: 0 1 1 0 1 0 0 1 1 0 1 1).</desc>
+  <defs>
+    <marker id="prg-exp-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="338" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top Section: Short Uniformly Random Seed -->
+  <text x="340" y="34" text-anchor="middle" font-size="14.5" font-weight="700" fill="#312e81">Short uniformly random seed  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="10.5">λ</tspan></text>
+
+  <!-- Seed Bit Boxes (centered around x=340: 4 boxes of width 40, gap 6 => total 178, start x=251) -->
+  <rect x="251" y="48" width="40" height="40" rx="7" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="271" y="75" text-anchor="middle" font-size="19" font-weight="700" fill="#312e81">1</text>
+
+  <rect x="297" y="48" width="40" height="40" rx="7" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="317" y="75" text-anchor="middle" font-size="19" font-weight="700" fill="#312e81">0</text>
+
+  <rect x="343" y="48" width="40" height="40" rx="7" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="363" y="75" text-anchor="middle" font-size="19" font-weight="700" fill="#312e81">1</text>
+
+  <rect x="389" y="48" width="40" height="40" rx="7" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="409" y="75" text-anchor="middle" font-size="19" font-weight="700" fill="#312e81">1</text>
+
+  <!-- Seed length badge -->
+  <rect x="448" y="54" width="128" height="28" rx="14" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="512" y="73" text-anchor="middle" font-size="12.5" font-weight="600" fill="#312e81">λ bits (e.g. 4 bits)</text>
+
+  <!-- Arrow Down to G -->
+  <path d="M340 92 V126" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#prg-exp-arrow)"/>
+
+  <!-- Middle Section: Deterministic Generator G -->
+  <rect x="215" y="132" width="250" height="68" rx="12" fill="#4338ca" stroke="#312e81" stroke-width="1.6"/>
+  <text x="340" y="162" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</text>
+  <text x="340" y="185" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e0e7ff">Deterministic polynomial-time algorithm</text>
+
+  <!-- Arrow Down to Output -->
+  <path d="M340 202 V236" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#prg-exp-arrow)"/>
+
+  <!-- Bottom Section: Longer Pseudorandom Output (12 boxes of width 40, gap 6 => total 546, start x=67) -->
+  <rect x="67" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="87" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">0</text>
+
+  <rect x="113" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="133" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">1</text>
+
+  <rect x="159" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="179" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">1</text>
+
+  <rect x="205" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="225" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">0</text>
+
+  <rect x="251" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="271" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">1</text>
+
+  <rect x="297" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="317" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">0</text>
+
+  <rect x="343" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="363" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">0</text>
+
+  <rect x="389" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="409" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">1</text>
+
+  <rect x="435" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="455" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">1</text>
+
+  <rect x="481" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="501" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">0</text>
+
+  <rect x="527" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="547" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">1</text>
+
+  <rect x="573" y="242" width="40" height="40" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="593" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59">1</text>
+
+  <!-- Output Caption -->
+  <text x="340" y="314" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">Longer pseudorandom output  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan>)  of length  λ + ℓ(λ)  (e.g. 12 bits)</text>
+</svg>

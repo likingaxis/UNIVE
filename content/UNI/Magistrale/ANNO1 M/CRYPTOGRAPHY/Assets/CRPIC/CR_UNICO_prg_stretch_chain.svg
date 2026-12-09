@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 385" role="img" aria-labelledby="prg-chain-title prg-chain-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="prg-chain-title">Stretch Amplification Example with 3 Iterations</title>
+  <desc id="prg-chain-desc">Three chained applications of a 1-bit-stretch PRG G starting from initial seed s_0: G(s_0) produces s_1 and b_1; G(s_1) produces s_2 and b_2; G(s_2) produces s_3 and b_3. Intermediate seeds s_1 and s_2 remain hidden, while the final output concatenates b_1, b_2, b_3, and the final seed s_3 for a total length of lambda plus 3 bits.</desc>
+  <defs>
+    <marker id="prg-c-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="prg-c-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+    <marker id="prg-c-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#78716c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="718" height="383" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Section Subtitle -->
+  <text x="360" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#57534e">Iterating <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan> for ℓ = 3 steps</text>
+
+  <!-- Horizontal Chain Connectors (drawn behind boxes) -->
+  <path d="M108 78 H134" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-c-indigo)"/>
+  <path d="M188 78 H214" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-c-indigo)"/>
+  <path d="M294 78 H320" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-c-indigo)"/>
+  <path d="M374 78 H400" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-c-indigo)"/>
+  <path d="M480 78 H506" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-c-indigo)"/>
+  <path d="M560 78 H586" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-c-indigo)"/>
+
+  <!-- Vertical Bit Extraction Arrows from each G -->
+  <path d="M163 102 V150" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#prg-c-teal)"/>
+  <path d="M349 102 V150" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#prg-c-teal)"/>
+  <path d="M535 102 V150" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#prg-c-teal)"/>
+
+  <!-- Dashed Collection Paths into Final Output Bar (non-crossing) -->
+  <path d="M163 196 V226 H108 V264" fill="none" stroke="#78716c" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#prg-c-slate)"/>
+  <path d="M349 196 V232 H212 V264" fill="none" stroke="#78716c" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#prg-c-slate)"/>
+  <path d="M535 196 V238 H316 V264" fill="none" stroke="#78716c" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#prg-c-slate)"/>
+  <path d="M632 102 V264" fill="none" stroke="#4338ca" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#prg-c-indigo)"/>
+
+  <!-- Top Row Nodes: Seeds and G Blocks -->
+  <!-- s_0 -->
+  <rect x="36" y="54" width="72" height="48" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="72" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="11">0</tspan></text>
+
+  <!-- G1 -->
+  <rect x="140" y="54" width="48" height="48" rx="9" fill="#4338ca" stroke="#312e81" stroke-width="1.4"/>
+  <text x="164" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</text>
+
+  <!-- s_1 (intermediate) -->
+  <rect x="220" y="54" width="74" height="48" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="257" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="11">1</tspan></text>
+
+  <!-- G2 -->
+  <rect x="326" y="54" width="48" height="48" rx="9" fill="#4338ca" stroke="#312e81" stroke-width="1.4"/>
+  <text x="350" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</text>
+
+  <!-- s_2 (intermediate) -->
+  <rect x="406" y="54" width="74" height="48" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="443" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="11">2</tspan></text>
+
+  <!-- G3 -->
+  <rect x="512" y="54" width="48" height="48" rx="9" fill="#4338ca" stroke="#312e81" stroke-width="1.4"/>
+  <text x="536" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</text>
+
+  <!-- s_3 (final seed) -->
+  <rect x="592" y="54" width="80" height="48" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="632" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="11">3</tspan></text>
+
+  <!-- Hidden intermediate seeds subtle note -->
+  <text x="257" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">kept hidden</text>
+  <text x="443" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">kept hidden</text>
+
+  <!-- Extracted Bit Nodes -->
+  <rect x="131" y="156" width="64" height="40" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="163" y="182" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="10.5">1</tspan></text>
+
+  <rect x="317" y="156" width="64" height="40" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="349" y="182" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="10.5">2</tspan></text>
+
+  <rect x="503" y="156" width="64" height="40" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="535" y="182" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="10.5">3</tspan></text>
+
+  <!-- Final Output Bar -->
+  <rect x="60" y="270" width="96" height="52" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="108" y="302" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="11">1</tspan></text>
+
+  <rect x="164" y="270" width="96" height="52" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="212" y="302" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="11">2</tspan></text>
+
+  <rect x="268" y="270" width="96" height="52" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="316" y="302" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="11">3</tspan></text>
+
+  <rect x="372" y="270" width="288" height="52" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="516" y="302" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">Final seed  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="11">3</tspan>  (λ bits)</text>
+
+  <!-- Final Output Caption -->
+  <text x="360" y="355" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1f1d1a">Final output:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="super" font-size="10.5">3</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10.5">0</tspan>) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="10.5">1</tspan> ∥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="10.5">2</tspan> ∥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="10.5">3</tspan> ∥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="10.5">3</tspan>   (λ + 3 bits)</text>
+</svg>

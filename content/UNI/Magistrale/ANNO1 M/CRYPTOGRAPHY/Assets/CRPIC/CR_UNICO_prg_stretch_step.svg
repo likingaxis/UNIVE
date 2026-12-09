@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 375" role="img" aria-labelledby="prg-step-title prg-step-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="prg-step-title">Single Iteration of a 1-Bit-Stretch PRG</title>
+  <desc id="prg-step-desc">An initial lambda-bit seed s_0 is fed into the 1-bit-stretch PRG G, producing lambda plus 1 bits: G(s_0) = s_1 concatenated with b_1. The lambda-bit part s_1 becomes the new seed reused in the next iteration, while the 1-bit part b_1 is collected into the final output.</desc>
+  <defs>
+    <marker id="prg-s-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+    <marker id="prg-s-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="prg-s-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="638" height="373" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top: Initial Seed s_0 -->
+  <rect x="200" y="22" width="240" height="58" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="320" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">Initial seed  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="11">0</tspan></text>
+  <text x="320" y="68" text-anchor="middle" font-size="12.5" fill="#4338ca">λ bits  (sampled from <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9.5">λ</tspan>)</text>
+
+  <!-- Arrow Down to G -->
+  <path d="M320 80 V112" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#prg-s-slate)"/>
+
+  <!-- Middle: PRG G -->
+  <rect x="215" y="118" width="210" height="68" rx="12" fill="#4338ca" stroke="#312e81" stroke-width="1.6"/>
+  <text x="320" y="150" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</text>
+  <text x="320" y="173" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e0e7ff">Outputs λ + 1 bits:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="9.5">1</tspan> ∥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="9.5">1</tspan></text>
+
+  <!-- Split Connectors -->
+  <path d="M320 186 V218 H172 V248" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#prg-s-indigo)"/>
+  <path d="M320 218 H468 V248" fill="none" stroke="#2a9d8f" stroke-width="2.2" marker-end="url(#prg-s-teal)"/>
+
+  <!-- Split Label Pill -->
+  <rect x="274" y="205" width="92" height="24" rx="12" fill="#fcfbf8" stroke="#d6d0c4" stroke-width="1.2"/>
+  <text x="320" y="221" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">Split output</text>
+
+  <!-- Bottom Left: New Seed s_1 -->
+  <rect x="52" y="254" width="240" height="66" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="172" y="282" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">New seed  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan><tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <text x="172" y="304" text-anchor="middle" font-size="12.5" fill="#4338ca">λ bits (valid input for <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>)</text>
+  <text x="172" y="346" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">Reuse in next iteration</text>
+
+  <!-- Bottom Right: Output Bit b_1 -->
+  <rect x="348" y="254" width="240" height="66" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="468" y="282" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59">Output bit  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="11">1</tspan></text>
+  <text x="468" y="304" text-anchor="middle" font-size="12.5" fill="#1f6f66">1 bit  (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan><tspan baseline-shift="sub" font-size="9.5">1</tspan> ∈ {0, 1})</text>
+  <text x="468" y="346" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">Collect into final output</text>
+</svg>

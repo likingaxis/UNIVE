@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 415" role="img" aria-labelledby="prg-img-title prg-img-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="prg-img-title">PRG Image Covers Only a Subset of the Output Space</title>
+  <desc id="prg-img-desc">Illustration for lambda equals 2 and ell equals 1: the seed space has 2^2 = 4 seeds (00, 01, 10, 11) mapped by deterministic G into the output space of 2^3 = 8 strings (000 through 111). At most 4 outputs (001, 011, 100, 111) lie in Im(G), leaving at least half of the output strings (000, 010, 101, 110) completely unreachable.</desc>
+  <defs>
+    <marker id="prg-i-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="413" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Column Headers -->
+  <text x="112" y="34" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">Seed space  {0, 1}<tspan baseline-shift="super" font-size="11">λ</tspan></text>
+  <text x="112" y="54" text-anchor="middle" font-size="12.5" fill="#57534e">2<tspan baseline-shift="super" font-size="9.5">2</tspan> = 4 seeds  (λ = 2)</text>
+
+  <!-- G Badge -->
+  <rect x="292" y="20" width="96" height="38" rx="10" fill="#4338ca" stroke="#312e81" stroke-width="1.4"/>
+  <text x="340" y="45" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</text>
+
+  <text x="536" y="34" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Output space  {0, 1}<tspan baseline-shift="super" font-size="11">λ+ℓ</tspan></text>
+  <text x="536" y="54" text-anchor="middle" font-size="12.5" fill="#57534e">2<tspan baseline-shift="super" font-size="9.5">3</tspan> = 8 strings  (ℓ = 1)</text>
+
+  <!-- Mapping Curves (drawn behind boxes) -->
+  <!-- 00 (y=114) -> 001 (y=124) -->
+  <path d="M168 114 C275 114, 330 124, 444 124" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-i-arrow)"/>
+  <!-- 01 (y=176) -> 011 (y=192) -->
+  <path d="M168 176 C275 176, 330 192, 444 192" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-i-arrow)"/>
+  <!-- 10 (y=238) -> 100 (y=226) -->
+  <path d="M168 238 C275 238, 330 226, 444 226" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-i-arrow)"/>
+  <!-- 11 (y=300) -> 111 (y=328) -->
+  <path d="M168 300 C275 300, 330 328, 444 328" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#prg-i-arrow)"/>
+
+  <!-- Left Column: Seed Boxes (x=56..168, height=40) -->
+  <rect x="56" y="94" width="112" height="40" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="112" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">00</text>
+
+  <rect x="56" y="156" width="112" height="40" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="112" y="182" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">01</text>
+
+  <rect x="56" y="218" width="112" height="40" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="112" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">10</text>
+
+  <rect x="56" y="280" width="112" height="40" rx="8" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="112" y="306" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">11</text>
+
+  <!-- Right Column: 8 Output Strings (x=450..622, height=28, step=34, y starts at 76) -->
+  <!-- 000: unreachable -->
+  <rect x="450" y="76" width="172" height="28" rx="6" fill="#f5f3ef" stroke="#a8a29e" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="536" y="95" text-anchor="middle" font-size="14.5" font-weight="600" fill="#78716c">000</text>
+
+  <!-- 001: in Im(G) -->
+  <rect x="450" y="110" width="172" height="28" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="536" y="129" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">001</text>
+
+  <!-- 010: unreachable -->
+  <rect x="450" y="144" width="172" height="28" rx="6" fill="#f5f3ef" stroke="#a8a29e" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="536" y="163" text-anchor="middle" font-size="14.5" font-weight="600" fill="#78716c">010</text>
+
+  <!-- 011: in Im(G) -->
+  <rect x="450" y="178" width="172" height="28" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="536" y="197" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">011</text>
+
+  <!-- 100: in Im(G) -->
+  <rect x="450" y="212" width="172" height="28" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="536" y="231" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">100</text>
+
+  <!-- 101: unreachable -->
+  <rect x="450" y="246" width="172" height="28" rx="6" fill="#f5f3ef" stroke="#a8a29e" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="536" y="265" text-anchor="middle" font-size="14.5" font-weight="600" fill="#78716c">101</text>
+
+  <!-- 110: unreachable -->
+  <rect x="450" y="280" width="172" height="28" rx="6" fill="#f5f3ef" stroke="#a8a29e" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="536" y="299" text-anchor="middle" font-size="14.5" font-weight="600" fill="#78716c">110</text>
+
+  <!-- 111: in Im(G) -->
+  <rect x="450" y="314" width="172" height="28" rx="6" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="536" y="333" text-anchor="middle" font-size="14.5" font-weight="700" fill="#115e59">111</text>
+
+  <!-- Bottom Legend / Key Insight Strip -->
+  <line x1="28" y1="358" x2="652" y2="358" stroke="#e7e2d9" stroke-width="1.2"/>
+
+  <rect x="34" y="370" width="18" height="18" rx="4" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="60" y="384" font-size="12.8" font-weight="600" fill="#115e59">Reachable: in Im(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>), size |Im(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>)| ≤ 2<tspan baseline-shift="super" font-size="9.5">λ</tspan></text>
+
+  <rect x="358" y="370" width="18" height="18" rx="4" fill="#f5f3ef" stroke="#a8a29e" stroke-width="1.4" stroke-dasharray="4 2"/>
+  <text x="384" y="384" font-size="12.8" font-weight="600" fill="#57534e">Unreachable (∉ Im(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>)): ≥ half of outputs</text>
+</svg>
