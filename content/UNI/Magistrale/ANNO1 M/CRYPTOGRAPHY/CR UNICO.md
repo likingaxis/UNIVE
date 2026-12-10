@@ -1187,3 +1187,90 @@ $$\boxed{G^\ell(U_\lambda) \approx_c U_{\lambda+\ell(\lambda)}}$$
 > If an intermediate seed $s_i$ were revealed, a PPT adversary could evaluate the public deterministic function $G$ on $s_i$ to compute $(s_{i+1}, b_{i+1})$ (and all subsequent outputs) and check whether they match the remaining bits of the challenge.
 > This relation always holds in the pseudorandom world, whereas in the truly uniform random world it almost never holds, allowing the adversary to distinguish the two worlds immediately.
 
+#### The Hybrid Argument
+We introduce hybrids to prove that $\ell$ consecutive applications of $G$ remain pseudorandom:
+$$G^\ell(U_\lambda) \approx_c U_{\lambda+\ell}$$
+assuming only the $1$-bit-stretch hypothesis:
+$$G(U_\lambda) \approx_c U_{\lambda+1}$$
+
+Comparing $G^\ell(U_\lambda)$ and $U_{\lambda+\ell}$ directly in a single reduction step does not work, because a challenger for $G$ gives us only one $(\lambda + 1)$-bit output, whereas an adversary against $G^\ell$ expects $\lambda + \ell$ bits coming from $\ell$ chained calls.
+To bridge this gap, we introduce a chain of intermediate distributions (**hybrids**) $H_0, H_1, \dots, H_\ell$ that replace calls to $G$ with uniform randomness one step at a time:
+
+![[CR_UNICO_hybrid_chain.svg|640]]
+
+For each index $i \in \{0, 1, \dots, \ell\}$, we define the hybrid distribution $H_i$ as follows:
+1. Sample $i$ independent uniform bits $b_1, \dots, b_i \gets U_1$ and a fresh uniform seed $s_i \gets U_\lambda$ (all independent).
+2. Iterate $G$ for the remaining $\ell - i$ steps to reach length $\lambda + \ell$:
+$$(s_j, b_j) = G(s_{j-1}) \qquad \text{for } j = i + 1, \dots, \ell$$
+3. Output the concatenation:
+$$H_i = b_1 \parallel \cdots \parallel b_\ell \parallel s_\ell$$
+
+At the two endpoints, we recover the exact distributions we want to compare:
+$$\boxed{H_0 \equiv G^\ell(U_\lambda)}, \qquad \boxed{H_\ell \equiv U_{\lambda+\ell}}$$
+Here $\equiv$ denotes **identical probability distributions** (not equality of underlying sets or deterministic strings).
+
+> [!info] Reading the index $i$ in $H_i$
+> The index $i$ counts how many prefix bits $b_1, \dots, b_i$ are sampled uniformly at random before injecting a fresh uniform seed $s_i \gets U_\lambda$ and running $G$ for the remaining $\ell - i$ steps.
+
+For example, when $\ell = 5$, all six hybrids progress step by step from $H_0 \equiv G^5(U_\lambda)$ down to $H_5 \equiv U_{\lambda+5}$:
+
+![[CR_UNICO_hybrid_progression_l5.svg|660]]
+
+#### Proof of Theorem 5.2 via the Hybrid Argument
+We prove $G^\ell(U_\lambda) \approx_c U_{\lambda+\ell}$ from the hypothesis that $G$ is a secure $1$-bit-stretch PRG ($G(U_\lambda) \approx_c U_{\lambda+1}$) by contradiction, using a reduction between an adversary $\mathcal{A}$, a reduction $\mathcal{B}$, and the PRG challenger $\mathcal{C}$ for $G$.
+Assume for contradiction that $G^\ell$ is **not** a secure PRG.
+
+> [!info]- Remember: secure vs. insecure in terms of advantage
+> - **Secure:** every PPT adversary has **negligible** distinguishing advantage ($\le \operatorname{negl}(\lambda)$).
+> - **Insecure:** there exists a PPT adversary with **non-negligible** (i.e., significantly larger) distinguishing advantage.
+
+Then there exists a PPT adversary $\mathcal{A}$ with non-negligible distinguishing advantage $\varepsilon(\lambda)$, which we rewrite using the endpoint hybrids $H_0 \equiv G^\ell(U_\lambda)$ and $H_\ell \equiv U_{\lambda+\ell}$:
+$$\begin{aligned} \varepsilon(\lambda) &= \Big|\Pr[\mathcal A(G^\ell(U_\lambda)) = 1] - \Pr[\mathcal A(U_{\lambda+\ell}) = 1]\Big| \\ &= \Big|\Pr[\mathcal A(H_0) = 1] - \Pr[\mathcal A(H_\ell) = 1]\Big| \end{aligned}$$
+Recall that each hybrid $H_i$ uses $i$ uniform bits $b_1, \dots, b_i \gets U_1$, a fresh uniform seed $s_i \gets U_\lambda$, and $\ell - i$ iterations of $G$.
+For each $i \in \{0, 1, \dots, \ell\}$, define:
+$$p_i = \Pr[\mathcal A(H_i) = 1]$$
+which is the probability that $\mathcal{A}$ outputs $1$ when given a sample from hybrid $H_i$.
+In this notation, the endpoint gap equals $\mathcal{A}$'s advantage:
+$$|p_0 - p_\ell| = \varepsilon(\lambda)$$
+
+Because $\mathcal{A}$ expects a $(\lambda + \ell)$-bit input while the challenger $\mathcal{C}$ for $G$ sends a single $(\lambda + 1)$-bit challenge:
+$$z \gets \begin{cases} G(U_\lambda) & \text{in the PRG world} \\ U_{\lambda+1} & \text{in the random world} \end{cases}$$
+we construct a PPT **reduction** $\mathcal{B}$ that embeds $z$ into a randomly chosen position and runs $\mathcal{A}$:
+1. Sample an index $I \gets \{0, 1, \dots, \ell - 1\}$ uniformly at random.
+2. Sample $I$ independent uniform bits $b_1, \dots, b_I \gets U_1$.
+3. Parse the $(\lambda + 1)$-bit challenge $z$ as:
+$$z = s_{I+1} \parallel b_{I+1}$$
+where $s_{I+1} \in \{0,1\}^\lambda$ and $b_{I+1} \in \{0,1\}$.
+4. Starting from $s_{I+1}$, iterate $G$ for the remaining $\ell - I - 1$ steps:
+$$(s_j, b_j) = G(s_{j-1}) \qquad \text{for } j = I + 2, \dots, \ell$$
+collecting every generated bit $b_{I+2}, \dots, b_\ell$ and the final $\lambda$-bit seed $s_\ell$.
+5. Assemble the $(\lambda + \ell)$-bit challenge:
+$$z' = b_1 \parallel \cdots \parallel b_I \parallel b_{I+1} \parallel b_{I+2} \parallel \cdots \parallel b_\ell \parallel s_\ell$$
+pass $z'$ to $\mathcal{A}$, and output whatever bit $\mathcal{A}(z')$ outputs.
+
+![[CR_UNICO_hybrid_reduction.svg|540]]
+
+> [!info] Quick check: why $z \gets G(U_\lambda)$ gives $H_i$ and $z \gets U_{\lambda+1}$ gives $H_{i+1}$
+> - **Length & edge case:** prefix $b_1, \dots, b_I$ ($I$ bits) plus challenge $z = s_{I+1} \parallel b_{I+1}$ ($\lambda + 1$ bits) give $\lambda + 1 + I$ bits, so $\mathcal{B}$ runs $G$ only $\ell - I - 1$ more times (and **$0$ times** when $I = \ell - 1$).
+> - **If $z \gets G(U_\lambda)$ (PRG world):** $(s_{i+1}, b_{i+1})$ came from $G$ on a uniform seed $s_i$, so only $b_1, \dots, b_i$ are uniform $\implies z' \sim H_i$.
+> - **If $z \gets U_{\lambda+1}$ (random world):** $b_{i+1}$ and $s_{i+1}$ are truly uniform (not from $G$), so $i + 1$ prefix bits plus seed $s_{i+1}$ are uniform $\implies z' \sim H_{i+1}$ (hence $z \gets U_{\lambda+1}$ can **never** produce $H_0$).
+
+Therefore, conditioned on $I = i \in \{0, \dots, \ell - 1\}$:
+$$\Pr[\mathcal B(G(U_\lambda)) = 1 \mid I = i] = p_i$$
+and:
+$$\Pr[\mathcal B(U_{\lambda+1}) = 1 \mid I = i] = p_{i+1}$$
+
+Applying the Law of Total Probability over the uniform choice of $I \gets \{0, 1, \dots, \ell - 1\}$ (where $\Pr[I = i] = \frac{1}{\ell}$):
+$$\Pr[\mathcal B(G(U_\lambda)) = 1] = \sum_{i=0}^{\ell-1} \Pr[I = i]\,\Pr[\mathcal B(G(U_\lambda)) = 1 \mid I = i] = \frac{1}{\ell}\sum_{i=0}^{\ell-1} p_i$$
+$$\Pr[\mathcal B(U_{\lambda+1}) = 1] = \sum_{i=0}^{\ell-1} \Pr[I = i]\,\Pr[\mathcal B(U_{\lambda+1}) = 1 \mid I = i] = \frac{1}{\ell}\sum_{i=0}^{\ell-1} p_{i+1}$$
+
+Computing $\mathcal{B}$'s distinguishing advantage against $G$, all intermediate terms $p_1, \dots, p_{\ell-1}$ cancel in a **telescoping sum**:
+$$\begin{aligned} \operatorname{Adv}_{\mathcal B}^{G}(\lambda) &= \left|\Pr[\mathcal B(G(U_\lambda)) = 1] - \Pr[\mathcal B(U_{\lambda+1}) = 1]\right| \\ &= \left|\frac{1}{\ell}\sum_{i=0}^{\ell-1} p_i - \frac{1}{\ell}\sum_{i=0}^{\ell-1} p_{i+1}\right| \\ &= \frac{1}{\ell}\left|\sum_{i=0}^{\ell-1} (p_i - p_{i+1})\right| \\ &= \frac{|p_0 - p_\ell|}{\ell} \\ &= \boxed{\frac{\varepsilon(\lambda)}{\ell(\lambda)}} \end{aligned}$$
+
+Finally, we check that $\mathcal{B}$ breaks the security of $G$:
+- **$\mathcal{B}$ is PPT:** $\mathcal{B}$ samples $I$ and at most $\ell(\lambda)$ bits, invokes the polynomial-time algorithm $G$ at most $\ell(\lambda)$ times, and runs the PPT adversary $\mathcal{A}$ once; since $\ell(\lambda) = \operatorname{poly}(\lambda)$, $\mathcal{B}$ runs in polynomial time.
+- **$\mathcal{B}$'s advantage is non-negligible:** if $\frac{\varepsilon(\lambda)}{\ell(\lambda)}$ were negligible, then multiplying by the polynomial $\ell(\lambda)$ would make $\varepsilon(\lambda) = \ell(\lambda) \cdot \frac{\varepsilon(\lambda)}{\ell(\lambda)}$ negligible (by closure under polynomial scaling), contradicting that $\varepsilon(\lambda)$ is non-negligible.
+
+Thus $\mathcal{B}$ is a PPT adversary that distinguishes $G(U_\lambda)$ from $U_{\lambda+1}$ with non-negligible advantage, contradicting our hypothesis that $G$ is a secure PRG (which requires every PPT adversary's advantage against $G$ to be negligible).
+Therefore, $G^\ell$ is a secure PRG:
+$$\boxed{G^\ell(U_\lambda) \approx_c U_{\lambda+\ell(\lambda)}} \qquad \blacksquare$$

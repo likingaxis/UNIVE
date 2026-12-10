@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 285" role="img" aria-labelledby="hyb-ch-title hyb-ch-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="hyb-ch-title">Hybrid Argument Chain of Distributions</title>
+  <desc id="hyb-ch-desc">Directly comparing H_0 (fully PRG: G^ell(U_lambda)) and H_ell (fully random: U_{lambda+ell}) is hard because they differ across ell calls to G. The hybrid argument inserts intermediate distributions H_1, H_2, ..., H_{ell-1} so each adjacent pair H_i and H_{i+1} differs by only one call to G and is computationally indistinguishable.</desc>
+  <defs>
+    <marker id="hyb-c-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+    <marker id="hyb-c-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="718" height="283" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top Red Dashed Arch: Hard direct comparison -->
+  <path d="M84 114 V62 Q84 44 106 44 H614 Q636 44 636 62 V108" fill="none" stroke="#e05a6d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#hyb-c-rose)"/>
+  <rect x="192" y="26" width="336" height="32" rx="16" fill="#fbecee" stroke="#fecdd3" stroke-width="1.4"/>
+  <text x="360" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">Hard to compare directly (ℓ calls to <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan> vs. 0 calls)</text>
+
+  <!-- Adjacent Connectors & ≈c Badges -->
+  <!-- H0 -> H1 -->
+  <path d="M132 146 H172" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#hyb-c-teal)"/>
+  <text x="152" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">≈<tspan baseline-shift="sub" font-size="10" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan></text>
+
+  <!-- H1 -> H2 -->
+  <path d="M270 146 H310" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#hyb-c-teal)"/>
+  <text x="290" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">≈<tspan baseline-shift="sub" font-size="10" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan></text>
+
+  <!-- H2 -> ... -->
+  <path d="M408 146 H430" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="3 3"/>
+  <text x="454" y="151" text-anchor="middle" font-size="18" font-weight="700" fill="#78716c">…</text>
+  <path d="M478 146 H500" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="3 3"/>
+
+  <!-- H_{l-1} -> H_l -->
+  <path d="M546 146 H582" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#hyb-c-teal)"/>
+  <text x="564" y="135" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">≈<tspan baseline-shift="sub" font-size="10" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan></text>
+
+  <!-- Hybrid Boxes -->
+  <!-- H_0 (Fully PRG) -->
+  <rect x="36" y="116" width="96" height="60" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="2"/>
+  <text x="84" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="12">0</tspan></text>
+  <text x="84" y="165" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4338ca"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="super" font-size="8.5">ℓ</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="8.5">λ</tspan>)</text>
+
+  <!-- H_1 -->
+  <rect x="178" y="116" width="92" height="60" rx="10" fill="#ffffff" stroke="#a8a29e" stroke-width="1.6"/>
+  <text x="224" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="12">1</tspan></text>
+  <text x="224" y="165" text-anchor="middle" font-size="11" fill="#57534e">1 uniform bit</text>
+
+  <!-- H_2 -->
+  <rect x="316" y="116" width="92" height="60" rx="10" fill="#ffffff" stroke="#a8a29e" stroke-width="1.6"/>
+  <text x="362" y="146" text-anchor="middle" font-size="18" font-weight="700" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="12">2</tspan></text>
+  <text x="362" y="165" text-anchor="middle" font-size="11" fill="#57534e">2 uniform bits</text>
+
+  <!-- H_{l-1} -->
+  <rect x="498" y="116" width="52" height="60" rx="10" fill="#ffffff" stroke="#a8a29e" stroke-width="1.6"/>
+  <text x="524" y="151" text-anchor="middle" font-size="16" font-weight="700" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="10.5">ℓ−1</tspan></text>
+
+  <!-- H_l (Fully Random) -->
+  <rect x="588" y="116" width="96" height="60" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="2"/>
+  <text x="636" y="144" text-anchor="middle" font-size="18" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="12">ℓ</tspan></text>
+  <text x="636" y="165" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f6f66"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="8.5">λ+ℓ</tspan></text>
+
+  <!-- Endpoint Labels -->
+  <text x="84" y="198" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Fully PRG</text>
+  <text x="636" y="198" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">Fully random</text>
+
+  <!-- Bottom Bracket: Small, controlled 1-step changes -->
+  <path d="M84 214 V228 H636 V214" fill="none" stroke="#a8a29e" stroke-width="1.6"/>
+  <path d="M360 228 V238" fill="none" stroke="#a8a29e" stroke-width="1.6"/>
+  <rect x="164" y="238" width="392" height="30" rx="15" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.2"/>
+  <text x="360" y="258" text-anchor="middle" font-size="13" font-weight="600" fill="#1f1d1a">Small, controlled steps: each <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> → <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="9.5">+1</tspan> swaps one call to <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan></text>
+</svg>
