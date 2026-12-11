@@ -201,5 +201,5 @@ A **3R regenerator** performs reamplification, reshaping, and **retiming**: it r
 - [NI02 — Optical Networks](<../Assets/SLIDES/SECOND MODULE/NI02 - optical networks.pdf>), slides 15–27 (PDF pages 16–28).
 - [Professor's whiteboard sketches](<../Assets/SLIDES/SECOND MODULE/NI_L3-2026-11-09.pdf>), pages 1–5.
 - [Professor's study notebook](<../Assets/SLIDES/SECOND MODULE/NI_Notebook.pdf>), §§2.6.1–2.6.3 and §2.7, printed pages 25–38.
-- [Lesson 10 transcript](<../Assets/TRANSCRIPTION NETWORK/network lesson 10 transcripted.md>), opening recap through 3R regeneration.
+- [Lesson 10 transcript](<../Assets/TRANSCRIPTION NETWORK/network lesson 10 (qwen3).md>), opening recap through 3R regeneration.
 - Student rough draft: [[NET LESSON 10]].
