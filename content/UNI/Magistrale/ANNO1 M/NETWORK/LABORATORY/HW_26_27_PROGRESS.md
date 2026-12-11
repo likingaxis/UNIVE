@@ -16,8 +16,8 @@
 ## Avanzamento per Fasi
 
 - [x] **Fase 0** — Lettura traccia, tabella IP/CD e verifica ambiente VM via SSH
-- [ ] **Fase 1** — Topologia `lab.conf`, cartelle, IP statici e DHCP (Punti 1–2, `+1.5 pt`) *(in corso: `lab.conf` e cartelle pronti)*
-- [ ] **Fase 2** — OSPF area `0.0.0.0` su `r1`–`r8` + `blackhole` RFC1918 su `r2, r3, r5, r6` (Punto 3, `+1 pt`)
+- [x] **Fase 1** — Topologia `lab.conf`, cartelle, IP statici e DHCP (Punti 1–2, `+1.5 pt`)
+- [ ] **Fase 2** — OSPF area `0.0.0.0` su `r1`–`r8` + `blackhole` RFC1918 su `r2, r3, r5, r6` (Punto 3, `+1 pt`) *(in corso)*
 - [ ] **Fase 3** — NAT/FW su `r1, r4, r8` + regole supernet e TCP `8080` su `r7` (Punti 4–7, `+2.5 pt`)
 - [ ] **Fase 4** — CA/PKI, OpenVPN (`s1`, `pc1`, `pc2`, `r4`), DNAT `r8`, SNAT `tun0` su `r4`, `capture_debug.pcap` e SNAT `eth0` su `s1` (Punti 8–11, `+8 pt`)
 - [ ] **Fase 5** — SSH `ubuntu@s2` (solo pubkey da `ws2`), `nc -l -s 100.0.1.1 -p 8080` su `r7`, tunnel `-NL` + `commands.txt` + `capture_1.pcap`, `ip link` down `r6-r7` + `capture_2.pcap` (Punti 12–14, `+3 pt`)
@@ -77,3 +77,4 @@
 
 ## Log Verifiche
 - **2026-12-11 — Fase 0:** connessione SSH alla VM verificata (`kathara 3.8.0`, immagine `pietrospadaccino/networkinfrastructures:latest`, Quagga, OpenVPN `2.4.7`, Easy-RSA v3, `ip_forward=1`).
+- **2026-12-11 — Fase 1 (Punti 1–2):** completati `lab.conf` (16 nodi, 14 CD `A`–`N`), `shared.startup`, `interfaces` per tutti i nodi e DHCP su `r1`/`r4` (`INTERFACESv4="eth0"`). Verificato live con `kathara lstart --noterminals`: tutti gli IP statici corretti, lease DHCP + default gateway `192.168.1.1` ricevuti su `pc1` (`.51`), `pc2` (`.50`), `ws1` (`.50`), `ws2` (`.51`), default gateway presenti su `s1`–`s4`, 18/18 ping diretti OK su tutti i 14 collision domain.
