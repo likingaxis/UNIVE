@@ -87,7 +87,8 @@
 | **L12** | 2026-11-23 | [network lesson 12 transcripted.md](<Assets/TRANSCRIPTION NETWORK/network lesson 12 transcripted.md>) | `NI_L5-2026-11-23.pdf` | `NI02` (p. 41), `NI03` (1–14) | [NET LEZIONE 12.md](<SECOND MODULE/NET LEZIONE 12.md>) |
 | **L13** | 2026-11-27 | [network lesson 13 (qwen3).md](<Assets/TRANSCRIPTION NETWORK/network lesson 13 (qwen3).md>) *(from Drive Mod 2, Parts 1–2)* | `NI_L6-2026-11-27.pdf` | `NI03` (15–44) | *(pending integration)* |
 | **L14** | 2026-12-04 | *(audio missing — online lecture not recorded)* | `NI_L7-2026-12-04.pdf` | `NI03` / `NI04` | *(pending)* |
-| **L15+** | 2026-12-11+ | *(pending recordings)* | *(pending)* | `NI04` | *(pending)* |
+| **L15** | 2026-12-11 | [network lesson 15 (qwen3).md](<Assets/TRANSCRIPTION NETWORK/network lesson 15 (qwen3).md>) *(Parts 1–3 merged, BGP & TE)* | *(pending if any)* | `NI04` | *(pending)* |
+| **L16+** | 2026-12-14+ | *(pending recordings — Dec 14 NAMEX seminar / final lecture)* | *(pending)* | `NI04` | *(pending)* |
 
 ### Legacy / Edited Theory Transcripts (`Assets/TRANSCRIPTION NETWORK/`)
 Kept on disk because existing note/memory links point to them; prefer the **`(qwen3).md`** files above for full verbatim coverage:
