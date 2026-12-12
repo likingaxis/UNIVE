@@ -40,17 +40,18 @@ Le prove esplicitamente omesse dal professore: enunciato, ipotesi e intuizione, 
 | Totale | 4 | M3 da chiudere se possibile |
 
 ### 14–21 dicembre: lezioni ancora in corso
-| Data | Crypto h | Obiettivo / esercizio |
-|---|---:|---|
-| Lun 14 | 1 | Recall M3 e carry-over |
-| Mar 15 | 5 | M4 PRG, stretch, hybrid, E04 |
-| Mer 16 | 3 | M4 hard-core, OWP→PRG, PRG-OTP; prova autonoma |
-| Gio 17 | 5 | M5 PRF, CPA e PRF-OTP; E06 (selezione) |
-| Ven 18 | 3 | M6 GGM, prova e E08 se verificato |
-| Sab 19 | 4 | M7 PRP/Feistel/CTR, E09 |
-| Dom 20 | 2 | Diagnosi M1–M2: E01 (perfect secrecy) ed E02 (MAC/LHL), proof skeletons e correzione; resto del giorno libero |
-| Lun 21 | 1 | Checkpoint M3–M7, controllo ultime lezioni |
-| Totale | 24 | Fondazioni e parte principale SKE + recupero M1–M2 |
+| Data   | Crypto h | Obiettivo / esercizio                                                                                         |
+| ------ | -------: | ------------------------------------------------------------------------------------------------------------- |
+| Lun 14 |        1 | Recall M3 e carry-over                                                                                        |
+| Mar 15 |        5 | M4 PRG, stretch, hybrid, E04                                                                                  |
+| Mer 16 |        3 | M4 hard-core, OWP→PRG, PRG-OTP; prova autonoma                                                                |
+| Gio 17 |        5 | M5 PRF, CPA e PRF-OTP; E06 (selezione)                                                                        |
+| Ven 18 |        3 | M6 GGM, prova e E08 se verificato                                                                             |
+| Sab 19 |        4 | M7 PRP/Feistel/CTR, E09                                                                                       |
+| Dom 20 |        2 | Diagnosi M1–M2: E01 (perfect secrecy) ed E02 (MAC/LHL), proof skeletons e correzione; resto del giorno libero |
+| Lun 21 |        1 | Checkpoint M3–M7, controllo ultime lezioni                                                                    |
+| Totale |       24 | Fondazioni e parte principale SKE + recupero M1–M2                                                            |
+
 
 ### 22 dicembre–4 gennaio: studio prevalente, Network distribuito
 | Data | Crypto h | Network h | Obiettivo / esercizio |

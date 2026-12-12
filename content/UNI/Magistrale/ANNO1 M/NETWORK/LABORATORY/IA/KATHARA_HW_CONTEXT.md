@@ -70,7 +70,7 @@ nome_homework/
 
 - **Regole di base:** nomi dei container sempre **minuscoli**; file di testo salvati con fine riga **LF** (non CRLF); una riga `pc1[0]=A` collega `eth0` di `pc1` al collision domain `A`. Più nodi nella stessa LAN devono condividere la **stessa lettera** di collision domain (es. `pc2[0]=L`, `s2[0]=L`, `r9[1]=L`).
 - **Comandi sull'host (dalla root del lab):**
-  - `kathara lstart --no-terminals` (preferito con 10–16 nodi) oppure `kathara lstart`
+  - `kathara lstart --noterminals` (preferito con 10–16 nodi) oppure `kathara lstart`
   - `kathara connect <nodo>` (apre una shell nel container; ripetibile per aprire una seconda shell sullo stesso nodo)
   - `kathara list` / `kathara linfo`
   - `kathara lclean` (**attenzione:** prima di fare `lclean`, assicurarsi di aver salvato nelle cartelle host eventuali chiavi, certificati o configurazioni create dentro i container; `shared/` e le cartelle host vengono conservati).
@@ -437,13 +437,13 @@ tcpdump -nn -r /shared/capture_1.pcap
 Seguire questo ordine a fasi dipendenti evita di fare debug al buio:
 
 1. **Fase 0 — Analisi e tabella completa:** leggere tutta la traccia (inclusi punteggi e vincoli negativi sugli `.startup`). Scrivere la tabella completa di nodi, interfacce (`eth0`, `eth1`, ...), collision domain, subnet, IP, gateway, aree OSPF/AS e servizi.
-2. **Fase 1 — Topologia, IP e DHCP:** creare `lab.conf`, cartelle dei nodi, `shared/`, `/etc/network/interfaces`, `shared.startup` (o `.startup` minimi) e `dhcpd.conf`. Avviare con `kathara lstart --no-terminals` e verificare `ip -br addr` e i ping sui link diretti.
+2. **Fase 1 — Topologia, IP e DHCP:** creare `lab.conf`, cartelle dei nodi, `shared/`, `/etc/network/interfaces`, `shared.startup` (o `.startup` minimi) e `dhcpd.conf`. Avviare con `kathara lstart --noterminals` e verificare `ip -br addr` e i ping sui link diretti.
 3. **Fase 2 — Routing (statico / OSPF / BGP):** configurare il routing senza aver ancora applicato firewall restrittivi. Verificare adiacenze (`show ip ospf neighbor` / `show ip bgp summary`) e che ogni router pinghi **tutte** le interfacce non-private richieste.
 4. **Fase 3 — NAT e Firewall di bordo:** aggiungere `MASQUERADE` su tutti gli uplink WAN e blocco `NEW` verso le LAN private. Testare sia uscita dalla LAN (deve funzionare) sia ingresso verso la LAN (deve fallire).
 5. **Fase 4 — SSH & Pubkey Auth:** configurare utenti, `sshd_config` e chiavi persistenti. Testare accesso senza password e rifiuto password.
 6. **Fase 5 — PKI, OpenVPN, DNAT e catture pre-blocco:** creare la CA con CN/passphrase richiesti, generare i certificati, distribuire i file nelle cartelle host, preparare `server.conf`, `client.conf`, `ccd/`, `/dev/net/tun` e DNAT+`FORWARD`. Avviare manualmente OpenVPN, verificare `tun0`, `client-to-client` e `push "route"`, quindi registrare le **catture pre-blocco** (`capture_1.pcap`, eventuale `capture_2.pcap`).
 7. **Fase 6 — Router censore, Bypass SSH e cattura finale:** aggiungere il blocco "solo SSH" sul router censore, fermare i vecchi client VPN, verificare che la VPN diretta fallisca e che SSH verso il bastion funzioni. Avviare `ssh -NL ...` su `pc1`, aggiornare `remote` in `pc1/root/client.conf`, riconnettere OpenVPN, registrare l'ultima cattura (`capture_3.pcap`) e scrivere il comando esatto in `commands.txt`.
-8. **Fase 7 — Clean boot e checklist di consegna:** verificare che tutte le modifiche fatte live siano state copiate nei file sul PC host, eseguire `kathara lclean` seguito da `kathara lstart --no-terminals` e ripetere i test essenziali **senza sovrascrivere i `.pcap` già validi**.
+8. **Fase 7 — Clean boot e checklist di consegna:** verificare che tutte le modifiche fatte live siano state copiate nei file sul PC host, eseguire `kathara lclean` seguito da `kathara lstart --noterminals` e ripetere i test essenziali **senza sovrascrivere i `.pcap` già validi**.
 
 ---
 
