@@ -20,7 +20,7 @@ Use the course, requested objective and latest evidenced stopping point. The fol
 | --- | --- |
 | Distributed Systems | [Course memory](MEMORIES/DISTRIBUTED_SYSTEMS.md), the relevant lecture or homework and the latest attempt. |
 | Cryptography | [Course memory](MEMORIES/CRYPTOGRAPHY.md), [charter](../CRYPTOGRAPHY/Assets/Cryptography_Study_Method_Charter.md), [exam roadmap](../CRYPTOGRAPHY/Assets/Cryptography_Exam_Roadmap_Nov2026_Jan2027.md), and the relevant [L1–L13 compendium](../CRYPTOGRAPHY/crittografia_L1_L13.md) section or a later current-year lecture. |
-| Network Module 2 | [Course memory](MEMORIES/NETWORK.md), [charter](../NETWORK/Assets/Network_Infrastructures_Module2_Study_Method_Charter.md), [roadmap](../NETWORK/Assets/Network_Infrastructures_Module2_Study_Roadmap.md), [compendium](<../NETWORK/SECOND MODULE/NET UNICO MODULE 2.md>) and the latest excerpt of [NET UNICO](<../NETWORK/NET UNICO.md>) or handoff. |
+| Network Module 2 | [Course memory](MEMORIES/NETWORK.md), [charter](../NETWORK/Assets/Network_Infrastructures_Module2_Study_Method_Charter.md), [roadmap](../NETWORK/Assets/Network_Infrastructures_Module2_Study_Roadmap.md), [current Network materials](<../NETWORK/NET INDICE.md>) and the latest excerpt of [NET UNICO](<../NETWORK/NET UNICO.md>) or handoff. |
 | Network Module 1, Kathara or lab theory | [Course memory](MEMORIES/NETWORK.md) and the specific lecture, task or assessment instructions. |
 
 Use [the global plan](STUDY_PLAN.md) and [current state](STUDY_STATE.md) for cross-course coordination. Course charters govern their domains. Roadmaps determine planned sequence, scope and practice. Use a brief diagnostic when progress is uncertain.

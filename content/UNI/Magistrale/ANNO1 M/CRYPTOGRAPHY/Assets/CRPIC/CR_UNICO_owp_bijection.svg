@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 350" role="img" aria-labelledby="owp-bij-title owp-bij-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="owp-bij-title">Injective, Surjective, and Bijective Functions (One-Way Permutations)</title>
+  <desc id="owp-bij-desc">Three-panel comparison: Injective (one-to-one, some codomain elements uncovered), Surjective (onto, some codomain elements hit by multiple inputs), and Bijective (one-to-one and onto, as in a one-way permutation OWP). Because every output has exactly one preimage, a bijection preserves uniformity: f(U_lambda) is identically distributed to U_lambda.</desc>
+  <defs>
+    <marker id="ob-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="ob-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+    <marker id="ob-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="738" height="348" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- PANEL 1: INJECTIVE -->
+  <rect x="18" y="18" width="222" height="314" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="129" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#312e81">Injective</text>
+  <text x="129" y="62" text-anchor="middle" font-size="12" fill="#57534e">(one-to-one)</text>
+
+  <!-- Ovals A & B -->
+  <ellipse cx="66" cy="166" rx="34" ry="86" fill="#eef0fb" fill-opacity="0.45" stroke="#c7d2fe" stroke-width="1.5"/>
+  <ellipse cx="192" cy="166" rx="34" ry="86" fill="#eef0fb" fill-opacity="0.45" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="66" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#57534e" font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</text>
+  <text x="192" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#57534e" font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</text>
+
+  <!-- Points A: a,b,c,d -->
+  <text x="53" y="119" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">a</text>
+  <circle cx="67" cy="115" r="4" fill="#312e81"/>
+  <text x="53" y="153" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">b</text>
+  <circle cx="67" cy="149" r="4" fill="#312e81"/>
+  <text x="53" y="187" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">c</text>
+  <circle cx="67" cy="183" r="4" fill="#312e81"/>
+  <text x="53" y="221" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">d</text>
+  <circle cx="67" cy="217" r="4" fill="#312e81"/>
+
+  <!-- Points B: 1..5 -->
+  <circle cx="187" cy="108" r="4" fill="#312e81"/>
+  <text x="199" y="112" font-size="13" font-weight="600" fill="#1f1d1a">1</text>
+  <circle cx="187" cy="137" r="4" fill="#312e81"/>
+  <text x="199" y="141" font-size="13" font-weight="600" fill="#1f1d1a">2</text>
+  <circle cx="187" cy="166" r="4" fill="#a8a29e"/>
+  <text x="199" y="170" font-size="13" font-weight="600" fill="#a8a29e">3</text>
+  <circle cx="187" cy="195" r="4" fill="#312e81"/>
+  <text x="199" y="199" font-size="13" font-weight="600" fill="#1f1d1a">4</text>
+  <circle cx="187" cy="224" r="4" fill="#312e81"/>
+  <text x="199" y="228" font-size="13" font-weight="600" fill="#1f1d1a">5</text>
+
+  <!-- Injective arrows -->
+  <line x1="72" y1="117" x2="180" y2="191" stroke="#4338ca" stroke-width="1.7" marker-end="url(#ob-indigo)"/>
+  <line x1="72" y1="147" x2="180" y2="111" stroke="#4338ca" stroke-width="1.7" marker-end="url(#ob-indigo)"/>
+  <line x1="72" y1="181" x2="180" y2="140" stroke="#4338ca" stroke-width="1.7" marker-end="url(#ob-indigo)"/>
+  <line x1="72" y1="217" x2="180" y2="223" stroke="#4338ca" stroke-width="1.7" marker-end="url(#ob-indigo)"/>
+
+  <text x="129" y="302" text-anchor="middle" font-size="11.5" fill="#57534e">Some outputs uncovered (e.g. 3)</text>
+  <text x="129" y="319" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78716c">Not uniform over <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan></text>
+
+  <!-- PANEL 2: SURJECTIVE -->
+  <rect x="256" y="18" width="222" height="314" rx="12" fill="#ffffff" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="367" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#9f1239">Surjective</text>
+  <text x="367" y="62" text-anchor="middle" font-size="12" fill="#57534e">(onto)</text>
+
+  <!-- Ovals A & B -->
+  <ellipse cx="304" cy="166" rx="34" ry="86" fill="#fbecee" fill-opacity="0.45" stroke="#fecdd3" stroke-width="1.5"/>
+  <ellipse cx="430" cy="166" rx="34" ry="86" fill="#fbecee" fill-opacity="0.45" stroke="#fecdd3" stroke-width="1.5"/>
+  <text x="304" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#57534e" font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</text>
+  <text x="430" y="272" text-anchor="middle" font-size="13" font-weight="700" fill="#57534e" font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</text>
+
+  <!-- Points A -->
+  <text x="291" y="119" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">a</text>
+  <circle cx="305" cy="115" r="4" fill="#9f1239"/>
+  <text x="291" y="153" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">b</text>
+  <circle cx="305" cy="149" r="4" fill="#9f1239"/>
+  <text x="291" y="187" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">c</text>
+  <circle cx="305" cy="183" r="4" fill="#9f1239"/>
+  <text x="291" y="221" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">d</text>
+  <circle cx="305" cy="217" r="4" fill="#9f1239"/>
+
+  <!-- Points B: 1,2,3 -->
+  <circle cx="425" cy="132" r="4" fill="#9f1239"/>
+  <text x="437" y="136" font-size="13" font-weight="600" fill="#1f1d1a">1</text>
+  <circle cx="425" cy="166" r="4" fill="#9f1239"/>
+  <text x="437" y="170" font-size="13" font-weight="600" fill="#1f1d1a">2</text>
+  <circle cx="425" cy="200" r="4" fill="#9f1239"/>
+  <text x="437" y="204" font-size="13" font-weight="600" fill="#1f1d1a">3</text>
+
+  <!-- Surjective arrows -->
+  <line x1="310" y1="116" x2="418" y2="131" stroke="#e05a6d" stroke-width="1.7" marker-end="url(#ob-rose)"/>
+  <line x1="310" y1="150" x2="418" y2="165" stroke="#e05a6d" stroke-width="1.7" marker-end="url(#ob-rose)"/>
+  <line x1="310" y1="181" x2="418" y2="136" stroke="#e05a6d" stroke-width="1.7" marker-end="url(#ob-rose)"/>
+  <line x1="310" y1="216" x2="418" y2="201" stroke="#e05a6d" stroke-width="1.7" marker-end="url(#ob-rose)"/>
+
+  <text x="367" y="302" text-anchor="middle" font-size="11.5" fill="#57534e">Collisions skew weights (a, c → 1)</text>
+  <text x="367" y="319" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78716c">Not uniform over <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan></text>
+
+  <!-- PANEL 3: BIJECTIVE (OWP) -->
+  <rect x="494" y="18" width="228" height="314" rx="12" fill="#e6f4f1" fill-opacity="0.35" stroke="#2a9d8f" stroke-width="2.2"/>
+  <text x="608" y="44" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Bijective  (OWP)</text>
+  <text x="608" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#1f6f66">(one-to-one and onto)</text>
+
+  <!-- Ovals {0,1}^λ -> {0,1}^λ -->
+  <ellipse cx="545" cy="166" rx="34" ry="86" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.6"/>
+  <ellipse cx="671" cy="166" rx="34" ry="86" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="545" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">{0, 1}<tspan baseline-shift="super" font-size="9">λ</tspan></text>
+  <text x="671" y="272" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">{0, 1}<tspan baseline-shift="super" font-size="9">λ</tspan></text>
+
+  <!-- Points A -->
+  <text x="532" y="119" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">a</text>
+  <circle cx="546" cy="115" r="4" fill="#115e59"/>
+  <text x="532" y="153" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">b</text>
+  <circle cx="546" cy="149" r="4" fill="#115e59"/>
+  <text x="532" y="187" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">c</text>
+  <circle cx="546" cy="183" r="4" fill="#115e59"/>
+  <text x="532" y="221" text-anchor="end" font-size="13" font-weight="600" fill="#1f1d1a">d</text>
+  <circle cx="546" cy="217" r="4" fill="#115e59"/>
+
+  <!-- Points B: 1..4 -->
+  <circle cx="666" cy="115" r="4" fill="#115e59"/>
+  <text x="678" y="119" font-size="13" font-weight="600" fill="#1f1d1a">1</text>
+  <circle cx="666" cy="149" r="4" fill="#115e59"/>
+  <text x="678" y="153" font-size="13" font-weight="600" fill="#1f1d1a">2</text>
+  <circle cx="666" cy="183" r="4" fill="#115e59"/>
+  <text x="678" y="187" font-size="13" font-weight="600" fill="#1f1d1a">3</text>
+  <circle cx="666" cy="217" r="4" fill="#115e59"/>
+  <text x="678" y="221" font-size="13" font-weight="600" fill="#1f1d1a">4</text>
+
+  <!-- Bijective arrows -->
+  <line x1="551" y1="118" x2="659" y2="179" stroke="#2a9d8f" stroke-width="1.9" marker-end="url(#ob-teal)"/>
+  <line x1="551" y1="152" x2="659" y2="213" stroke="#2a9d8f" stroke-width="1.9" marker-end="url(#ob-teal)"/>
+  <line x1="551" y1="180" x2="659" y2="119" stroke="#2a9d8f" stroke-width="1.9" marker-end="url(#ob-teal)"/>
+  <line x1="551" y1="214" x2="659" y2="153" stroke="#2a9d8f" stroke-width="1.9" marker-end="url(#ob-teal)"/>
+
+  <rect x="512" y="286" width="192" height="38" rx="8" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.4"/>
+  <text x="608" y="302" text-anchor="middle" font-size="11.5" font-weight="700" fill="#115e59">Unique preimage for each output</text>
+  <text x="608" y="318" text-anchor="middle" font-size="12" font-weight="700" fill="#1f6f66"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">λ</tspan>) ≡ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">λ</tspan></text>
+</svg>

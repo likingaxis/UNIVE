@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 415" role="img" aria-labelledby="hcp-g-title hcp-g-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="hcp-g-title">Hard-Core Predicate Prediction Game</title>
+  <desc id="hcp-g-desc">A uniform input x from U_lambda is fed to both f and h. The image y = f(x) is given to a PPT adversary A, which tries to predict b prime. A wins if b prime equals the actual hidden bit b = h(x). A predicate h is hard-core for f if Pr[A(f(x)) = h(x)] is at most 1/2 plus negl(lambda).</desc>
+  <defs>
+    <marker id="hg-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="hg-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+    <marker id="hg-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="638" height="413" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top: Uniform Input x -->
+  <rect x="210" y="20" width="220" height="46" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="320" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">Sample  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="11">λ</tspan></text>
+
+  <!-- Split Connectors -->
+  <path d="M320 66 V90 H164 V112" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#hg-indigo)"/>
+  <path d="M320 90 H476 V112" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#hg-teal)"/>
+
+  <!-- Left: Function f -->
+  <rect x="96" y="118" width="136" height="52" rx="10" fill="#4338ca" stroke="#312e81" stroke-width="1.5"/>
+  <text x="164" y="151" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</text>
+
+  <!-- Right: Predicate h -->
+  <rect x="408" y="118" width="136" height="52" rx="10" fill="#2a9d8f" stroke="#115e59" stroke-width="1.5"/>
+  <text x="476" y="151" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</text>
+
+  <!-- Downward Arrows -->
+  <path d="M164 170 V198" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#hg-indigo)"/>
+  <path d="M476 170 V198" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#hg-teal)"/>
+
+  <!-- Intermediate Values -->
+  <rect x="76" y="204" width="176" height="44" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="164" y="232" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)</text>
+
+  <rect x="388" y="204" width="176" height="44" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.5"/>
+  <text x="476" y="232" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>) ∈ {0, 1}</text>
+
+  <!-- Downward Arrows to Bottom Row -->
+  <path d="M164 248 V278" fill="none" stroke="#57534e" stroke-width="2" marker-end="url(#hg-slate)"/>
+  <path d="M476 248 V278" fill="none" stroke="#2a9d8f" stroke-width="2" marker-end="url(#hg-teal)"/>
+
+  <!-- Comparison Dashed Connector -->
+  <path d="M254 314 H386" fill="none" stroke="#e05a6d" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <rect x="288" y="298" width="64" height="30" rx="15" fill="#fbecee" stroke="#e05a6d" stroke-width="1.4"/>
+  <text x="320" y="318" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">= ?</text>
+
+  <!-- Bottom Left: PPT Adversary A -->
+  <rect x="64" y="284" width="190" height="60" rx="10" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="159" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#9f1239">PPT Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan></text>
+  <text x="159" y="331" text-anchor="middle" font-size="13" fill="#7f1d1d">Predicts <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>)</text>
+
+  <!-- Bottom Right: Actual Bit b -->
+  <rect x="386" y="284" width="190" height="60" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="481" y="310" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Actual hidden bit</text>
+  <text x="481" y="331" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f66"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)</text>
+
+  <!-- Footer Bound Pill -->
+  <rect x="115" y="362" width="410" height="34" rx="17" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.3"/>
+  <text x="320" y="384" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92600a">Hard-core iff  Pr[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">h</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)] ≤ 1/2 + negl(λ)</text>
+</svg>

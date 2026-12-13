@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="owf-leak-title owf-leak-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="owf-leak-title">A One-Way Function Can Still Leak Individual Input Bits</title>
+  <desc id="owf-leak-desc">Diagram of f(b || x) = b || g(x), where g is a one-way function. The first bit b passes through unchanged and is leaked with probability 1, while x passes through g so recovering the full preimage remains hard.</desc>
+  <defs>
+    <marker id="ol-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+    <marker id="ol-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="598" height="338" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top Label -->
+  <text x="300" y="34" text-anchor="middle" font-size="14.5" font-weight="700" fill="#57534e">Original input:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> ∥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan></text>
+
+  <!-- Input Blocks -->
+  <rect x="76" y="48" width="90" height="48" rx="9" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="121" y="79" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</text>
+
+  <rect x="178" y="48" width="346" height="48" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="351" y="79" text-anchor="middle" font-size="18" font-weight="700" fill="#312e81" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</text>
+
+  <!-- Arrows Down -->
+  <!-- b unchanged -->
+  <path d="M121 96 V226" fill="none" stroke="#e05a6d" stroke-width="2.2" marker-end="url(#ol-rose)"/>
+  <rect x="54" y="148" width="134" height="28" rx="14" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="121" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">Copied unchanged</text>
+
+  <!-- x -> g -> g(x) -->
+  <path d="M351 96 V132" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#ol-indigo)"/>
+  <rect x="276" y="138" width="150" height="52" rx="10" fill="#4338ca" stroke="#312e81" stroke-width="1.6"/>
+  <text x="351" y="170" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">g</text>
+  <path d="M351 190 V226" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#ol-indigo)"/>
+
+  <!-- Output Blocks -->
+  <rect x="76" y="232" width="90" height="48" rx="9" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="121" y="263" text-anchor="middle" font-size="18" font-weight="700" fill="#9f1239" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</text>
+
+  <rect x="178" y="232" width="346" height="48" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="351" y="263" text-anchor="middle" font-size="18" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">g</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)</text>
+
+  <!-- Bottom Labels -->
+  <text x="121" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">Leaked bit (Pr = 1)</text>
+  <text x="351" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Hard to invert (OWF)</text>
+</svg>

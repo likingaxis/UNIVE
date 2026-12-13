@@ -1274,3 +1274,230 @@ Finally, we check that $\mathcal{B}$ breaks the security of $G$:
 Thus $\mathcal{B}$ is a PPT adversary that distinguishes $G(U_\lambda)$ from $U_{\lambda+1}$ with non-negligible advantage, contradicting our hypothesis that $G$ is a secure PRG (which requires every PPT adversary's advantage against $G$ to be negligible).
 Therefore, $G^\ell$ is a secure PRG:
 $$\boxed{G^\ell(U_\lambda) \approx_c U_{\lambda+\ell(\lambda)}} \qquad \blacksquare$$
+
+### Hard-Core Predicates
+Hard-core predicates solve a fundamental limitation of one-way functions.
+A one-way function $f$ is easy to evaluate yet computationally hard to invert completely (finding a full valid preimage); however, one-wayness does **not** prevent an adversary from recovering individual bits of the preimage.
+
+> [!example]- A one-way function that leaks its first input bit
+> Suppose $g$ is a secure one-way function, and construct:
+> $$f(b \parallel x) = b \parallel g(x)$$
+>
+> ![[CR_UNICO_owf_bit_leak.svg|540]]
+>
+> The function $f$ is still one-way because recovering the entire preimage $(b, x)$ requires inverting $g(x)$; nevertheless, an adversary can read the first input bit $b$ directly from $f(b \parallel x)$ with probability $1$.
+
+To capture a single bit of $x$ that remains hidden even given $f(x)$, we consider a deterministic polynomial-time **predicate** (a function returning a single bit):
+$$h : \{0,1\}^{\lambda} \longrightarrow \{0,1\}$$
+Formally, let $f$ be an efficiently computable function and let $h : \{0,1\}^\lambda \to \{0,1\}$ be a deterministic polynomial-time predicate.
+We say that $h$ is a **hard-core predicate for $f$** if, for every PPT adversary $\mathcal{A}$, there exists a negligible function $\varepsilon(\lambda) = \operatorname{negl}(\lambda)$ such that, for all sufficiently large $\lambda$:
+$$\boxed{\Pr_{x \gets U_\lambda}\big[\mathcal A(f(x)) = h(x)\big] \le \frac{1}{2} + \varepsilon(\lambda)}$$
+The baseline $\frac{1}{2}$ appears because any trivial adversary can guess a uniformly random bit and already succeed with probability $50\%$; the definition requires that no PPT adversary can beat this $\frac{1}{2}$ baseline by more than a negligible margin.
+
+![[CR_UNICO_hardcore_game.svg|580]]
+
+> [!info]- Equivalence: prediction $\iff$ distinguishing
+> Unpredictability of $h(x)$ given $f(x)$ is equivalent to computational indistinguishability of $(f(x), h(x))$ from $(f(x), u)$ (where $u \gets U_1$ is independent of $x$):
+> - **Prediction $\implies$ Distinguishing:** given a PPT predictor $\mathcal{A}$ that guesses $h(x)$ from $f(x)$ with probability $\frac{1}{2} + \varepsilon(\lambda)$, build a distinguisher $\mathcal{D}(y, b)$ that runs $\mathcal{A}(y)$ and outputs $1$ if and only if $\mathcal{A}(y) = b$. On $(f(x), h(x))$ it outputs $1$ with probability $\frac{1}{2} + \varepsilon(\lambda)$, whereas on $(f(x), u)$ it outputs $1$ with probability $\frac{1}{2}$, achieving advantage $\varepsilon(\lambda)$.
+> - **Distinguishing $\implies$ Prediction:** given a PPT distinguisher $\mathcal{D}$ with advantage $\varepsilon(\lambda)$ (say $\Pr[\mathcal{D}(f(x), h(x)) = 1] - \Pr[\mathcal{D}(f(x), u) = 1] = \varepsilon(\lambda)$), build a predictor $\mathcal{A}(y)$ that samples $b \gets \{0,1\}$, queries $\mathcal{D}(y, b)$, and outputs $b$ if $\mathcal{D}(y, b) = 1$ or $1 - b$ if $\mathcal{D}(y, b) = 0$. This predicts $h(x)$ with probability $\frac{1}{2} + \frac{\varepsilon(\lambda)}{2}$.
+
+In distributional form, the hard-core property states that for $x \gets U_\lambda$ and an independent uniform bit $u \gets U_1$:
+$$\boxed{(f(x), h(x)) \approx_c (f(x), u)}$$
+
+> [!attention] Inversion probability vs. prediction probability
+> A one-way function bounds the adversary's **inversion probability** by $\operatorname{negl}(\lambda)$, whereas a hard-core predicate bounds the adversary's **prediction probability** by $\frac{1}{2} + \operatorname{negl}(\lambda)$.
+
+> [!example] Having a hard-core predicate does not imply that $f$ is one-way
+> Consider the function $f(x_1 \parallel \dots \parallel x_{\lambda-1} \parallel x_\lambda) = x_1 \parallel \dots \parallel x_{\lambda-1}$ that outputs the first $\lambda - 1$ bits of $x$ and drops the last bit, together with the predicate $h(x) = x_\lambda$:
+>
+> ![[CR_UNICO_hardcore_not_owf.svg|560]]
+>
+> - **$f$ is not a OWF:** given $y = f(x)$, an adversary simply appends $0$ (or $1$) to output $y \parallel 0$, which always satisfies $f(y \parallel 0) = y = f(x)$:
+> $$\Pr\big[f(\mathcal A(f(x))) = f(x)\big] = 1$$
+> - **$h$ is still hard-core for $f$:** because $f(x)$ completely discards $x_\lambda$, no adversary can do better than random guessing:
+> $$\Pr\big[\mathcal A(f(x)) = h(x)\big] = \frac{1}{2} \le \frac{1}{2} + \operatorname{negl}(\lambda)$$
+
+### Constructing a 1-Bit-Stretch PRG from a One-Way Permutation (OWP)
+In Theorem 5.2 (Stretch Amplification), we assumed that a secure $1$-bit-stretch PRG exists without constructing one explicitly.
+We can now build a concrete $1$-bit-stretch PRG by combining two ingredients:
+1. **A one-way permutation (OWP)** $f : \{0,1\}^\lambda \to \{0,1\}^\lambda$: a one-way function that is **bijective** (both injective and surjective), so every element of the codomain has exactly one preimage.
+Because $f$ is a bijection over $\{0,1\}^\lambda$, applying it to a uniform input preserves uniformity—the distributions are **identical**:
+$$\boxed{f(U_\lambda) \equiv U_\lambda}$$
+At the same time, $f$ retains the hardness-of-inversion property of a OWF.
+
+![[CR_UNICO_owp_bijection.svg|660]]
+
+2. **A hard-core predicate** $h : \{0,1\}^\lambda \to \{0,1\}$ for $f$.
+
+Combining these two components yields the $1$-bit-stretch generator:
+$$\boxed{G(s) = f(s) \parallel h(s)}$$
+
+![[CR_UNICO_owp_prg_construction.svg|600]]
+
+Keep in mind that $G(U_\lambda)$ is **not** identically distributed to $U_{\lambda+1}$ ($G(U_\lambda) \not\equiv U_{\lambda+1}$): it is only **computationally indistinguishable** from $U_{\lambda+1}$ ($G(U_\lambda) \approx_c U_{\lambda+1}$).
+
+#### Theorem 5.3: OWP + Hard-Core Predicate $\implies$ 1-Bit-Stretch PRG
+Let $f : \{0,1\}^\lambda \to \{0,1\}^\lambda$ be a one-way permutation and let $h : \{0,1\}^\lambda \to \{0,1\}$ be a hard-core predicate for $f$.
+Then the construction:
+$$G(s) = f(s) \parallel h(s)$$
+is a secure $1$-bit-stretch PRG ($G : \{0,1\}^\lambda \to \{0,1\}^{\lambda+1}$).
+
+**Proof.**
+We verify both defining properties of a secure PRG:
+1. **Efficiency and expansion:**
+Because both $f$ and $h$ are deterministic and computable in polynomial time, $G$ is also deterministic and computable in polynomial time.
+Moreover, for every seed $s \in \{0,1\}^\lambda$, $|f(s)| = \lambda$ and $|h(s)| = 1$, so:
+$$|G(s)| = \lambda + 1 > \lambda$$
+satisfying the expansion requirement $\ell(\lambda) = 1 > 0$.
+2. **Pseudorandomness ($G(U_\lambda) \approx_c U_{\lambda+1}$):**
+Let $s \gets U_\lambda$ and let $u \gets U_1$ be an independent uniform bit.
+- **Step 2a (Hard-core property):** since $h$ is hard-core for $f$, the distributional definition directly gives:
+$$(f(s), h(s)) \approx_c (f(s), u)$$
+where the left-hand side is $G(U_\lambda)$.
+- **Step 2b (Permutation property):** since $f$ is a bijection, $f(U_\lambda) \equiv U_\lambda$.
+Because $u \gets U_1$ is independent of $s$, it is also independent of $f(s)$, so:
+$$(f(s), u) \equiv (U_\lambda, U_1) \equiv U_{\lambda+1}$$
+
+Combining Steps 2a and 2b yields:
+$$\underbrace{(f(s), h(s))}_{G(U_\lambda)} \;\underbrace{\approx_c}_{\text{Hard-core property}}\; (f(s), u) \;\underbrace{\equiv}_{\text{Permutation property}}\; U_{\lambda+1}$$
+Therefore:
+$$\boxed{G(U_\lambda) \approx_c U_{\lambda+1}} \qquad \blacksquare$$
+
+> [!info] Roles of the two ingredients
+> The **one-way permutation** $f$ guarantees that the first $\lambda$ bits $f(s)$ are truly uniformly distributed ($f(U_\lambda) \equiv U_\lambda$), while the **hard-core predicate** $h$ guarantees that the extra bit $h(s)$ looks computationally uniform even given those first $\lambda$ bits.
+
+Theorem 5.3 tells us which kind of function we can use—a bijective one-way permutation $f$—to build a $1$-bit-stretch PRG; however, we have still only *assumed* the existence of a hard-core predicate $h$ for $f$ without constructing one explicitly, which leads directly to the next topic: how to concretely construct a hard-core predicate.
+
+#### A little addition for an exam purpose
+before starting with Goldreich-Levin i want to add this important exercise, because it represent a pattern that can be used in most of the exam, (maybe you can write it as a callout and not an header)
+
+Can we find an universal predicate h that is hard-core for every one-way function
+the answer is no because:
+Let f:{0,1}^lambda-> {0,1}^lambda
+be a OWF and h:{0,1}^lambda -> {0,1}
+be any deterministic polynomial-time predicate
+we can define\
+[ \boxed{f_{\mathrm{bad}}(x)=f(x)\parallel h(x)} \]
+
+we want to prove that f bad still remain a OWF and that h is not a hard-core predicate for f_bad
+
+we want to start from the easiest one
+
+We construct an adversary that simply returns the last bit of its input
+A(y||b)=b
+since f_bad(x)=f(x)||h(x) the probability that this adversary guess h(x) is obviously 1
+\[ \Pr[\mathcal A(f_{\mathrm{bad}}(x))=h(x)]=1. \]
+so h is not hard-core box
+
+then we have to prove that f_bad is still one-way
+
+we do a proof by contradiction
+we originally assume that fbad is one way, so we contradict and get that
+there exists a PPT adversary A that inverts f_bad with a non negligible probability epsilon(lambda)
+Pr[f_bad(A(fbad(x)))=fbad(x)=epsilon lambda
+
+we want an adversary B that is capable to invert f
+
+so we set up the evergreen construction
+Challenger c gives f(x)
+B sends the challenge to A
+A reply and B guess thanks to A and obtain a non negligible advantage
+
+transform this in a cool svg as always
+sequenceDiagram
+    participant C as Challenger
+    participant B as Reduction B
+    participant A as Inverter A
+    Note over C: Sample uniform x
+    C->>B: y = f(x)
+    Note over B: Guess a uniform bit b
+    B->>A: y ∥ b
+    A-->>B: x'
+    B-->>C: x'
+    Note over C: Success if f(x') = y
+
+B to be able to send the correct input to A should guess h(x) to concatenate it to f(x)
+
+so he tries to guess with a probability of Pr[b=h(x)]=1/2
+
+when is correct B sends to A f_bad(x)
+
+so we have also that A sucesfully inverts with a correct probability non negligible epsilon(lamda)
+so the both events are epsilon lambda/2
+if B do a correct guess of h(x) we have
+
+\[ \boxed{ \Pr[\mathcal B\text{ wins}] \geq\frac{\varepsilon(\lambda)}2 } \]
+but this create a contradiction A is a PPT B is a PPT
+we obtain a non negligible advantage because a positive constant doesnt change its non negligibility
+B is able to invert f but we said that f is a OWF -> contradiction
+Hence, \(f_{\mathrm{bad}}\) is a OWF. \(\square\)
+
+this gives to us an important exam technique, if we have missin information from B to A we can guess this bits adding 1/2^k
+
+#### The Goldreich-Levin Theorem
+so now we are on the theorem related to the fact that we dont already actually defined a real hard core predicate, so we dont have a universal one but we can create one related to a specific OWF
+
+Let f:{0,1}^lambda -> {0,1}^lambda be a OWF
+to define the hard core and the actual function used
+we introduce an additional indipendent random string r<- U_lamda
+\[ \boxed{g(x,r)=f(x)\parallel r} \]
+
+then we use a function
+\[ g:\{0,1\}^{2\lambda}\rightarrow\{0,1\}^{2\lambda} \]
+
+\[ \boxed{g(x,r)=f(x)\parallel r} \]
+
+
+(add that f is a OWF by definition but g we dont know)
+
+and a hard-core predicate for g with r
+\[ \boxed{h(x,r)=\langle x,r\rangle =\bigoplus_{i=1}^{\lambda}x_i r_i} \]
+
+make this as a clear svg
+flowchart TD
+    X["x — λ random bits"]
+    R["r — λ independent random bits"]
+    X --> F["One-way function f"]
+    X --> H["Binary inner product"]
+    R --> H
+    F --> G["g(x,r) = f(x) ∥ r"]
+    R --> G
+    H --> B["Hard-core bit h(x,r)"]
+
+i want to notify that this oplus xor is the dot product of the vectors and then you make the xor of them
+
+
+we prove only the property 1 the idea is the same as the previous proof, the only thing that change is that the probability that B wins is not depending by the random bit guessed, because r is chosen uniformly random and B always win by chosing it
+
+write the same things as before so we make a proof by contradiction ecc...
+make a better version of this
+sequenceDiagram
+    participant C as Challenger
+    participant B as Reduction B
+    participant A as Inverter A
+    Note over C: Sample uniform x
+    C->>B: y = f(x)
+    Note over B: Sample independent uniform r
+    B->>A: y ∥ r
+    A-->>B: (x', r')
+    B-->>C: x'
+    Note over C: Success if f(x') = y
+
+Whenever \(\mathcal A\) succeeds,
+
+\[ g(x',r')=g(x,r). \]
+
+Expanding the definition,
+
+\[ f(x')\parallel r'=f(x)\parallel r. \]
+
+Hence,
+
+\[ f(x')=f(x) \quad\land\quad r'=r. \]
+
+Thus,
+
+\[ \boxed{\Pr[\mathcal B\text{ wins}]\geq\varepsilon(\lambda)} \]
+
+contracition infact A is PPT B is a PPT and inversion probability is non negligible but f is one way there fore g is a OWF
+
