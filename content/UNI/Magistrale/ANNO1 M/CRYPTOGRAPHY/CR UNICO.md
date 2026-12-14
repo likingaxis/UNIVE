@@ -1553,9 +1553,42 @@ We use 4 2 hybrid arguments with 4 games
 
 we have that H0 is identically distributed as H1
 but the end points are computationally unidistinguishable from them two hybrids
+z is a random key sampled from U_2lambda
 
-before explaining what game we want to construct
+before explaining what game we want to construct we need to prove that the hybrid have identical distributions, that the Pseudorandom games are computationally indistinguishable by the other hybrids (to do the second prove we actually create the game )
+- 1) proving that H0 identical to H1
+	- the pad z is uniformly distributed, so we have that for any fixed message mb and ciphertext c the probability that the random chosen and not fixed key z xored to the message gives exactly the ciphertext c depends exclusively by the key, infact we have the probability of chosing properly the key z that produces this two combination that is 1/2^2lambda
+	- the ciphertext is uniformly distributed regardless of the chosen message it depends on the key so due to perfect secrecy for the OTP the adversary outputs are identical in the two games so H0 identical (three lines) H1
+- 2) we want to prove that R_b circa c H_b
+	- where Rb is Pseudorandom game 1 or 0 and H is 0 or 1
+	- we fix b in {0,1}  we suppose the existance of a PPT adversary A that is able to distinguish messages mb to the other one when the key comes from the world Rb
+	- so we construct a PPT distinguisher B against C to make it distinguish if a key comes from PRG world or uniform world
 
+How the game works:
+the challenger C gives to B a challenge that is
+w <- {G(Ulambda) PRG world, U2lambda uniform world
+then the game construction to use A is this:
+(create a cool svg)
+sequenceDiagram
+    participant A as Encryption adversary A
+    participant B as Reduction B
+    participant C as PRG challenger
+    C->>B: Challenge w
+    A->>B: Messages m₀, m₁
+    Note over B: Compute c = w ⊕ m_b
+    B-->>A: Ciphertext c
+    A->>B: Output b'
+    B->>C: Forward b'
 
+in words we have that B reductor fix a message, then we have that the adversary can distinguish the message mb to the other with a probability p only if the key comes from the pseudorandom wold, if is the other it have a different one but for sure the advantage of them two is non negligible
+B simulate correctly the two games Rb or Hb because it just calculate the ciphertext
+so we have that Adv_B^G= |Pr[Rb=1]-Pr[Hb-1]|=epsilon(lambda)
+
+Since B is a PPT and epsilon lambda is non negligible, this contradicts what we supposed initially the fact that G is a secure PRG, having a negligible advantage make it insecure
+so by contradiction we have that Rb circa c Hb
+
+because we demonstrated both the games identical distribution and circa c we can apply the triangle inequality to the advantage of the adversary having that:
+(copy this picture formula and ending writing it and then delete the image because is useless after you wrote correctly)
+![[Pasted image 20261214170302.jpg]]
 
 B fissa il messaggio mb sulla base di quale mondo vuole dimostrare
