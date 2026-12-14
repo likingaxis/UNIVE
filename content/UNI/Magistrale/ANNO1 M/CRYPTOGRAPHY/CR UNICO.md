@@ -1501,3 +1501,61 @@ Thus,
 
 contracition infact A is PPT B is a PPT and inversion probability is non negligible but f is one way there fore g is a OWF
 
+
+### PRG-based One-Time Pad
+We want to recall the original one time pad,
+it is perfectly secret but got a problem
+c=k xor m
+the key k must be long as the message, and having a key totally uniform random that long is difficult
+so we use a PRG to generate a pseudorandom pad(the key) from a shorter one
+
+
+(improve this SVG)
+![[Pasted image 20261214152026.png]]
+
+
+
+
+
+formally this encryption scheme is defined with Pi
+- Gen(1^lambda): k<- Ulambda
+	- the random generator of the shorter key
+- Enc(k,m)=G(k) xor m
+- Dec(k,c)=G(k) xor c
+
+where G(k) is a secure PRG by definition and is:
+G:{0,1}^lambda -> {0,1}^2lambda
+
+the decription correctness of this can be proven sufficiently by doing the decription of the encryption:
+Dec(k,Enc(k,m))=G(k) xor (G(k) xor m) simplify and then we obtain m 
+
+
+###### One-Time computational security definition
+we didnt already defined what is an encryption scheme that is computational secure, with a One-time striction
+we can define it with a security game:
+this game have an adversary that can distinguish the message that is encrypted using an encryption scheme
+To be SECURE every PPT adversary should have an advantage to guess the message that is
+|Pr[b'=1|b=0]-Pr[b'=1|b=1]| <= negl(lambda)
+the adversary to win doesnt need to guess the correct plaintext just to distinguish them (like also for one single bit)
+(make a better svg of this)
+![[Pasted image 20261214153406.png]]
+
+
+##### Theorem: Actually proving that PRG-OTP is comp secure
+by hypothesis we define that G is a secure PRG and want to demonstrate that PRG-OTP is one-time computationally secure
+we use hybrid arguments then we make triangular probabilities
+using the game secure construction
+
+We use 4 2 hybrid arguments with 4 games
+![[Pasted image 20261214154252.png]]
+
+![[Pasted image 20261214154401.jpg]]
+
+we have that H0 is identically distributed as H1
+but the end points are computationally unidistinguishable from them two hybrids
+
+before explaining what game we want to construct
+
+
+
+B fissa il messaggio mb sulla base di quale mondo vuole dimostrare
