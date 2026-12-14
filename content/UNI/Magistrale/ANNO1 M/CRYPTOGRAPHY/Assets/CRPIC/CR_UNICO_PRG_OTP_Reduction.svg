@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Arial, sans-serif">
+<title id="title">Reduction to PRG security</title><desc id="desc">The index b stays fixed while the challenger changes the source of w.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#57534e"/></marker></defs>
+<rect x="1" y="1" width="598" height="338" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+<path d="M100 54V305" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="13.0" y="18.0" width="174" height="36" rx="9" fill="#fbecee" stroke="#e05a6d"/>
+<text x="100" y="41" text-anchor="middle" fill="#9f1239" font-size="16" font-weight="600">Adversary A</text>
+<path d="M300 54V305" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="213.0" y="18.0" width="174" height="36" rx="9" fill="#eaf1ff" stroke="#7199de"/>
+<text x="300" y="41" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Reduction B</text>
+<path d="M500 54V305" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="413.0" y="18.0" width="174" height="36" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
+<text x="500" y="41" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600">PRG challenger</text>
+<path d="M500 94H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="400.0" y="79" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">w</tspan></text>
+<path d="M100 138H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="200.0" y="123" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">0</tspan> , <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">1</tspan></text>
+<rect x="204.0" y="155.0" width="192" height="36" rx="9" fill="#fdf3dc" stroke="#c98a0b"/>
+<text x="300" y="178" text-anchor="middle" fill="#865009" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">c = w</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">b</tspan></text>
+<path d="M300 220H100" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="200.0" y="205" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">c</tspan></text>
+<path d="M100 259H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="200.0" y="244" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">b′</tspan></text>
+<path d="M300 297H500" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="400.0" y="282" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">b′</tspan></text>
+<text x="300" y="323" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Same index <tspan font-family="Georgia, serif" font-style="italic">b</tspan> in both worlds</text>
+</svg>

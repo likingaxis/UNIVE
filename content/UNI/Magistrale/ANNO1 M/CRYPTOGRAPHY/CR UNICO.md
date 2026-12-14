@@ -1366,229 +1366,173 @@ $$\boxed{G(U_\lambda) \approx_c U_{\lambda+1}} \qquad \blacksquare$$
 > [!info] Roles of the two ingredients
 > The **one-way permutation** $f$ guarantees that the first $\lambda$ bits $f(s)$ are truly uniformly distributed ($f(U_\lambda) \equiv U_\lambda$), while the **hard-core predicate** $h$ guarantees that the extra bit $h(s)$ looks computationally uniform even given those first $\lambda$ bits.
 
-Theorem 5.3 tells us which kind of function we can use—a bijective one-way permutation $f$—to build a $1$-bit-stretch PRG; however, we have still only *assumed* the existence of a hard-core predicate $h$ for $f$ without constructing one explicitly, which leads directly to the next topic: how to concretely construct a hard-core predicate.
+Theorem 5.3 assumes that we already have a hard-core predicate for our permutation.
+Can we choose a single predicate that works for every one-way function?
 
-#### A little addition for an exam purpose
-before starting with Goldreich-Levin i want to add this important exercise, because it represent a pattern that can be used in most of the exam, (maybe you can write it as a callout and not an header)
-
-Can we find an universal predicate h that is hard-core for every one-way function
-the answer is no because:
-Let f:{0,1}^lambda-> {0,1}^lambda
-be a OWF and h:{0,1}^lambda -> {0,1}
-be any deterministic polynomial-time predicate
-we can define\
-[ \boxed{f_{\mathrm{bad}}(x)=f(x)\parallel h(x)} \]
-
-we want to prove that f bad still remain a OWF and that h is not a hard-core predicate for f_bad
-
-we want to start from the easiest one
-
-We construct an adversary that simply returns the last bit of its input
-A(y||b)=b
-since f_bad(x)=f(x)||h(x) the probability that this adversary guess h(x) is obviously 1
-\[ \Pr[\mathcal A(f_{\mathrm{bad}}(x))=h(x)]=1. \]
-so h is not hard-core box
-
-then we have to prove that f_bad is still one-way
-
-we do a proof by contradiction
-we originally assume that fbad is one way, so we contradict and get that
-there exists a PPT adversary A that inverts f_bad with a non negligible probability epsilon(lambda)
-Pr[f_bad(A(fbad(x)))=fbad(x)=epsilon lambda
-
-we want an adversary B that is capable to invert f
-
-so we set up the evergreen construction
-Challenger c gives f(x)
-B sends the challenge to A
-A reply and B guess thanks to A and obtain a non negligible advantage
-
-transform this in a cool svg as always
-sequenceDiagram
-    participant C as Challenger
-    participant B as Reduction B
-    participant A as Inverter A
-    Note over C: Sample uniform x
-    C->>B: y = f(x)
-    Note over B: Guess a uniform bit b
-    B->>A: y ∥ b
-    A-->>B: x'
-    B-->>C: x'
-    Note over C: Success if f(x') = y
-
-B to be able to send the correct input to A should guess h(x) to concatenate it to f(x)
-
-so he tries to guess with a probability of Pr[b=h(x)]=1/2
-
-when is correct B sends to A f_bad(x)
-
-so we have also that A sucesfully inverts with a correct probability non negligible epsilon(lamda)
-so the both events are epsilon lambda/2
-if B do a correct guess of h(x) we have
-
-\[ \boxed{ \Pr[\mathcal B\text{ wins}] \geq\frac{\varepsilon(\lambda)}2 } \]
-but this create a contradiction A is a PPT B is a PPT
-we obtain a non negligible advantage because a positive constant doesnt change its non negligibility
-B is able to invert f but we said that f is a OWF -> contradiction
-Hence, \(f_{\mathrm{bad}}\) is a OWF. \(\square\)
-
-this gives to us an important exam technique, if we have missin information from B to A we can guess this bits adding 1/2^k
+> [!example] Theorem 6.1 · Why there is no universal hard-core predicate
+> The trick is to start with a one-way function and modify it so that it reveals exactly the bit we want to predict.
+> Let $f$ be a one-way function and $h$ any deterministic polynomial-time predicate, with
+> $$f:\{0,1\}^\lambda \to \{0,1\}^\lambda,\qquad h:\{0,1\}^\lambda \to \{0,1\}.$$
+> Define
+> $$\boxed{f_{\mathrm{bad}}(x)=f(x)\parallel h(x)}$$
+>
+> **Why does $h$ fail?**
+> A predictor can return the last bit of its input.
+> For $x\gets U_\lambda$, we have
+> $$\mathcal P(y\parallel b)=b \quad\Longrightarrow\quad \Pr[\mathcal P(f_{\mathrm{bad}}(x))=h(x)]=1.$$
+>
+> **Why is $f_{\mathrm{bad}}$ still one-way?**
+> Suppose for contradiction that a PPT inverter $\mathcal A$ succeeds with non-negligible probability
+> $$\varepsilon(\lambda)=\Pr\big[f_{\mathrm{bad}}(\mathcal A(f_{\mathrm{bad}}(x)))=f_{\mathrm{bad}}(x)\big].$$
+> We want to use $\mathcal A$ to invert $f$.
+> Given $y=f(x)$, our reduction $\mathcal B$ needs one more bit to form the input to $\mathcal A$.
+> It guesses an independent uniform bit $b$, sends $y\parallel b$ to $\mathcal A$ and returns the answer $x'$.
+>
+> ![[CR_UNICO_Universal_Predicate.svg|600]]
+>
+> For every fixed $x$, the guess is correct with probability $1/2$.
+> Conditioning on a correct guess therefore leaves $x$ uniform, so $\mathcal A$ sees a genuine challenge and succeeds with probability $\varepsilon(\lambda)$.
+> Whenever both events occur, $f_{\mathrm{bad}}(x')=f_{\mathrm{bad}}(x)$ implies $f(x')=y$.
+> Even a wrong guess might yield a valid preimage of $y$, so we get a lower bound
+> $$\boxed{\Pr[\mathcal B\text{ inverts }f]\geq \frac{\varepsilon(\lambda)}{2}}.$$
+> The reduction runs $\mathcal A$ once and adds only polynomial work.
+> Dividing by two preserves non-negligibility, contradicting the one-wayness of $f$. $\square$
+>
+> **Exam technique.** If the reduction is missing $k$ bits, guessing them uniformly costs a factor of $2^{-k}$ in this bound.
+> To retain a non-negligible guarantee, check that $2^k$ is polynomially bounded in $\lambda$.
 
 #### The Goldreich-Levin Theorem
-so now we are on the theorem related to the fact that we dont already actually defined a real hard core predicate, so we dont have a universal one but we can create one related to a specific OWF
 
-Let f:{0,1}^lambda -> {0,1}^lambda be a OWF
-to define the hard core and the actual function used
-we introduce an additional indipendent random string r<- U_lamda
-\[ \boxed{g(x,r)=f(x)\parallel r} \]
+Instead of fixing a predicate on $x$ alone, we introduce an independent random string $r$ and make it part of the input.
+Given a one-way function $f:\{0,1\}^\lambda\to\{0,1\}^\lambda$, sample $x,r\gets U_\lambda$ independently and define
+$$g:\{0,1\}^{2\lambda}\to\{0,1\}^{2\lambda},\qquad g(x,r)=f(x)\parallel r.$$
+The bit we want to predict is the inner product of $x$ and $r$ over $\mathbb F_2$.
+We multiply corresponding bits and XOR the products, which is the same as adding them modulo two.
+$$\boxed{h(x,r)=\langle x,r\rangle=\bigoplus_{i=1}^{\lambda}x_i r_i
+=\left(\sum_{i=1}^{\lambda}x_i r_i\right)\bmod 2}$$
 
-then we use a function
-\[ g:\{0,1\}^{2\lambda}\rightarrow\{0,1\}^{2\lambda} \]
+![[CR_UNICO_GL_Construction.svg|600]]
 
-\[ \boxed{g(x,r)=f(x)\parallel r} \]
+**Theorem 6.2 (Goldreich–Levin).** Assuming that $f$ is one-way, we have two claims.
+- The function $g$ is also one-way.
+- The predicate $h$ is hard-core for $g$, even though $r$ is visible in the output of $g$.
 
+**Proof of the first claim only.**
+Suppose for contradiction that a PPT inverter $\mathcal A$ inverts $g$ with non-negligible probability $\varepsilon(\lambda)$.
+As in the previous proof, $\mathcal B$ receives $y=f(x)$ and needs to append something to $y$ before calling $\mathcal A$.
+This time $r$ is independent of $x$, so $\mathcal B$ can sample it directly from $U_\lambda$.
+The resulting $y\parallel r$ has exactly the distribution of a challenge for $g$.
 
-(add that f is a OWF by definition but g we dont know)
+![[CR_UNICO_GL_Inversion.svg|600]]
 
-and a hard-core predicate for g with r
-\[ \boxed{h(x,r)=\langle x,r\rangle =\bigoplus_{i=1}^{\lambda}x_i r_i} \]
-
-make this as a clear svg
-flowchart TD
-    X["x — λ random bits"]
-    R["r — λ independent random bits"]
-    X --> F["One-way function f"]
-    X --> H["Binary inner product"]
-    R --> H
-    F --> G["g(x,r) = f(x) ∥ r"]
-    R --> G
-    H --> B["Hard-core bit h(x,r)"]
-
-i want to notify that this oplus xor is the dot product of the vectors and then you make the xor of them
-
-
-we prove only the property 1 the idea is the same as the previous proof, the only thing that change is that the probability that B wins is not depending by the random bit guessed, because r is chosen uniformly random and B always win by chosing it
-
-write the same things as before so we make a proof by contradiction ecc...
-make a better version of this
-sequenceDiagram
-    participant C as Challenger
-    participant B as Reduction B
-    participant A as Inverter A
-    Note over C: Sample uniform x
-    C->>B: y = f(x)
-    Note over B: Sample independent uniform r
-    B->>A: y ∥ r
-    A-->>B: (x', r')
-    B-->>C: x'
-    Note over C: Success if f(x') = y
-
-Whenever \(\mathcal A\) succeeds,
-
-\[ g(x',r')=g(x,r). \]
-
-Expanding the definition,
-
-\[ f(x')\parallel r'=f(x)\parallel r. \]
-
-Hence,
-
-\[ f(x')=f(x) \quad\land\quad r'=r. \]
-
-Thus,
-
-\[ \boxed{\Pr[\mathcal B\text{ wins}]\geq\varepsilon(\lambda)} \]
-
-contracition infact A is PPT B is a PPT and inversion probability is non negligible but f is one way there fore g is a OWF
-
+When $\mathcal A$ returns $(x',r')$, the reduction forwards $x'$.
+Whenever $\mathcal A$ succeeds, we have
+$$\begin{aligned}
+g(x',r')&=g(x,r)\\
+f(x')\parallel r'&=f(x)\parallel r,
+\end{aligned}$$
+so $f(x')=f(x)$ and $r'=r$.
+Every successful inversion of $g$ therefore gives a valid preimage of $y$, with no guessing loss.
+$$\boxed{\Pr[\mathcal B\text{ inverts }f]\geq\varepsilon(\lambda)}$$
+Sampling $r$ and running $\mathcal A$ once take polynomial time, so this contradicts the one-wayness of $f$. $\square$
 
 ### PRG-based One-Time Pad
-We want to recall the original one time pad,
-it is perfectly secret but got a problem
-c=k xor m
-the key k must be long as the message, and having a key totally uniform random that long is difficult
-so we use a PRG to generate a pseudorandom pad(the key) from a shorter one
 
+In the original One-Time Pad, we encrypt by computing $c=k\oplus m$.
+Perfect secrecy requires a fresh uniform pad as long as the message.
+Can we encrypt a $2\lambda$-bit message while sharing only $\lambda$ random bits?
 
-(improve this SVG)
-![[Pasted image 20261214152026.png]]
+**Construction 6.1 (PRG-OTP).**
+We use the short secret key $k$ as the seed of a secure PRG
+$$G:\{0,1\}^\lambda\to\{0,1\}^{2\lambda}.$$
+The sender and receiver can now generate the same pseudorandom pad $G(k)$ locally.
 
+![[CR_UNICO_PRG_OTP.svg|600]]
 
+For $m,c\in\{0,1\}^{2\lambda}$, the scheme $\Pi$ consists of three algorithms.
+$$\begin{aligned}
+\operatorname{Gen}(1^\lambda)&:\ k\gets U_\lambda,\quad \text{return }k,\\
+\operatorname{Enc}(k,m)&=G(k)\oplus m,\\
+\operatorname{Dec}(k,c)&=G(k)\oplus c.
+\end{aligned}$$
 
+**Correctness.**
+Both parties compute the same pad, so the two copies cancel under XOR.
+$$\begin{aligned}
+\operatorname{Dec}(k,\operatorname{Enc}(k,m))
+&=G(k)\oplus(G(k)\oplus m)\\
+&=(G(k)\oplus G(k))\oplus m\\
+&=0^{2\lambda}\oplus m=m.
+\end{aligned}$$
 
+#### One-time computational security
 
-formally this encryption scheme is defined with Pi
-- Gen(1^lambda): k<- Ulambda
-	- the random generator of the shorter key
-- Enc(k,m)=G(k) xor m
-- Dec(k,c)=G(k) xor c
+The short key gives us at most $2^\lambda$ possible pads for $2^{2\lambda}$ possible messages.
+We therefore give up perfect secrecy and ask what a PPT adversary can distinguish after seeing a single ciphertext.
 
-where G(k) is a secure PRG by definition and is:
-G:{0,1}^lambda -> {0,1}^2lambda
+The adversary $\mathcal A$ chooses two equal-length messages $m_0,m_1$.
+For a hidden index $b\in\{0,1\}$, the challenger generates a fresh key, encrypts $m_b$ and sends the ciphertext to $\mathcal A$.
+The adversary outputs a bit $b'$ indicating which message it thinks was encrypted.
 
-the decription correctness of this can be proven sufficiently by doing the decription of the encryption:
-Dec(k,Enc(k,m))=G(k) xor (G(k) xor m) simplify and then we obtain m 
+![[CR_UNICO_PRG_OTP_Game.svg|600]]
 
+**Definition 6.1.**
+The scheme $\Pi$ is **one-time computationally secure** if every PPT adversary $\mathcal A$ has negligible distinguishing advantage.
+$$\boxed{\left|\Pr[b'=1\mid b=0]-\Pr[b'=1\mid b=1]\right|\leq\operatorname{negl}(\lambda)}$$
+We compare the probability of the **same output** in the two games.
+Even learning one plaintext bit would suffice to distinguish two messages chosen to differ at that position.
 
-###### One-Time computational security definition
-we didnt already defined what is an encryption scheme that is computational secure, with a One-time striction
-we can define it with a security game:
-this game have an adversary that can distinguish the message that is encrypted using an encryption scheme
-To be SECURE every PPT adversary should have an advantage to guess the message that is
-|Pr[b'=1|b=0]-Pr[b'=1|b=1]| <= negl(lambda)
-the adversary to win doesnt need to guess the correct plaintext just to distinguish them (like also for one single bit)
-(make a better svg of this)
-![[Pasted image 20261214153406.png]]
+#### Theorem 6.3 · One-time security of PRG-OTP
 
+If $G$ is a secure PRG, then PRG-OTP is one-time computationally secure.
 
-##### Theorem: Actually proving that PRG-OTP is comp secure
-by hypothesis we define that G is a secure PRG and want to demonstrate that PRG-OTP is one-time computationally secure
-we use hybrid arguments then we make triangular probabilities
-using the game secure construction
+**Proof.**
+Fix a PPT adversary $\mathcal A$ and let $R_b$ denote its output in the real game with message $m_b$.
+In the hybrid $H_b$, we replace $G(k)$ with an independent uniform pad $z\gets U_{2\lambda}$.
+The two hybrids let us change one thing at a time.
+- First, prove $H_0\equiv H_1$ using the perfect secrecy of the OTP.
+- Then, prove $R_b\approx_c H_b$ for each fixed $b$ using the security of $G$.
 
-We use 4 2 hybrid arguments with 4 games
-![[Pasted image 20261214154252.png]]
+![[CR_UNICO_PRG_OTP_Hybrids.svg|600]]
 
-![[Pasted image 20261214154401.jpg]]
+**Step 1. The uniform pad hides the message.**
+Fix the messages chosen by $\mathcal A$ and any ciphertext $c$.
+Exactly one pad, $z=c\oplus m_b$, maps $m_b$ to $c$.
+Since every pad is equally likely,
+$$\Pr[z\oplus m_b=c]=\Pr[z=c\oplus m_b]=\frac{1}{2^{2\lambda}}.$$
+This probability is the same for either message, so $\mathcal A$ sees identically distributed ciphertexts and its output satisfies
+$$\boxed{H_0\equiv H_1}.$$
 
-we have that H0 is identically distributed as H1
-but the end points are computationally unidistinguishable from them two hybrids
-z is a random key sampled from U_2lambda
+**Step 2. Replace the pad while keeping the message fixed.**
+Fix $b\in\{0,1\}$ and suppose for contradiction that the following gap is non-negligible.
+$$\varepsilon_b(\lambda)=\left|\Pr[R_b=1]-\Pr[H_b=1]\right|$$
+We build a PRG distinguisher $\mathcal B_b$ that receives a challenge $w$ sampled either from $G(U_\lambda)$ or from $U_{2\lambda}$.
+The reduction fixes the **index** $b$ in advance.
+Once $\mathcal A$ supplies $m_0,m_1$, the reduction encrypts the selected message $m_b$ in either world by computing $c=w\oplus m_b$ and forwards the output $b'$ of $\mathcal A$.
 
-before explaining what game we want to construct we need to prove that the hybrid have identical distributions, that the Pseudorandom games are computationally indistinguishable by the other hybrids (to do the second prove we actually create the game )
-- 1) proving that H0 identical to H1
-	- the pad z is uniformly distributed, so we have that for any fixed message mb and ciphertext c the probability that the random chosen and not fixed key z xored to the message gives exactly the ciphertext c depends exclusively by the key, infact we have the probability of chosing properly the key z that produces this two combination that is 1/2^2lambda
-	- the ciphertext is uniformly distributed regardless of the chosen message it depends on the key so due to perfect secrecy for the OTP the adversary outputs are identical in the two games so H0 identical (three lines) H1
-- 2) we want to prove that R_b circa c H_b
-	- where Rb is Pseudorandom game 1 or 0 and H is 0 or 1
-	- we fix b in {0,1}  we suppose the existance of a PPT adversary A that is able to distinguish messages mb to the other one when the key comes from the world Rb
-	- so we construct a PPT distinguisher B against C to make it distinguish if a key comes from PRG world or uniform world
+![[CR_UNICO_PRG_OTP_Reduction.svg|600]]
 
-How the game works:
-the challenger C gives to B a challenge that is
-w <- {G(Ulambda) PRG world, U2lambda uniform world
-then the game construction to use A is this:
-(create a cool svg)
-sequenceDiagram
-    participant A as Encryption adversary A
-    participant B as Reduction B
-    participant C as PRG challenger
-    C->>B: Challenge w
-    A->>B: Messages m₀, m₁
-    Note over B: Compute c = w ⊕ m_b
-    B-->>A: Ciphertext c
-    A->>B: Output b'
-    B->>C: Forward b'
+- If $w=G(k)$ for $k\gets U_\lambda$, the ciphertext is $G(k)\oplus m_b$, exactly as in $R_b$.
+- If $w\gets U_{2\lambda}$, the ciphertext is a uniform pad XORed with $m_b$, exactly as in $H_b$.
 
-in words we have that B reductor fix a message, then we have that the adversary can distinguish the message mb to the other with a probability p only if the key comes from the pseudorandom wold, if is the other it have a different one but for sure the advantage of them two is non negligible
-B simulate correctly the two games Rb or Hb because it just calculate the ciphertext
-so we have that Adv_B^G= |Pr[Rb=1]-Pr[Hb-1]|=epsilon(lambda)
+Since $\mathcal B_b$ forwards the output unchanged, its advantage is
+$$\operatorname{Adv}^{G}_{\mathcal B_b}(\lambda)
+=\left|\Pr[R_b=1]-\Pr[H_b=1]\right|
+=\varepsilon_b(\lambda).$$
+The reduction runs $\mathcal A$ once and computes one XOR, so it is PPT.
+A non-negligible advantage would contradict the security of $G$.
+Therefore $R_b\approx_c H_b$ for both choices of $b$.
 
-Since B is a PPT and epsilon lambda is non negligible, this contradicts what we supposed initially the fact that G is a secure PRG, having a negligible advantage make it insecure
-so by contradiction we have that Rb circa c Hb
-
-because we demonstrated both the games identical distribution and circa c we can apply the triangle inequality to the advantage of the adversary having that:
-(copy this picture formula and ending writing it and then delete the image because is useless after you wrote correctly)
-![[Pasted image 20261214170302.jpg]]
-
-B fissa il messaggio mb sulla base di quale mondo vuole dimostrare
+**Combining the games.**
+Following the path $R_0\approx_c H_0\equiv H_1\approx_c R_1$, the triangle inequality gives
+$$\begin{aligned}
+&\left|\Pr[R_0=1]-\Pr[R_1=1]\right|\\
+&\quad\leq \left|\Pr[R_0=1]-\Pr[H_0=1]\right|\\
+&\qquad +\left|\Pr[H_0=1]-\Pr[H_1=1]\right|\\
+&\qquad +\left|\Pr[H_1=1]-\Pr[R_1=1]\right|\\
+&\quad\leq \operatorname{negl}_0(\lambda)+0+\operatorname{negl}_1(\lambda).
+\end{aligned}$$
+The middle term vanishes by perfect secrecy, and the sum of the two negligible functions is negligible.
+Hence
+$$\boxed{R_0\approx_c R_1}$$
+and PRG-OTP is one-time computationally secure. $\blacksquare$

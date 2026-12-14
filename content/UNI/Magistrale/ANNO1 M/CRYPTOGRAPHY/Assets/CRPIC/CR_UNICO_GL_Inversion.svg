@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="314" viewBox="0 0 600 314" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Arial, sans-serif">
+<title id="title">Inverting f via g</title><desc id="desc">The reduction samples an independent string.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#57534e"/></marker></defs>
+<rect x="1" y="1" width="598" height="312" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+<path d="M100 54V270" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="13.0" y="18.0" width="174" height="36" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
+<text x="100" y="41" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600">Challenger C</text>
+<path d="M300 54V270" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="213.0" y="18.0" width="174" height="36" rx="9" fill="#eaf1ff" stroke="#7199de"/>
+<text x="300" y="41" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Reduction B</text>
+<path d="M500 54V270" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="413.0" y="18.0" width="174" height="36" rx="9" fill="#fbecee" stroke="#e05a6d"/>
+<text x="500" y="41" text-anchor="middle" fill="#9f1239" font-size="16" font-weight="600">Inverter A</text>
+<path d="M100 93H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="200.0" y="78" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">y = f(x)</tspan></text>
+<rect x="207.0" y="108.0" width="186" height="36" rx="9" fill="#fdf3dc" stroke="#c98a0b"/>
+<text x="300" y="131" text-anchor="middle" fill="#865009" font-size="16" font-weight="600">Sample <tspan font-family="Georgia, serif" font-style="italic">r</tspan> ← U<tspan baseline-shift="sub" font-size="12">λ</tspan></text>
+<path d="M300 174H500" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="400.0" y="159" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">y</tspan> ∥ <tspan font-family="Georgia, serif" font-style="italic">r</tspan></text>
+<path d="M500 218H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="400.0" y="203" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">(x′, r′)</tspan></text>
+<path d="M300 258H100" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="200.0" y="243" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">x′</tspan></text>
+<text x="300" y="292" text-anchor="middle" fill="#115e59" font-size="17" font-weight="600">B wins whenever <tspan font-family="Georgia, serif" font-style="italic">f(x′) = y</tspan>.</text>
+</svg>

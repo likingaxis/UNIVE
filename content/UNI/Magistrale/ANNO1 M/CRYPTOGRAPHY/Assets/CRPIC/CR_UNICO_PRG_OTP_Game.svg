@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="308" viewBox="0 0 600 308" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Arial, sans-serif">
+<title id="title">One-time security game</title><desc id="desc">The challenger encrypts one of two equal-length messages. The adversary outputs a bit.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#57534e"/></marker></defs>
+<rect x="1" y="1" width="598" height="306" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+<path d="M140 54V286" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="37.5" y="18.0" width="205" height="36" rx="9" fill="#fbecee" stroke="#e05a6d"/>
+<text x="140" y="41" text-anchor="middle" fill="#9f1239" font-size="16" font-weight="600">Adversary A</text>
+<path d="M460 54V286" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="357.5" y="18.0" width="205" height="36" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
+<text x="460" y="41" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600">Challenger C</text>
+<rect x="23.0" y="72.0" width="234" height="36" rx="9" fill="#f5f3ef" stroke="#d6d0c4"/>
+<text x="140" y="95" text-anchor="middle" fill="#403c37" font-size="16" font-weight="600">Choose two messages</text>
+<path d="M140 137H460" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="300.0" y="122" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">0</tspan> , <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">1</tspan></text>
+<rect x="339.0" y="153.0" width="242" height="36" rx="9" fill="#fdf3dc" stroke="#c98a0b"/>
+<text x="460" y="176" text-anchor="middle" fill="#865009" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">k</tspan> ← U<tspan baseline-shift="sub" font-size="12">λ</tspan>   ·   hidden <tspan font-family="Georgia, serif" font-style="italic">b</tspan></text>
+<path d="M460 222H140" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="300.0" y="207" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">c = G(k)</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">b</tspan></text>
+<path d="M140 274H460" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="300.0" y="259" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400">Guess <tspan font-family="Georgia, serif" font-style="italic">b′</tspan></text>
+</svg>

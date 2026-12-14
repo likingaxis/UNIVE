@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="235" viewBox="0 0 600 235" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Arial, sans-serif">
+<title id="title">Two real games and two hybrids</title><desc id="desc">Read down the left column, across the bottom and up the right column.</desc>
+<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#57534e"/></marker></defs>
+<rect x="1" y="1" width="598" height="233" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+<rect x="27.0" y="20.0" width="222" height="46" rx="9" fill="#eaf1ff" stroke="#7199de"/>
+<text x="138" y="48" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="12">0</tspan>   ·   <tspan font-family="Georgia, serif" font-style="italic">G(k)</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">0</tspan></text>
+<path d="M138 66V156" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="52.0" y="93.0" width="172" height="36" rx="9" fill="#f5f3ef" stroke="#d6d0c4"/>
+<text x="138" y="116" text-anchor="middle" fill="#403c37" font-size="16" font-weight="600">≈<tspan baseline-shift="sub" font-size="12">c</tspan>  PRG security</text>
+<rect x="27.0" y="157.0" width="222" height="46" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
+<text x="138" y="185" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="12">0</tspan>   ·   <tspan font-family="Georgia, serif" font-style="italic">z</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">0</tspan></text>
+<rect x="351.0" y="20.0" width="222" height="46" rx="9" fill="#eaf1ff" stroke="#7199de"/>
+<text x="462" y="48" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="12">1</tspan>   ·   <tspan font-family="Georgia, serif" font-style="italic">G(k)</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">1</tspan></text>
+<path d="M462 66V156" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
+<rect x="376.0" y="93.0" width="172" height="36" rx="9" fill="#f5f3ef" stroke="#d6d0c4"/>
+<text x="462" y="116" text-anchor="middle" fill="#403c37" font-size="16" font-weight="600">≈<tspan baseline-shift="sub" font-size="12">c</tspan>  PRG security</text>
+<rect x="351.0" y="157.0" width="222" height="46" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
+<text x="462" y="185" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="12">1</tspan>   ·   <tspan font-family="Georgia, serif" font-style="italic">z</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">1</tspan></text>
+<text x="300" y="188" text-anchor="middle" fill="#115e59" font-size="30" font-weight="600">≡</text>
+<text x="300" y="222" text-anchor="middle" fill="#115e59" font-size="15" font-weight="600">OTP perfect secrecy</text>
+<text x="300" y="48" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Goal  ≈<tspan baseline-shift="sub" font-size="12">c</tspan></text>
+</svg>
