@@ -1,27 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Arial, sans-serif">
-<title id="title">Reduction to PRG security</title><desc id="desc">The index b stays fixed while the challenger changes the source of w.</desc>
-<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#57534e"/></marker></defs>
-<rect x="1" y="1" width="598" height="338" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
-<path d="M100 54V305" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
-<rect x="13.0" y="18.0" width="174" height="36" rx="9" fill="#fbecee" stroke="#e05a6d"/>
-<text x="100" y="41" text-anchor="middle" fill="#9f1239" font-size="16" font-weight="600">Adversary A</text>
-<path d="M300 54V305" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
-<rect x="213.0" y="18.0" width="174" height="36" rx="9" fill="#eaf1ff" stroke="#7199de"/>
-<text x="300" y="41" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Reduction B</text>
-<path d="M500 54V305" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
-<rect x="413.0" y="18.0" width="174" height="36" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
-<text x="500" y="41" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600">PRG challenger</text>
-<path d="M500 94H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="400.0" y="79" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">w</tspan></text>
-<path d="M100 138H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="200.0" y="123" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">0</tspan> , <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">1</tspan></text>
-<rect x="204.0" y="155.0" width="192" height="36" rx="9" fill="#fdf3dc" stroke="#c98a0b"/>
-<text x="300" y="178" text-anchor="middle" fill="#865009" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">c = w</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="12">b</tspan></text>
-<path d="M300 220H100" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="200.0" y="205" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">c</tspan></text>
-<path d="M100 259H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="200.0" y="244" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">b′</tspan></text>
-<path d="M300 297H500" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="400.0" y="282" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">b′</tspan></text>
-<text x="300" y="323" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Same index <tspan font-family="Georgia, serif" font-style="italic">b</tspan> in both worlds</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 365" role="img" aria-labelledby="por-title por-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="por-title">PRG-OTP Reduction B_b Against PRG G</title>
+  <desc id="por-desc">For a fixed bit b in {0,1}, PRG Challenger C sends challenge w (either G(U_lambda) or U_{2lambda}) to Reduction B_b. Encryption Adversary A sends messages m_0, m_1 to B_b. B_b computes c = w XOR m_b and returns c to A. A outputs guess b prime, which B_b forwards to C.</desc>
+  <defs>
+    <marker id="por-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="638" height="363" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Lifelines -->
+  <path d="M110 66 V316 M320 66 V316 M530 66 V316" fill="none" stroke="#d6d0c4" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Headers -->
+  <rect x="24" y="18" width="172" height="46" rx="10" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="110" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan></text>
+
+  <rect x="234" y="18" width="172" height="46" rx="10" fill="#f5f3ef" stroke="#57534e" stroke-width="1.8"/>
+  <text x="320" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#1f1d1a">Reduction <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan><tspan baseline-shift="sub" font-size="11" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan></text>
+
+  <rect x="444" y="18" width="172" height="46" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="530" y="47" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">PRG Challenger <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</tspan></text>
+
+  <!-- C -> B_b: challenge w -->
+  <path d="M530 98 H328" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#por-slate)"/>
+  <text x="429" y="88" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">w</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="10">λ</tspan>) or <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="10">2λ</tspan></text>
+
+  <!-- A -> B_b: m0, m1 -->
+  <path d="M110 140 H312" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#por-slate)"/>
+  <text x="211" y="130" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="10.5">0</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="10.5">1</tspan></text>
+
+  <!-- B_b computes c = w XOR m_b -->
+  <rect x="214" y="156" width="212" height="40" rx="9" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.6"/>
+  <text x="320" y="181" text-anchor="middle" font-size="15.5" font-weight="700" fill="#92600a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">w</tspan> ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="10.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan></text>
+
+  <!-- B_b -> A: c -->
+  <path d="M320 222 H118" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#por-slate)"/>
+  <text x="219" y="212" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan></text>
+
+  <!-- A -> B_b: b' -->
+  <path d="M110 262 H312" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#por-slate)"/>
+  <text x="211" y="252" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′</text>
+
+  <!-- B_b -> C: forward b' -->
+  <path d="M320 300 H522" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#por-slate)"/>
+  <text x="421" y="290" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′</text>
+
+  <!-- Footer -->
+  <rect x="92" y="324" width="456" height="28" rx="14" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="320" y="343" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Same fixed index <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>:   <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">w</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>) ⇒ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>  |  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">w</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9.5">2λ</tspan> ⇒ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan></text>
 </svg>

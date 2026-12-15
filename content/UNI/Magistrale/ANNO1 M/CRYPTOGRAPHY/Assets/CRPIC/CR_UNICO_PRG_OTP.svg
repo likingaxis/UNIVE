@@ -1,19 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="270" viewBox="0 0 600 270" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Arial, sans-serif">
-<title id="title">PRG-based one-time pad</title><desc id="desc">A short seed expands into a pad the same length as the message.</desc>
-<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#57534e"/></marker></defs>
-<rect x="1" y="1" width="598" height="268" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
-<rect x="39.0" y="16.0" width="222" height="36" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
-<text x="150" y="39" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600">Secret <tspan font-family="Georgia, serif" font-style="italic">k</tspan>  ·  λ bits</text>
-<path d="M150 52V109" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="210" y="86" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">PRG <tspan font-family="Georgia, serif" font-style="italic">G</tspan></text>
-<rect x="28.0" y="111.0" width="244" height="36" rx="9" fill="#eaf1ff" stroke="#7199de"/>
-<text x="150" y="134" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Pad <tspan font-family="Georgia, serif" font-style="italic">G(k)</tspan>  ·  2λ bits</text>
-<rect x="328.0" y="111.0" width="244" height="36" rx="9" fill="#f5f3ef" stroke="#d6d0c4"/>
-<text x="450" y="134" text-anchor="middle" fill="#403c37" font-size="16" font-weight="600">Message <tspan font-family="Georgia, serif" font-style="italic">m</tspan>  ·  2λ bits</text>
-<path d="M150 147V185H278" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<path d="M450 147V185H322" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="300" y="193" text-anchor="middle" fill="#403c37" font-size="26" font-weight="400">⊕</text>
-<path d="M300 202V219" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="136.0" y="221.0" width="328" height="36" rx="9" fill="#fdf3dc" stroke="#c98a0b"/>
-<text x="300" y="244" text-anchor="middle" fill="#865009" font-size="16" font-weight="600"><tspan font-family="Georgia, serif" font-style="italic">c = G(k)</tspan> ⊕ <tspan font-family="Georgia, serif" font-style="italic">m</tspan>  ·  2λ bits</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 285" role="img" aria-labelledby="potp-title potp-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="potp-title">PRG-Based One-Time Pad Encryption</title>
+  <desc id="potp-desc">A short uniform secret key k of lambda bits is expanded by a secure PRG G into a 2*lambda-bit pseudorandom pad G(k), then XORed with the 2*lambda-bit message m to produce ciphertext c = G(k) XOR m.</desc>
+  <defs>
+    <marker id="potp-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="potp-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="638" height="283" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Secret key k -->
+  <rect x="52" y="20" width="232" height="44" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.7"/>
+  <text x="168" y="47" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Secret key <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="10.5">λ</tspan>  (λ bits)</text>
+
+  <!-- Arrow k -> G(k) -->
+  <path d="M168 64 V116" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#potp-indigo)"/>
+  <rect x="182" y="76" width="84" height="26" rx="13" fill="#4338ca"/>
+  <text x="224" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">PRG <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan></text>
+
+  <!-- Pad G(k) & Message m -->
+  <rect x="38" y="122" width="260" height="44" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.7"/>
+  <text x="168" y="149" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">Pad <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>)  (2λ bits)</text>
+
+  <rect x="342" y="122" width="260" height="44" rx="10" fill="#f5f3ef" stroke="#a8a29e" stroke-width="1.7"/>
+  <text x="472" y="149" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1f1d1a">Message <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan>  (2λ bits)</text>
+
+  <!-- Connectors to XOR -->
+  <path d="M168 166 V196 H294" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#potp-slate)"/>
+  <path d="M472 166 V196 H346" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#potp-slate)"/>
+
+  <!-- XOR circle -->
+  <circle cx="320" cy="196" r="16" fill="#ffffff" stroke="#57534e" stroke-width="1.8"/>
+  <text x="320" y="203" text-anchor="middle" font-size="22" font-weight="700" fill="#1f1d1a">⊕</text>
+
+  <!-- Arrow XOR -> c -->
+  <path d="M320 212 V226" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#potp-slate)"/>
+
+  <!-- Ciphertext c -->
+  <rect x="148" y="232" width="344" height="42" rx="10" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.7"/>
+  <text x="320" y="258" text-anchor="middle" font-size="16" font-weight="700" fill="#92600a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>) ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan>   (2λ bits)</text>
 </svg>

@@ -1,25 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="314" viewBox="0 0 600 314" role="img" aria-labelledby="title desc" font-family="'Segoe UI', Arial, sans-serif">
-<title id="title">Inverting f via g</title><desc id="desc">The reduction samples an independent string.</desc>
-<defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#57534e"/></marker></defs>
-<rect x="1" y="1" width="598" height="312" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
-<path d="M100 54V270" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
-<rect x="13.0" y="18.0" width="174" height="36" rx="9" fill="#e6f4f1" stroke="#2a9d8f"/>
-<text x="100" y="41" text-anchor="middle" fill="#115e59" font-size="16" font-weight="600">Challenger C</text>
-<path d="M300 54V270" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
-<rect x="213.0" y="18.0" width="174" height="36" rx="9" fill="#eaf1ff" stroke="#7199de"/>
-<text x="300" y="41" text-anchor="middle" fill="#234b95" font-size="16" font-weight="600">Reduction B</text>
-<path d="M500 54V270" fill="none" stroke="#57534e" stroke-width="1.6" stroke-dasharray="4 5"/>
-<rect x="413.0" y="18.0" width="174" height="36" rx="9" fill="#fbecee" stroke="#e05a6d"/>
-<text x="500" y="41" text-anchor="middle" fill="#9f1239" font-size="16" font-weight="600">Inverter A</text>
-<path d="M100 93H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="200.0" y="78" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">y = f(x)</tspan></text>
-<rect x="207.0" y="108.0" width="186" height="36" rx="9" fill="#fdf3dc" stroke="#c98a0b"/>
-<text x="300" y="131" text-anchor="middle" fill="#865009" font-size="16" font-weight="600">Sample <tspan font-family="Georgia, serif" font-style="italic">r</tspan> ← U<tspan baseline-shift="sub" font-size="12">λ</tspan></text>
-<path d="M300 174H500" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="400.0" y="159" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">y</tspan> ∥ <tspan font-family="Georgia, serif" font-style="italic">r</tspan></text>
-<path d="M500 218H300" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="400.0" y="203" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">(x′, r′)</tspan></text>
-<path d="M300 258H100" fill="none" stroke="#57534e" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="200.0" y="243" text-anchor="middle" fill="#403c37" font-size="17" font-weight="400"><tspan font-family="Georgia, serif" font-style="italic">x′</tspan></text>
-<text x="300" y="292" text-anchor="middle" fill="#115e59" font-size="17" font-weight="600">B wins whenever <tspan font-family="Georgia, serif" font-style="italic">f(x′) = y</tspan>.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-labelledby="gli-title gli-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="gli-title">Reduction B Inverting f Using an Inverter A for Goldreich–Levin g</title>
+  <desc id="gli-desc">Challenger C sends y = f(x) to Reduction B. B samples an independent uniform string r from U_lambda and sends y || r to Inverter A. A returns (x prime, r prime), and B forwards x prime to C. Because r is independent of x, the simulation is exact with zero guessing loss: Pr[B wins] >= epsilon(lambda).</desc>
+  <defs>
+    <marker id="gli-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="638" height="338" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Lifelines -->
+  <path d="M110 66 V292 M320 66 V292 M530 66 V292" fill="none" stroke="#d6d0c4" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Headers -->
+  <rect x="24" y="18" width="172" height="46" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="110" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81">Challenger <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</tspan></text>
+
+  <rect x="234" y="18" width="172" height="46" rx="10" fill="#f5f3ef" stroke="#57534e" stroke-width="1.8"/>
+  <text x="320" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#1f1d1a">Reduction <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan></text>
+
+  <rect x="444" y="18" width="172" height="46" rx="10" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="530" y="47" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">Inverter <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan></text>
+
+  <!-- C -> B: y = f(x) -->
+  <path d="M110 98 H312" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#gli-slate)"/>
+  <text x="211" y="88" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)</text>
+
+  <!-- B samples r -->
+  <rect x="216" y="114" width="208" height="40" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="320" y="139" text-anchor="middle" font-size="15" font-weight="700" fill="#115e59">Sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="10.5">λ</tspan></text>
+
+  <!-- B -> A: y || r -->
+  <path d="M320 184 H522" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#gli-slate)"/>
+  <text x="421" y="174" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> ∥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan></text>
+
+  <!-- A -> B: (x', r') -->
+  <path d="M530 228 H328" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#gli-slate)"/>
+  <text x="429" y="218" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a">(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>′)</text>
+
+  <!-- B -> C: x' -->
+  <path d="M320 270 H118" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#gli-slate)"/>
+  <text x="219" y="260" text-anchor="middle" font-size="15.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′</text>
+
+  <!-- Footer -->
+  <rect x="112" y="298" width="416" height="28" rx="14" fill="#e6f4f1" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="320" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan> wins if <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">f</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>   (exact simulation: Pr ≥ ε(λ))</text>
 </svg>
