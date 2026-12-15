@@ -1514,5 +1514,79 @@ Therefore:
 $$\boxed{R_0 \approx_c R_1} \qquad \blacksquare$$
 which proves that PRG-OTP is one-time computationally secure.
 
+## Pseudorandom Functions (PRFs)
+PRG-OTP is secure only for a **single** message: encrypting two messages $m_1, m_2$ under the same key $k$ reuses the exact same pseudorandom pad $G(k)$:
+$$\begin{aligned} c_1 &= G(k) \oplus m_1 \\ c_2 &= G(k) \oplus m_2 \end{aligned}$$
+Consequently, XORing the two ciphertexts cancels the pad and leaks a relation between the plaintexts:
+$$c_1 \oplus c_2 = m_1 \oplus m_2$$
 
+To generate many independent-looking outputs from a single short secret key, we introduce a **keyed function**:
+$$F_k(x) = F(k, x)$$
+By varying the input $x$, we obtain different outputs without changing the secret key $k$.
 
+> [!info] Determinism and collisions
+> A keyed function $F_k$ **need not be injective**, so collisions ($F_k(x_1) = F_k(x_2)$ for $x_1 \neq x_2$) may occur.
+> However, for a fixed key $k$, $F_k$ is **deterministic**: querying the same input $x$ always produces the exact same output $F_k(x)$.
+
+### Formal definition and the ideal random function space
+Let $n = n(\lambda) = \operatorname{poly}(\lambda)$, and consider a **function family**:
+$$\boxed{\mathcal F = \left\{ F_k : \{0,1\}^{n} \longrightarrow \{0,1\}^{n} \right\}_{k \in \{0,1\}^{\lambda}}}$$
+This family $\mathcal{F}$ is **efficiently computable** if there exists a deterministic polynomial-time algorithm $F$ such that $F(k, x) = F_k(x)$ for every key $k \in \{0,1\}^\lambda$ and every input $x \in \{0,1\}^n$.
+
+Intuitively, a **pseudorandom function (PRF)** $F_k$ (with a uniform secret key $k \gets U_\lambda$) imitates a uniformly random function $R$.
+To formalize that ideal benchmark, define the set of **all** functions mapping $n$-bit strings to $n$-bit strings:
+$$\mathcal R(n, n) = \left\{ R : \{0,1\}^{n} \longrightarrow \{0,1\}^{n} \right\}$$
+Because there are $2^n$ possible inputs and each input can be mapped independently to any of the $2^n$ possible outputs, the cardinality of this set is:
+$$\boxed{|\mathcal R(n, n)| = (2^n)^{2^n} = 2^{n \cdot 2^n}}$$
+Sampling a uniformly random function from this set:
+$$R \gets \mathcal R(n, n)$$
+fixes a deterministic function whose outputs remain unchanged on repeated inputs, while being independently and uniformly distributed across distinct inputs.
+
+### PRF Security Game and Definition
+We define a **secure PRF** via an interactive distinguishing game between a PPT adversary $\mathcal{A}$ and a challenger $\mathcal{C}$, who secretly fixes one of two worlds:
+- **World 0 (Real):** $\mathcal{C}$ samples $k \gets U_\lambda$ and provides oracle access to $\mathcal{O} = F_k$, returning $y = F_k(x)$ on each query $x \in \{0,1\}^n$.
+- **World 1 (Ideal):** $\mathcal{C}$ samples $R \gets \mathcal{R}(n, n)$ uniformly and provides oracle access to $\mathcal{O} = R$, returning $y = R(x)$ on each query $x \in \{0,1\}^n$.
+
+During the game, $\mathcal{A}(1^\lambda)$ adaptively chooses an input $x \in \{0,1\}^n$, queries $\mathcal{O}(x)$, receives $y = \mathcal{O}(x)$, and may repeat this polynomially many times before outputting a guess bit $b' \in \{0,1\}$ for which world it interacted with.
+
+![[CR_UNICO_prf_game.svg|620]]
+
+An efficiently computable function family $\mathcal{F}$ is a **secure PRF** if, for every PPT adversary $\mathcal{A}$, there exists a negligible function $\operatorname{negl}(\lambda)$ such that:
+$$\boxed{\left| \Pr_{k \gets U_\lambda}\big[\mathcal A^{F_k}(1^\lambda) = 1\big] - \Pr_{R \gets \mathcal R(n,n)}\big[\mathcal A^R(1^\lambda) = 1\big] \right| \le \operatorname{negl}(\lambda)}$$
+
+> [!example]- Exercise: distinguishing a genuine random function $R$ from a stateless random oracle $R'$
+> Suppose someone incorrectly implements the ideal oracle $R'$ so that it samples a fresh independent uniform output $y \gets U_n$ on **every query**, even on repeated inputs (note that we cannot write $R' \gets \mathcal{R}(n, n)$, because $R'$ does not behave as a mathematical function).
+> Given access to **one unknown oracle** $\mathcal{O}$ (either $R$ or $R'$), define a two-query PPT distinguisher $\mathcal{A}^{\mathcal{O}}(1^\lambda)$ that queries the same arbitrary input $x \in \{0,1\}^n$ twice ($y_1 \gets \mathcal{O}(x)$, $y_2 \gets \mathcal{O}(x)$) and outputs:
+> $$\mathcal A^{\mathcal O}(1^\lambda) = \begin{cases} 1 & \text{if } y_1 = y_2 \\ 0 & \text{otherwise} \end{cases}$$
+> - **World 0 ($\mathcal{O} = R$):** once sampled, $R$ is deterministic, so $y_1 = y_2$ always holds and $\Pr[\mathcal{A}^R(1^\lambda) = 1] = 1$.
+> - **World 1 ($\mathcal{O} = R'$):** $y_1, y_2 \gets U_n$ are independent; whatever value $y_1$ takes, exactly one of the $2^n$ values of $y_2$ matches it, so $\Pr[\mathcal{A}^{R'}(1^\lambda) = 1] = 2^{-n}$ *(watch out: $2^{-n} \cdot 2^{-n}$ would be the probability that both outputs equal one **predetermined** string, whereas here we only require $y_1 = y_2$)*.
+> - **Advantage:** for any $n \ge 1$, the distinguishing advantage is non-negligible:
+> $$\operatorname{Adv}_{\mathcal A}(\lambda) = \left|1 - \frac{1}{2^n}\right| = 1 - \frac{1}{2^n} \ge \frac{1}{2}$$
+
+### Lazy Sampling
+In the ideal world of the PRF game, we would also like the challenger to run in polynomial time (PPT).
+However, sampling a random function upfront:
+$$R \gets \mathcal R(n, n)$$
+requires specifying its entire truth table: $2^n$ possible inputs, each paired with an $n$-bit output, which takes:
+$$\boxed{n \cdot 2^n \text{ bits}}$$
+For $n = \lambda$ (or any $n = \omega(\log \lambda)$), this table has exponential size, so the naive ideal challenger is unbounded rather than PPT.
+
+Because the adversary $\mathcal{A}$ is PPT, it can make at most polynomially many queries $q(\lambda) = \operatorname{poly}(\lambda)$, so it can never read the whole table.
+Instead of generating every entry in advance, we build a **PPT lazy-sampling simulator** $\mathcal{C}'$ that samples outputs on demand as queries arrive.
+
+![[CR_UNICO_lazy_sampling.svg|620]]
+
+The simulator $\mathcal{C}'$ initializes an empty lookup table:
+$$T \gets \emptyset$$
+Whenever $\mathcal{C}'$ receives a query $x \in \{0,1\}^n$, it answers according to:
+$$\boxed{\begin{cases} \text{return } T[x] & \text{if } x \in \operatorname{dom}(T) \\ y \gets U_n;\ T[x] \gets y;\ \text{return } y & \text{otherwise} \end{cases}}$$
+This procedure guarantees both defining properties of a uniformly random function $R \gets \mathcal{R}(n, n)$:
+1. Outputs associated with distinct inputs are sampled independently and uniformly from $\{0,1\}^n$.
+2. Repeating any previously queried input always returns the exact same stored output.
+
+Hence $\mathcal{C}'$ reproduces the **exact** output distribution of the ideal oracle $R \gets \mathcal{R}(n, n)$.
+Moreover, $\mathcal{C}'$ runs in polynomial time (PPT): if $\mathcal{A}$ makes at most $q(\lambda) = \operatorname{poly}(\lambda)$ queries, then $T$ stores at most $q(\lambda)$ pairs $(x, y)$ of $2n$ bits each, so the memory usage is:
+$$O\big(q(\lambda) \cdot n\big)$$
+Each linear lookup in $T$ takes $O(q(\lambda) \cdot n)$ time, so across all $q(\lambda)$ queries the total running time is:
+$$O\big(q(\lambda)^2 \cdot n\big) = \operatorname{poly}(\lambda)$$
+Therefore, $\mathcal{C}'$ is a PPT simulator for the ideal world.

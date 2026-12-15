@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 445" role="img" aria-labelledby="prf-game-title prf-game-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="prf-game-title">PRF Security Game (Real vs. Ideal Oracle)</title>
+  <desc id="prf-game-desc">Interactive security game between a PPT Adversary A and a Challenger C. In World 0 (Real), C samples a uniform key k from U_lambda and sets oracle O = F_k. In World 1 (Ideal), C samples a uniformly random function R from R(n, n) and sets oracle O = R. Adversary A adaptively submits polynomially many queries x in {0,1}^n, receives y = O(x), and outputs a guess bit b prime in {0,1}.</desc>
+  <defs>
+    <marker id="prf-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="prf-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+    <marker id="prf-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+    <marker id="prf-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="443" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top Row: Two Worlds Inside Challenger -->
+  <rect x="24" y="20" width="306" height="128" rx="12" fill="#ffffff" stroke="#4338ca" stroke-width="1.8"/>
+  <rect x="24" y="20" width="306" height="34" rx="12" fill="#eef0fb"/>
+  <rect x="24" y="42" width="306" height="12" fill="#eef0fb"/>
+  <line x1="24" y1="54" x2="330" y2="54" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="177" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">WORLD 0 — REAL PRF (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>)</text>
+
+  <rect x="54" y="66" width="246" height="32" rx="7" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="177" y="87" text-anchor="middle" font-size="14.5" font-weight="600" fill="#312e81">Sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="10.5">λ</tspan></text>
+  <text x="177" y="124" text-anchor="middle" font-size="13.5" fill="#1f1d1a">On query <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>: return <tspan font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="10" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)</tspan></text>
+
+  <rect x="350" y="20" width="306" height="128" rx="12" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.8"/>
+  <rect x="350" y="20" width="306" height="34" rx="12" fill="#e6f4f1"/>
+  <rect x="350" y="42" width="306" height="12" fill="#e6f4f1"/>
+  <line x1="350" y1="54" x2="656" y2="54" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="503" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">WORLD 1 — IDEAL RANDOM (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>)</text>
+
+  <rect x="380" y="66" width="246" height="32" rx="7" fill="#e6f4f1" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="503" y="87" text-anchor="middle" font-size="14.5" font-weight="600" fill="#115e59">Sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan>)</text>
+  <text x="503" y="124" text-anchor="middle" font-size="13.5" fill="#1f1d1a">On query <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>: return <tspan font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>)</tspan></text>
+
+  <!-- Connectors from Worlds to Oracle Box -->
+  <path d="M177 148 V168 H512 V212" fill="none" stroke="#4338ca" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#prf-indigo)"/>
+  <path d="M564 148 V212" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#prf-teal)"/>
+  <rect x="275" y="156" width="130" height="24" rx="12" fill="#fcfbf8" stroke="#d6d0c4" stroke-width="1.2"/>
+  <text x="340" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="#57534e">Hidden world choice</text>
+
+  <!-- Interactive Zone Background (Adaptive Query Loop) -->
+  <rect x="24" y="196" width="632" height="196" rx="12" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.2"/>
+
+  <!-- Re-draw connector segments entering Oracle above background -->
+  <path d="M512 196 V212" fill="none" stroke="#4338ca" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#prf-indigo)"/>
+  <path d="M564 196 V212" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#prf-teal)"/>
+
+  <!-- Left Actor: PPT Adversary A -->
+  <rect x="44" y="218" width="188" height="152" rx="11" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="138" y="248" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239">PPT Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan></text>
+  <text x="138" y="271" text-anchor="middle" font-size="12.5" fill="#7f1d1d">Input: 1<tspan baseline-shift="super" font-size="9.5">λ</tspan></text>
+  <rect x="60" y="286" width="156" height="68" rx="8" fill="#ffffff" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="138" y="307" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f1d1a">Adaptively chooses <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan></text>
+  <text x="138" y="325" text-anchor="middle" font-size="12" fill="#57534e">up to poly(λ) queries,</text>
+  <text x="138" y="343" text-anchor="middle" font-size="12" fill="#57534e">then guesses <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ ∈ {0, 1}</text>
+
+  <!-- Right Actor: Challenger Oracle O -->
+  <rect x="448" y="218" width="188" height="152" rx="11" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.8"/>
+  <text x="542" y="248" text-anchor="middle" font-size="16" font-weight="700" fill="#92600a">Oracle <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan></text>
+  <text x="542" y="270" text-anchor="middle" font-size="12.5" font-weight="600" fill="#92600a">either <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan> or <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan></text>
+  <rect x="464" y="286" width="156" height="68" rx="8" fill="#ffffff" stroke="#e7d3a3" stroke-width="1.2"/>
+  <text x="542" y="308" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1f1d1a">Deterministic answers</text>
+  <text x="542" y="326" text-anchor="middle" font-size="12" fill="#57534e">Same <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan> ⇒ same <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan></text>
+  <text x="542" y="344" text-anchor="middle" font-size="12" fill="#57534e">Key <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan> stays secret</text>
+
+  <!-- Loop Box Around Query Arrows -->
+  <rect x="246" y="216" width="188" height="104" rx="9" fill="#fcfbf8" stroke="#c7c0b4" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="340" y="233" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">REPEAT poly(λ) TIMES</text>
+
+  <!-- Query Arrow: A -> O -->
+  <path d="M232 256 H440" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#prf-slate)"/>
+  <rect x="279" y="244" width="122" height="24" rx="12" fill="#ffffff" stroke="#d6d0c4" stroke-width="1"/>
+  <text x="340" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1d1a">query <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan> ∈ {0,1}<tspan baseline-shift="super" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></text>
+
+  <!-- Answer Arrow: O -> A -->
+  <path d="M448 298 H240" fill="none" stroke="#57534e" stroke-width="2.2" marker-end="url(#prf-slate)"/>
+  <rect x="276" y="286" width="128" height="24" rx="12" fill="#ffffff" stroke="#d6d0c4" stroke-width="1"/>
+  <text x="340" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>) ∈ {0,1}<tspan baseline-shift="super" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></text>
+
+  <!-- Final Guess Arrow: A -> C -->
+  <path d="M232 348 H440" fill="none" stroke="#e05a6d" stroke-width="2.2" marker-end="url(#prf-rose)"/>
+  <rect x="274" y="336" width="132" height="24" rx="12" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="340" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">guess <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ ∈ {0, 1}</text>
+
+  <!-- Footer Condition -->
+  <text x="340" y="423" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">Secure PRF ⇔ |Pr[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan><tspan baseline-shift="super" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="super" dy="2" font-size="7.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan dy="-2">(1</tspan><tspan baseline-shift="super" font-size="9.5">λ</tspan>) = 1] − Pr[<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan><tspan baseline-shift="super" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(1<tspan baseline-shift="super" font-size="9.5">λ</tspan>) = 1]| ≤ negl(λ)</text>
+</svg>
