@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430"
+     role="img" aria-labelledby="brb-title brb-desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="brb-title">Byzantine Reliable Broadcast: doppia soglia e catena di Totality</title>
+  <desc id="brb-desc">Flusso dell'algoritmo Authenticated Double-Echo (Bracha): SEND, ECHO con quorum (N+f)/2, READY con soglia di amplificazione f+1 e soglia di consegna 2f+1, seguito dalla catena logica che garantisce la Totality.</desc>
+
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#d97706"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="430" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="460" y="34" text-anchor="middle" font-size="19" font-weight="700" fill="#0f172a">
+    Byzantine Reliable Broadcast (Authenticated Double-Echo, N &gt; 3f)
+  </text>
+  <text x="460" y="55" text-anchor="middle" font-size="13" fill="#475569">
+    Come la fase READY con due soglie (T_A = f+1 e T_D = 2f+1) trasforma Consistent Broadcast in Reliable Broadcast
+  </text>
+
+  <!-- TOP FLOW: 4 stages -->
+  <!-- Stage 1: SEND -->
+  <rect x="26" y="80" width="170" height="118" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="26" y="80" width="170" height="30" rx="10" fill="#e2e8f0"/>
+  <rect x="26" y="98" width="170" height="12" fill="#e2e8f0"/>
+  <text x="111" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">1. Fase SEND</text>
+  <text x="111" y="130" text-anchor="middle" font-size="12.5" fill="#334155">Il mittente s invia</text>
+  <text x="111" y="148" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">[SEND, m]</text>
+  <text x="111" y="166" text-anchor="middle" font-size="12" fill="#475569">a tutti i processi.</text>
+  <text x="111" y="185" text-anchor="middle" font-size="11" fill="#64748b">(1 volta per processo)</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="196" y1="139" x2="232" y2="139" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+
+  <!-- Stage 2: ECHO -->
+  <rect x="236" y="80" width="205" height="118" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="236" y="80" width="205" height="30" rx="10" fill="#dbeafe"/>
+  <rect x="236" y="98" width="205" height="12" fill="#dbeafe"/>
+  <text x="338" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">2. Fase ECHO (Consistent)</text>
+  <text x="338" y="129" text-anchor="middle" font-size="12.5" fill="#1e3a8a">Al primo SEND, invia [ECHO, m].</text>
+  <text x="338" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Quorum: &gt; (N + f) / 2 ECHO</text>
+  <text x="338" y="170" text-anchor="middle" font-size="11.5" fill="#334155">Impedisce a 2 corretti di</text>
+  <text x="338" y="186" text-anchor="middle" font-size="11.5" fill="#334155">inviare READY per m ≠ m'</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="441" y1="139" x2="477" y2="139" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Stage 3: READY Amplification -->
+  <rect x="481" y="80" width="205" height="118" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <rect x="481" y="80" width="205" height="30" rx="10" fill="#fef3c7"/>
+  <rect x="481" y="98" width="205" height="12" fill="#fef3c7"/>
+  <text x="583" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">3. READY: Amplificazione</text>
+  <text x="583" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Soglia T_A: &gt; f  (almeno f+1)</text>
+  <text x="583" y="149" text-anchor="middle" font-size="12" fill="#334155">Almeno 1 mittente è corretto!</text>
+  <text x="583" y="168" text-anchor="middle" font-size="12" fill="#334155">Se non l'hai già fatto,</text>
+  <text x="583" y="185" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">invia [READY, m] a tutti</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="686" y1="139" x2="722" y2="139" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- Stage 4: DELIVER -->
+  <rect x="726" y="80" width="168" height="118" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="726" y="80" width="168" height="30" rx="10" fill="#d1fae5"/>
+  <rect x="726" y="98" width="168" height="12" fill="#d1fae5"/>
+  <text x="810" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">4. Consegna</text>
+  <text x="810" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">Soglia T_D: &gt; 2f</text>
+  <text x="810" y="147" text-anchor="middle" font-size="12" fill="#065f46">(almeno 2f + 1 READY)</text>
+  <text x="810" y="169" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">brb-Deliver(s, m)</text>
+  <text x="810" y="186" text-anchor="middle" font-size="11" fill="#475569">(una sola volta)</text>
+
+  <!-- Divider -->
+  <line x1="36" y1="224" x2="884" y2="224" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="6 4"/>
+
+  <!-- BOTTOM PANEL: Totality proof chain -->
+  <text x="460" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">
+    Perché scatta la Totality? (Se 1 corretto consegna m, TUTTI i corretti consegnano m)
+  </text>
+
+  <!-- Step A -->
+  <rect x="26" y="270" width="192" height="108" rx="9" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+  <text x="122" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">1 corretto consegna m</text>
+  <text x="122" y="315" text-anchor="middle" font-size="12" fill="#334155">Ha ricevuto ≥ 2f + 1</text>
+  <text x="122" y="332" text-anchor="middle" font-size="12" fill="#334155">messaggi [READY, m].</text>
+  <text x="122" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Almeno f + 1 sono corretti</text>
+  <text x="122" y="369" text-anchor="middle" font-size="11" fill="#64748b">(perché i bizantini sono ≤ f)</text>
+
+  <line x1="218" y1="324" x2="250" y2="324" stroke="#059669" stroke-width="2.2" marker-end="url(#arr-green)"/>
+
+  <!-- Step B -->
+  <rect x="254" y="270" width="196" height="108" rx="9" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+  <text x="352" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Tutti ricevono ≥ f + 1</text>
+  <text x="352" y="315" text-anchor="middle" font-size="12" fill="#334155">Quegli f + 1 processi corretti</text>
+  <text x="352" y="332" text-anchor="middle" font-size="12" fill="#334155">inviano [READY, m] a tutti.</text>
+  <text x="352" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Ogni corretto raggiunge T_A</text>
+  <text x="352" y="369" text-anchor="middle" font-size="11" fill="#64748b">(anche chi era fermo in ECHO)</text>
+
+  <line x1="450" y1="324" x2="482" y2="324" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+
+  <!-- Step C -->
+  <rect x="486" y="270" width="196" height="108" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="584" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Tutti i corretti amplificano</text>
+  <text x="584" y="315" text-anchor="middle" font-size="12" fill="#334155">Tutti gli N − f processi corretti</text>
+  <text x="584" y="332" text-anchor="middle" font-size="12" fill="#334155">inviano [READY, m] a tutti.</text>
+  <text x="584" y="354" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Poiché N ≥ 3f + 1:</text>
+  <text x="584" y="369" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">N − f ≥ 2f + 1 = T_D</text>
+
+  <line x1="682" y1="324" x2="714" y2="324" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+
+  <!-- Step D -->
+  <rect x="718" y="270" width="176" height="108" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+  <text x="806" y="298" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Tutti consegnano m</text>
+  <text x="806" y="321" text-anchor="middle" font-size="12" fill="#334155">Ogni corretto riceve</text>
+  <text x="806" y="338" text-anchor="middle" font-size="12" fill="#334155">almeno 2f + 1 READY</text>
+  <text x="806" y="358" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">⇒ Totality garantita</text>
+
+  <!-- Footer note -->
+  <text x="460" y="408" text-anchor="middle" font-size="12" fill="#475569">
+    Modello: asincrono · canali autenticati (MAC, niente firme) · resilienza f &lt; N/3 · complessità O(N²) messaggi
+  </text>
+</svg>

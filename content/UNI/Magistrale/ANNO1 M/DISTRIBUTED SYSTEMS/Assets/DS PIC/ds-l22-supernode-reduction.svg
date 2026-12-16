@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340"
+     role="img" aria-labelledby="sup-title sup-desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="sup-title">Estensione dell'impossibilità da n=3, f=1 a n=3f con f bizantini</title>
+  <desc id="sup-desc">Tre server fisici S1, S2 e S3 ospitano ciascuno f processi virtuali (esempio n=6, f=2). Se un server fisico è bizantino, compromette al più f processi virtuali; dunque un algoritmo corretto per n=3f risolverebbe n=3, f=1, contraddizione.</desc>
+
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="880" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="440" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">
+    Riduzione da n = 3f (f bizantini) a n = 3, f = 1 tramite Supernodi
+  </text>
+  <text x="440" y="53" text-anchor="middle" font-size="12.5" fill="#475569">
+    Esempio con n = 6, f = 2: ogni server fisico simula f = 2 macchine virtuali che eseguono l'ipotetico algoritmo A
+  </text>
+
+  <!-- Left: 3 physical servers hosting 2 VMs each -->
+  <!-- Connectors between servers -->
+  <line x1="250" y1="145" x2="360" y2="215" stroke="#64748b" stroke-width="2"/>
+  <line x1="250" y1="225" x2="360" y2="225" stroke="#64748b" stroke-width="2"/>
+  <line x1="140" y1="185" x2="140" y2="210" stroke="#64748b" stroke-width="2"/>
+
+  <!-- Server 1 (Correct) -->
+  <rect x="40" y="84" width="210" height="100" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="145" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Server Fisico S1 (Corretto)</text>
+  <rect x="58" y="120" width="80" height="46" rx="7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="98" y="148" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">VM 1</text>
+  <rect x="152" y="120" width="80" height="46" rx="7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="192" y="148" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">VM 2</text>
+
+  <!-- Server 3 (Correct) -->
+  <rect x="40" y="210" width="210" height="100" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="145" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Server Fisico S3 (Corretto)</text>
+  <rect x="58" y="246" width="80" height="46" rx="7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="98" y="274" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">VM 5</text>
+  <rect x="152" y="246" width="80" height="46" rx="7" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="192" y="274" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">VM 6</text>
+
+  <!-- Server 2 (Byzantine) -->
+  <rect x="310" y="150" width="210" height="114" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="6 3"/>
+  <text x="415" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#991b1b">Server Fisico S2 (Byz)</text>
+  <rect x="328" y="188" width="80" height="46" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="368" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">VM 3 (Byz)</text>
+  <rect x="422" y="188" width="80" height="46" rx="7" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="462" y="216" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">VM 4 (Byz)</text>
+  <text x="415" y="254" text-anchor="middle" font-size="11" fill="#7f1d1d">1 server guasto ⇒ f = 2 VM guaste</text>
+
+  <!-- Arrow to logical conclusion -->
+  <line x1="534" y1="207" x2="578" y2="207" stroke="#475569" stroke-width="2.5" marker-end="url(#arr-s)"/>
+
+  <!-- Right explanation box -->
+  <rect x="588" y="88" width="268" height="222" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <text x="722" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">Catena della contraddizione</text>
+
+  <text x="606" y="142" font-size="12" fill="#334155">1. Supponi esista A per n = 3f</text>
+  <text x="620" y="159" font-size="12" fill="#334155">che tollera f processi bizantini.</text>
+
+  <text x="606" y="186" font-size="12" fill="#334155">2. Su 3 server fisici (1 Byz),</text>
+  <text x="620" y="203" font-size="12" fill="#334155">ogni server esegue f copie di A.</text>
+
+  <text x="606" y="230" font-size="12" fill="#334155">3. Il server Byz corrompe solo f</text>
+  <text x="620" y="247" font-size="12" fill="#334155">processi virtuali ⇒ A deve funzionare!</text>
+
+  <rect x="604" y="262" width="236" height="36" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="722" y="284" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">
+    Ma n = 3, f = 1 è impossibile ⇒ Assurdo!
+  </text>
+</svg>

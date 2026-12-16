@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 470"
+     role="img" aria-labelledby="ring-title ring-desc"
+     font-family="Segoe UI, Arial, sans-serif">
+  <title id="ring-title">Dimostrazione di impossibilità per n=3, f=1 tramite anello S di 6 processi</title>
+  <desc id="ring-desc">A sinistra l'anello S con 6 processi corretti (a sinistra P1, P2, P3 grigi che propongono 0; a destra P2, P3, P1 blu che propongono 1) e i tre tagli B, B' e B''. A destra il sistema ridotto B'' con 3 processi dove Byz simula i 4 nodi restanti, causando la violazione di Agreement tra P3 (decide 0) e P1 (decide 1).</desc>
+
+  <defs>
+    <marker id="arr-org" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect width="940" height="470" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <text x="470" y="32" text-anchor="middle" font-size="18.5" font-weight="700" fill="#0f172a">
+    Scenario Argument: Impossibilità di Byzantine Agreement per n = 3, f = 1 (senza firme)
+  </text>
+  <text x="470" y="52" text-anchor="middle" font-size="12.5" fill="#475569">
+    Eseguiamo l'algoritmo ipotetico A (progettato per 3 nodi) su un anello S di 6 nodi tutti corretti, poi tagliamo S in sistemi da 3 nodi
+  </text>
+
+  <!-- LEFT PANEL: Ring S -->
+  <rect x="20" y="68" width="510" height="380" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="275" y="92" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">
+    Sistema S (6 processi corretti)
+  </text>
+
+  <!-- Hexagon edges (center x=275, y=248) -->
+  <!-- Nodes:
+       G1 (top-left):     (205, 148)  P1 grey (0)
+       G2 (mid-left):     (135, 248)  P2 grey (0)
+       G3 (bottom-left):  (205, 348)  P3 grey (0)
+       B1 (bottom-right): (345, 348)  P1 blue (1)
+       B3 (mid-right):    (415, 248)  P3 blue (1)
+       B2 (top-right):    (345, 148)  P2 blue (1)
+  -->
+
+  <!-- Cut highlight 1: Green cut (B) around G2 & G3 -->
+  <path d="M 100 222 C 92 275, 130 375, 215 384 C 242 387, 250 342, 222 316 C 185 282, 180 232, 160 212 C 138 192, 105 198, 100 222 Z"
+        fill="#dcfce7" fill-opacity="0.65" stroke="#16a34a" stroke-width="2" stroke-dasharray="6 3"/>
+
+  <!-- Cut highlight 2: Blue/Red cut (B') around B3 & B1 -->
+  <path d="M 450 222 C 458 275, 420 375, 335 384 C 308 387, 300 342, 328 316 C 365 282, 370 232, 390 212 C 412 192, 445 198, 450 222 Z"
+        fill="#dbeafe" fill-opacity="0.65" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 3"/>
+
+  <!-- Cut highlight 3: Orange cut (B'') around G3 & B1 -->
+  <rect x="172" y="314" width="206" height="68" rx="34"
+        fill="#ffedd5" fill-opacity="0.72" stroke="#ea580c" stroke-width="2.4"/>
+
+  <!-- Ring Edges -->
+  <polygon points="205,148 345,148 415,248 345,348 205,348 135,248"
+           fill="none" stroke="#475569" stroke-width="2.4"/>
+
+  <!-- Grey Nodes (propose 0) -->
+  <circle cx="205" cy="148" r="24" fill="#e2e8f0" stroke="#475569" stroke-width="2.2"/>
+  <text x="205" y="153" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">P1</text>
+  <text x="140" y="146" text-anchor="end" font-size="11.5" font-weight="600" fill="#475569">propone 0</text>
+
+  <circle cx="135" cy="248" r="24" fill="#e2e8f0" stroke="#475569" stroke-width="2.2"/>
+  <text x="135" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">P2</text>
+  <text x="88" y="244" text-anchor="end" font-size="11.5" font-weight="600" fill="#475569">propone 0</text>
+  <text x="88" y="260" text-anchor="end" font-size="11" font-weight="700" fill="#15803d">⇒ decide 0</text>
+
+  <circle cx="205" cy="348" r="24" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+  <text x="205" y="353" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">P3</text>
+  <text x="155" y="405" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">Taglio B: P2, P3 ⇒ 0</text>
+
+  <!-- Blue Nodes (propose 1) -->
+  <circle cx="345" cy="148" r="24" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="345" y="153" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">P2</text>
+  <text x="410" y="146" text-anchor="start" font-size="11.5" font-weight="600" fill="#1d4ed8">propone 1</text>
+
+  <circle cx="415" cy="248" r="24" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="415" y="253" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">P3</text>
+  <text x="462" y="244" text-anchor="start" font-size="11.5" font-weight="600" fill="#1d4ed8">propone 1</text>
+  <text x="462" y="260" text-anchor="start" font-size="11" font-weight="700" fill="#1d4ed8">⇒ decide 1</text>
+
+  <circle cx="345" cy="348" r="24" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="345" y="353" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">P1</text>
+  <text x="395" y="405" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">Taglio B': P3, P1 ⇒ 1</text>
+
+  <!-- Center label inside hexagon -->
+  <text x="275" y="226" text-anchor="middle" font-size="11.5" fill="#475569">Fact 1: tutti</text>
+  <text x="275" y="242" text-anchor="middle" font-size="11.5" fill="#475569">terminano su S</text>
+  <text x="275" y="266" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c">Taglio arancione B'':</text>
+  <text x="275" y="282" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c">P3(0) e P1(1)</text>
+
+  <!-- Bottom note left -->
+  <text x="275" y="432" text-anchor="middle" font-size="11.5" fill="#475569">
+    Per All-same validity: Fact 2 forza P3 grigio a 0; Fact 3 forza P1 blu a 1.
+  </text>
+
+  <!-- Connector arrow S -> B'' -->
+  <line x1="534" y1="262" x2="574" y2="262" stroke="#ea580c" stroke-width="3" marker-end="url(#arr-org)"/>
+  <text x="554" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">Taglio</text>
+  <text x="554" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#c2410c">B''</text>
+
+  <!-- RIGHT PANEL: Reduced System B'' -->
+  <rect x="580" y="68" width="340" height="380" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
+  <rect x="580" y="68" width="340" height="34" rx="10" fill="#ffedd5"/>
+  <rect x="580" y="90" width="340" height="12" fill="#ffedd5"/>
+  <text x="750" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">
+    Sistema B'' (3 processi, 1 Byz) — Contraddizione
+  </text>
+
+  <!-- Triangle edges -->
+  <polygon points="750,156 655,304 845,304" fill="none" stroke="#475569" stroke-width="2.4"/>
+
+  <!-- Byz node (simulating 4 nodes) -->
+  <rect x="652" y="122" width="196" height="68" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <text x="750" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">Byz (P2 bizantino)</text>
+  <text x="750" y="165" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Simula in memoria i 4 nodi:</text>
+  <text x="750" y="180" text-anchor="middle" font-size="11" font-weight="600" fill="#7f1d1d">P2(0) — P1(0) — P2(1) — P3(1)</text>
+
+  <!-- P3 grey -->
+  <circle cx="655" cy="304" r="26" fill="#e2e8f0" stroke="#475569" stroke-width="2.4"/>
+  <text x="655" y="309" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">P3</text>
+  <text x="655" y="346" text-anchor="middle" font-size="11.5" fill="#475569">propone 0</text>
+  <text x="655" y="364" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Decide 0</text>
+
+  <!-- P1 blue -->
+  <circle cx="845" cy="304" r="26" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.4"/>
+  <text x="845" y="309" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">P1</text>
+  <text x="845" y="346" text-anchor="middle" font-size="11.5" fill="#1d4ed8">propone 1</text>
+  <text x="845" y="364" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">Decide 1</text>
+
+  <!-- Conflict badge -->
+  <rect x="605" y="384" width="290" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+  <text x="750" y="404" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">
+    Indistinguibile da S ⇒ 0 ≠ 1!
+  </text>
+  <text x="750" y="422" text-anchor="middle" font-size="11.5" fill="#7f1d1d">
+    Agreement violato su 3 nodi ⇒ A non può esistere.
+  </text>
+</svg>
