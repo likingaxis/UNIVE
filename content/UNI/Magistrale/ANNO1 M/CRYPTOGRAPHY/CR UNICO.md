@@ -1643,7 +1643,7 @@ $$\boxed{c^* \gets \operatorname{Enc}(k, m_b^*)}$$
 5. **Guess:** $\mathcal{A}$ outputs a guess bit $b' \in \{0,1\}$.
 
 ![[CR_UNICO_cpa_game.svg|600]]
-
+ 
 The two choices $b = 0$ and $b = 1$ define two experiments:
 $$G_0 = \operatorname{Game}^{\mathrm{cpa}}_{\Pi, \mathcal A}(\lambda, 0), \qquad G_1 = \operatorname{Game}^{\mathrm{cpa}}_{\Pi, \mathcal A}(\lambda, 1)$$
 An encryption scheme $\Pi = (\operatorname{Enc}, \operatorname{Dec})$ is **CPA-secure** if, for every PPT adversary $\mathcal{A}$, the two experiments are computationally indistinguishable ($G_0 \approx_c G_1$):
@@ -1672,3 +1672,101 @@ $$\Pr[G_1 = 1] = 1$$
 Therefore, $\mathcal{A}$ runs in polynomial time (making just one encryption query) and achieves distinguishing advantage $1$:
 $$\boxed{\operatorname{Adv}_{\mathcal A}^{\mathrm{CPA}}(\lambda) = |0 - 1| = 1}$$
 Since $1$ is non-negligible, no deterministic encryption scheme can be CPA-secure; consequently, **$\operatorname{Enc}$ must be randomized** for CPA security. $\square$
+
+### PRF-OTP Construction
+To build a randomized, CPA-secure encryption scheme from any secure PRF family:
+$$\mathcal F = \left\{ F_k : \{0,1\}^n \longrightarrow \{0,1\}^n \right\}_{k \in \{0,1\}^\lambda}$$
+(with $n = n(\lambda) = \operatorname{poly}(\lambda)$ large enough that $2^{-n} = \operatorname{negl}(\lambda)$, e.g., $n \ge \lambda$), define $\Pi = (\operatorname{Enc}, \operatorname{Dec})$ over key space $\mathcal{K} = \{0,1\}^\lambda$, message space $\mathcal{M} = \{0,1\}^n$, and ciphertext space $\mathcal{C} = \{0,1\}^n \times \{0,1\}^n$:
+- **Key generation:** sample a secret key $k \gets U_\lambda$.
+- **Encryption (randomized):** given a message $m \in \{0,1\}^n$, sample a fresh random **nonce** $r \gets U_n$ (*number used once*, a one-time random string drawn independently for each encryption), compute the pseudorandom pad $F_k(r)$, and return:
+$$\boxed{\operatorname{Enc}(k, m; r) = \big(r,\ F_k(r) \oplus m\big)}$$
+- **Decryption (deterministic):** parse the ciphertext into two parts $c = (c_1, c_2) \in \{0,1\}^n \times \{0,1\}^n$ and recover the plaintext by computing:
+$$\boxed{\operatorname{Dec}\big(k, (c_1, c_2)\big) = F_k(c_1) \oplus c_2}$$
+
+![[CR_UNICO_prf_otp_construction.svg|600]]
+
+**Correctness.**
+For every $k \in \{0,1\}^\lambda$, every $m \in \{0,1\}^n$, and every nonce $r \in \{0,1\}^n$:
+$$\begin{aligned} \operatorname{Dec}\big(k, \operatorname{Enc}(k, m; r)\big) &= \operatorname{Dec}\big(k, (r, F_k(r) \oplus m)\big) \\ &= F_k(r) \oplus \big(F_k(r) \oplus m\big) \\ &= \big(F_k(r) \oplus F_k(r)\big) \oplus m \\ &= 0^n \oplus m \\ &= \boxed{m} \end{aligned}$$
+Thus decryption always recovers $m$. $\square$
+
+### Proving CPA Security of PRF-OTP
+We prove that if $\mathcal{F}$ is a secure PRF family (with $2^{-n} = \operatorname{negl}(\lambda)$), then the PRF-OTP scheme $\Pi = (\operatorname{Enc}, \operatorname{Dec})$ is CPA-secure.
+We use a hybrid argument across four games:
+$$\boxed{G_0 \approx_c H_0 \approx_s H_1 \approx_c G_1}$$
+For each fixed challenge bit $b \in \{0,1\}$ (which fixes whether $m_0^*$ or $m_1^*$ is encrypted during the challenge phase of the CPA game):
+- **$G_b = \operatorname{Game}^{\mathrm{cpa}}_{\Pi, \mathcal{A}}(\lambda, b)$ (Real game):** the challenger encrypts every query and the challenge $m_b^*$ using the PRF $F_k$ as $\big(r, F_k(r) \oplus m\big)$.
+- **$H_b$ (Ideal hybrid game):** identical to $G_b$, except that $F_k$ is replaced by a uniformly random function $R \gets \mathcal{R}(n, n)$, so every encryption returns $\big(r, R(r) \oplus m\big)$.
+
+We prove CPA security in two phases:
+- **Phase 1:** prove $G_b \approx_c H_b$ for each fixed $b \in \{0,1\}$ by reduction to PRF security.
+- **Phase 2:** prove $H_0 \approx_s H_1$ by bounding the probability of a nonce collision.
+
+#### Phase 1: Computational Indistinguishability ($G_b \approx_c H_b$)
+Assume $\mathcal{F}$ is a secure PRF family, and fix $b \in \{0,1\}$.
+Suppose for contradiction that there exists a PPT CPA adversary $\mathcal{A}$ distinguishing $G_b$ from $H_b$ with non-negligible advantage:
+$$\left|\Pr[G_b = 1] - \Pr[H_b = 1]\right| = \varepsilon(\lambda)$$
+
+We construct a PPT distinguisher (reduction) $\mathcal{B}^{\mathcal{O}}(1^\lambda)$ against the PRF security of $\mathcal{F}$.
+The PRF challenger $\mathcal{C}$ grants $\mathcal{B}$ oracle access to $\mathcal{O}$, where:
+$$\mathcal O = F_k \qquad \text{or} \qquad \mathcal O = R$$
+$\mathcal{B}$ runs $\mathcal{A}$ internally and answers its queries using $\mathcal{O}$:
+1. **Ordinary encryption queries (before and after the challenge):** whenever $\mathcal{A}$ sends a plaintext $m \in \{0,1\}^n$, $\mathcal{B}$ samples a fresh nonce $r \gets U_n$, queries $z = \mathcal{O}(r)$ from $\mathcal{C}$, and returns:
+$$\boxed{c = (r,\ z \oplus m)}$$
+2. **Challenge phase:** when $\mathcal{A}$ submits $(m_0^*, m_1^*)$, $\mathcal{B}$ samples $r^* \gets U_n$, queries $z^* = \mathcal{O}(r^*)$, and returns $c^* = (r^*, z^* \oplus m_b^*)$ using the fixed bit $b$.
+3. **Output:** when $\mathcal{A}$ outputs its guess bit $b'$, $\mathcal{B}$ forwards the exact same bit $b'$ to $\mathcal{C}$.
+
+![[CR_UNICO_prf_otp_cpa_reduction.svg|640]]
+
+From $\mathcal{A}$'s point of view, $\mathcal{B}$ perfectly simulates $G_b$ when $\mathcal{O} = F_k$ and perfectly simulates $H_b$ when $\mathcal{O} = R$; meanwhile, $\mathcal{B}$ interacts with $\mathcal{C}$ as a valid PRF distinguisher.
+Because $\mathcal{B}$ outputs the same bit as $\mathcal{A}$, the output probabilities match identically in both worlds:
+$$\boxed{\Pr\big[\mathcal B^{F_k}(1^\lambda) = 1\big] = \Pr[G_b = 1]}, \qquad \boxed{\Pr\big[\mathcal B^{R}(1^\lambda) = 1\big] = \Pr[H_b = 1]}$$
+Computing $\mathcal{B}$'s PRF distinguishing advantage gives:
+$$\begin{aligned} \operatorname{Adv}_{\mathcal B}^{\mathrm{PRF}}(\lambda) &= \Big|\Pr\big[\mathcal B^{F_k}(1^\lambda) = 1\big] - \Pr\big[\mathcal B^{R}(1^\lambda) = 1\big]\Big| \\ &= \big|\Pr[G_b = 1] - \Pr[H_b = 1]\big| \\ &= \boxed{\varepsilon(\lambda)} \end{aligned}$$
+Since $\mathcal{B}$ runs the PPT adversary $\mathcal{A}$ once and performs only polynomially many oracle queries, uniform nonce samplings, and XOR operations, $\mathcal{B}$ is PPT.
+Achieving a non-negligible advantage $\varepsilon(\lambda)$ contradicts the hypothesis that $\mathcal{F}$ is a secure PRF.
+Consequently, for each fixed $b \in \{0,1\}$:
+$$\boxed{G_b \approx_c H_b} \qquad \square$$
+
+#### Phase 2: Statistical Indistinguishability ($H_0 \approx_s H_1$)
+In both $H_0$ and $H_1$, every encryption uses the same uniformly random function $R \gets \mathcal{R}(n, n)$; the only difference between the two games is whether the challenge encrypts $m_0^*$ or $m_1^*$.
+Because $R$ assigns independent uniform pads to distinct inputs, the adversary can learn information about $m_b^*$ only if the challenge nonce $r^*$ coincides with the nonce $r_i$ used in some ordinary encryption query (either before or after the challenge).
+
+![[CR_UNICO_prf_otp_bad_event.svg|640]]
+
+Let $q = q(\lambda) = \operatorname{poly}(\lambda)$ be an upper bound on the total number of encryptions (all ordinary encryption queries plus the challenge encryption).
+Define the **bad event** that the challenge nonce $r^*$ collides with at least one ordinary query nonce $r_i$:
+$$\boxed{\mathrm{BAD} := \big\{\exists i : r_i = r^*\big\}}$$
+
+- **When $\mathrm{BAD}$ does not occur ($\overline{\mathrm{BAD}}$):** no ordinary encryption query ever uses $r^*$.
+  Because $R$ is uniformly random and $r^*$ is distinct from every ordinary nonce, the challenge pad:
+$$z^* = R(r^*) \sim U_n$$
+  is completely uniform and independent of all other pads observed by $\mathcal{A}$.
+  In the challenge ciphertext component:
+$$c_2^* = z^* \oplus m_b^*$$
+  once we fix the message $m_b^*$ and any target string $w \in \{0,1\}^n$, the only free random variable is the uniform pad $z^*$, and exactly one value ($z^* = w \oplus m_b^*$) produces $w$.
+  Therefore, for every $w \in \{0,1\}^n$, the challenge distribution is identical regardless of $b$:
+$$\begin{aligned} \Pr[c_2^* = w \mid \overline{\mathrm{BAD}},\, b = 0] &= 2^{-n} \\ \Pr[c_2^* = w \mid \overline{\mathrm{BAD}},\, b = 1] &= 2^{-n} \end{aligned}$$
+  Thus, conditioned on $\overline{\mathrm{BAD}}$, the two games behave identically ($H_0 \equiv H_1$).
+
+Because $H_0$ and $H_1$ can differ only when $\mathrm{BAD}$ occurs, their statistical distance—and hence the advantage of any adversary (even unbounded, as long as it makes at most $q$ queries)—is bounded by $\Pr[\mathrm{BAD}]$:
+$$\boxed{\big|\Pr[H_0 = 1] - \Pr[H_1 = 1]\big| \le \operatorname{SD}(H_0; H_1) \le \Pr[\mathrm{BAD}]}$$
+
+To bound $\Pr[\mathrm{BAD}]$, consider all $q$ nonces sampled independently from $U_n$.
+For any specific pair of distinct indices $i < j$, the probability that $r_i$ and $r_j$ collide is $\Pr[r_i = r_j] = 2^{-n}$.
+Counting all possible unordered pairs among the $q$ sampled nonces gives:
+$$\binom{q}{2} = \frac{q(q - 1)}{2}$$
+Applying the union bound over all pairs (since a collision with $r^*$ is a special case of *some* pair colliding):
+$$\begin{aligned} \Pr[\mathrm{BAD}] &\le \Pr\big[\exists\, 1 \le i < j \le q : r_i = r_j\big] \\ &\le \sum_{1 \le i < j \le q} \Pr[r_i = r_j] \\ &= \boxed{\binom{q}{2} \cdot 2^{-n}} \end{aligned}$$
+Since $q = \operatorname{poly}(\lambda)$ (so $\binom{q}{2} = \operatorname{poly}(\lambda)$) and $2^{-n} = \operatorname{negl}(\lambda)$ by hypothesis, closure of negligible functions under polynomial scaling yields:
+$$\boxed{\Pr[\mathrm{BAD}] \le \operatorname{negl}(\lambda)}$$
+Therefore:
+$$\boxed{H_0 \approx_s H_1} \qquad \square$$
+
+#### Combining the Hybrid Chain
+Combining Phases 1 and 2 (using $H_0 \approx_s H_1 \implies H_0 \approx_c H_1$) gives the full chain:
+$$\boxed{G_0 \approx_c H_0 \approx_s H_1 \approx_c G_1}$$
+Applying the triangle inequality:
+$$\begin{aligned} \big|\Pr[G_0 = 1] - \Pr[G_1 = 1]\big| &\le \underbrace{\big|\Pr[G_0 = 1] - \Pr[H_0 = 1]\big|}_{\text{PRF security}} + \underbrace{\big|\Pr[H_0 = 1] - \Pr[H_1 = 1]\big|}_{\text{Nonce collision bound}} + \underbrace{\big|\Pr[H_1 = 1] - \Pr[G_1 = 1]\big|}_{\text{PRF security}} \\ &\le \operatorname{negl}_0(\lambda) + \operatorname{negl}_{\mathrm{stat}}(\lambda) + \operatorname{negl}_1(\lambda) \\ &= \operatorname{negl}(\lambda) \end{aligned}$$
+Since the sum of three negligible functions is negligible:
+$$\boxed{\Pi \text{ is CPA-secure}} \qquad \blacksquare$$

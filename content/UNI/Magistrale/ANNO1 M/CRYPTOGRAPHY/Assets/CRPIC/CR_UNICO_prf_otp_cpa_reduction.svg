@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 475" role="img" aria-labelledby="red-title red-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="red-title">PRF Reduction for Phase 1 of PRF-OTP CPA Security</title>
+  <desc id="red-desc">Security reduction showing PPT Adversary A (CPA game), PPT Reduction B (with fixed bit b), and PRF Challenger C providing oracle O which is either F_k (World 0, simulating G_b) or a uniformly random function R (World 1, simulating H_b). On every encryption query m before or after the challenge, B samples r from U_n, queries z = O(r), and returns (r, z XOR m). On challenge (m_0*, m_1*), B samples r* from U_n, queries z* = O(r*), and returns (r*, z* XOR m_b*). Finally B forwards A's output bit b prime to C.</desc>
+  <defs>
+    <marker id="red-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+    <marker id="red-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="red-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#c98a0b"/>
+    </marker>
+    <marker id="red-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="473" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Lifelines -->
+  <path d="M114 82 V408 M340 82 V408 M566 82 V408" fill="none" stroke="#d6d0c4" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Actor Headers -->
+  <rect x="24" y="20" width="180" height="60" rx="11" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="114" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9f1239">PPT Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan></text>
+  <text x="114" y="66" text-anchor="middle" font-size="12" fill="#7f1d1d">CPA adversary</text>
+
+  <rect x="250" y="20" width="180" height="60" rx="11" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="340" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">Reduction <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan><tspan baseline-shift="super" font-size="10.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan></text>
+  <text x="340" y="66" text-anchor="middle" font-size="12" font-weight="600" fill="#4338ca">Fixed bit <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> ∈ {0, 1}</text>
+
+  <rect x="476" y="20" width="180" height="60" rx="11" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="566" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">PRF Challenger <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</tspan></text>
+  <text x="566" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1f6f66"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>  or  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan></text>
+
+  <!-- Phase 1 Band: Encryption Queries (before & after challenge) -->
+  <rect x="24" y="96" width="632" height="128" rx="11" fill="#f5f3ef" stroke="#c7c0b4" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="340" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">ENCRYPTION QUERIES — BEFORE &amp; AFTER CHALLENGE (repeat poly(λ) times)</text>
+
+  <!-- A -> B : m -->
+  <path d="M114 132 H332" fill="none" stroke="#57534e" stroke-width="2" marker-end="url(#red-slate)"/>
+  <rect x="196" y="121" width="56" height="20" rx="10" fill="#ffffff" stroke="#d6d0c4" stroke-width="1"/>
+  <text x="224" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan></text>
+
+  <!-- B internal: r <- U_n -->
+  <rect x="282" y="144" width="116" height="24" rx="7" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="340" y="160" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></text>
+
+  <!-- B -> C : r -->
+  <path d="M398 156 H558" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#red-indigo)"/>
+  <rect x="454" y="145" width="44" height="20" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="476" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan></text>
+
+  <!-- C -> B : z = O(r) -->
+  <path d="M566 184 H348" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#red-indigo)"/>
+  <rect x="415" y="173" width="90" height="21" rx="10.5" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="460" y="188" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>)</text>
+
+  <!-- B -> A : (r, z XOR m) -->
+  <path d="M340 206 H122" fill="none" stroke="#57534e" stroke-width="2" marker-end="url(#red-slate)"/>
+  <rect x="164" y="195" width="126" height="22" rx="11" fill="#ffffff" stroke="#d6d0c4" stroke-width="1"/>
+  <text x="227" y="210" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1d1a">(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan>)</text>
+
+  <!-- Phase 2 Band: Challenge Query -->
+  <rect x="24" y="236" width="632" height="128" rx="11" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.5"/>
+  <text x="340" y="254" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92600a">CHALLENGE PHASE  (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan> encrypts fixed message <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>*)</text>
+
+  <!-- A -> B : (m_0*, m_1*) -->
+  <path d="M114 272 H332" fill="none" stroke="#c98a0b" stroke-width="2" marker-end="url(#red-amber)"/>
+  <rect x="174" y="261" width="100" height="21" rx="10.5" fill="#ffffff" stroke="#e7d3a3" stroke-width="1"/>
+  <text x="224" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#92600a">(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9">0</tspan>*, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9">1</tspan>*)</text>
+
+  <!-- B internal: r* <- U_n -->
+  <rect x="282" y="284" width="116" height="24" rx="7" fill="#ffffff" stroke="#c98a0b" stroke-width="1.2"/>
+  <text x="340" y="300" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92600a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>* ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></text>
+
+  <!-- B -> C : r* -->
+  <path d="M398 296 H558" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#red-indigo)"/>
+  <rect x="454" y="285" width="44" height="20" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="476" y="299" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>*</text>
+
+  <!-- C -> B : z* = O(r*) -->
+  <path d="M566 324 H348" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#red-indigo)"/>
+  <rect x="410" y="313" width="100" height="21" rx="10.5" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="460" y="328" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>* = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>*)</text>
+
+  <!-- B -> A : (r*, z* XOR m_b*) -->
+  <path d="M340 346 H122" fill="none" stroke="#c98a0b" stroke-width="2" marker-end="url(#red-amber)"/>
+  <rect x="154" y="335" width="146" height="22" rx="11" fill="#ffffff" stroke="#e7d3a3" stroke-width="1"/>
+  <text x="227" y="350" text-anchor="middle" font-size="13" font-weight="700" fill="#92600a">(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>*, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>* ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>*)</text>
+
+  <!-- Final Guess & Forward -->
+  <path d="M114 390 H332" fill="none" stroke="#e05a6d" stroke-width="2.2" marker-end="url(#red-rose)"/>
+  <rect x="172" y="378" width="104" height="23" rx="11.5" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="224" y="394" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">Output <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′</text>
+
+  <path d="M340 390 H558" fill="none" stroke="#e05a6d" stroke-width="2.2" marker-end="url(#red-rose)"/>
+  <rect x="396" y="378" width="114" height="23" rx="11.5" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="453" y="394" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">Forward <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′</text>
+
+  <!-- Bottom World Mapping Strip -->
+  <rect x="24" y="420" width="632" height="38" rx="9" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="340" y="444" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>  ⇒  simulates <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> (Real)     |     <tspan fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>  ⇒  simulates <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan> (Ideal)</tspan></text>
+</svg>

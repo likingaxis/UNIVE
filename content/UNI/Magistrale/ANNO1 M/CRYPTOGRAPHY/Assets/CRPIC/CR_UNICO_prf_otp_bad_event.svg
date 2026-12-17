@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="bad-title bad-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="bad-title">Fresh Nonce vs. Repeated Challenge Nonce (Event BAD in Hybrid H_b)</title>
+  <desc id="bad-desc">Two-panel comparison for Phase 2 of PRF-OTP CPA security in hybrid H_b using a uniformly random function R. Left panel (not BAD, fresh challenge nonce): ordinary queries use nonces 010 and 111 while the challenge uses a fresh nonce r* = 001, so pad z* = R(001) is uniform and independent, hiding m_b* perfectly (H_0 identical to H_1). Right panel (BAD, repeated challenge nonce): the challenge reuses nonce r* = 010 already used in Encryption 1, reusing pad R(010) = 110; since A knows m_1 and c_2 = 110 XOR m_1, A recovers pad 110 and uncovers m_b*.</desc>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="388" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- LEFT PANEL: NOT BAD (Fresh Challenge Nonce) -->
+  <rect x="20" y="20" width="310" height="350" rx="12" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.8"/>
+  <rect x="20" y="20" width="310" height="44" rx="12" fill="#e6f4f1"/>
+  <rect x="20" y="50" width="310" height="14" fill="#e6f4f1"/>
+  <line x1="20" y1="64" x2="330" y2="64" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="175" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">NO COLLISION (not BAD)</text>
+  <text x="175" y="57" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f6f66">Fresh challenge nonce: <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>* ≠ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> for all <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan></text>
+
+  <!-- Left Table Header -->
+  <text x="80" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">QUERY</text>
+  <text x="176" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">NONCE <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan></text>
+  <text x="262" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">PAD <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>)</text>
+
+  <!-- Left Row 1 -->
+  <rect x="34" y="98" width="282" height="32" rx="7" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.1"/>
+  <text x="80" y="119" text-anchor="middle" font-size="12.5" fill="#1f1d1a">Enc query 1</text>
+  <text x="176" y="119" text-anchor="middle" font-size="13" font-weight="600" fill="#1f1d1a">010</text>
+  <text x="262" y="119" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">110</text>
+
+  <!-- Left Row 2 -->
+  <rect x="34" y="136" width="282" height="32" rx="7" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.1"/>
+  <text x="80" y="157" text-anchor="middle" font-size="12.5" fill="#1f1d1a">Enc query 2</text>
+  <text x="176" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#1f1d1a">111</text>
+  <text x="262" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">001</text>
+
+  <!-- Left Row 3: Challenge (fresh!) -->
+  <rect x="34" y="178" width="282" height="40" rx="8" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="80" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">Challenge</text>
+  <text x="176" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59">001</text>
+  <text x="262" y="203" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">101 (new)</text>
+
+  <!-- Left Explanation Box -->
+  <rect x="34" y="232" width="282" height="122" rx="9" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.1"/>
+  <text x="175" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">Independent fresh pad <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>* = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>*) ~ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></text>
+  <text x="175" y="276" text-anchor="middle" font-size="12" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>* = 001 was never queried before.</text>
+  <text x="175" y="295" text-anchor="middle" font-size="12" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="9">2</tspan>* = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>* ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>* acts as a true OTP:</text>
+  <text x="175" y="314" text-anchor="middle" font-size="12" fill="#1f1d1a">every <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">w</tspan> ∈ {0,1}<tspan baseline-shift="super" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan> occurs with prob. 2<tspan baseline-shift="super" font-size="9">−<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></tspan>.</text>
+  <text x="175" y="340" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">Result:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9">0</tspan> ≡ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9">1</tspan>  (zero leakage)</text>
+
+  <!-- RIGHT PANEL: BAD (Repeated Challenge Nonce) -->
+  <rect x="350" y="20" width="310" height="350" rx="12" fill="#ffffff" stroke="#e05a6d" stroke-width="1.8"/>
+  <rect x="350" y="20" width="310" height="44" rx="12" fill="#fbecee"/>
+  <rect x="350" y="50" width="310" height="14" fill="#fbecee"/>
+  <line x1="350" y1="64" x2="660" y2="64" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="505" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">NONCE COLLISION (Event BAD)</text>
+  <text x="505" y="57" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7f1d1d">Repeated nonce: ∃ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> with <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan><tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>*</text>
+
+  <!-- Right Table Header -->
+  <text x="410" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">QUERY</text>
+  <text x="506" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">NONCE <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan></text>
+  <text x="592" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">PAD <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>)</text>
+
+  <!-- Right Row 1: Collision match! -->
+  <rect x="364" y="98" width="282" height="32" rx="7" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.5"/>
+  <text x="410" y="119" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92600a">Enc query 1</text>
+  <text x="506" y="119" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">010</text>
+  <text x="592" y="119" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">110</text>
+
+  <!-- Right Row 2 -->
+  <rect x="364" y="136" width="282" height="32" rx="7" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.1"/>
+  <text x="410" y="157" text-anchor="middle" font-size="12.5" fill="#1f1d1a">Enc query 2</text>
+  <text x="506" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#1f1d1a">111</text>
+  <text x="592" y="157" text-anchor="middle" font-size="13" font-weight="600" fill="#57534e">001</text>
+
+  <!-- Right Row 3: Challenge (collides!) -->
+  <rect x="364" y="178" width="282" height="40" rx="8" fill="#fbecee" stroke="#e05a6d" stroke-width="1.6"/>
+  <text x="410" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239">Challenge</text>
+  <text x="506" y="203" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">010 ⚠</text>
+  <text x="592" y="203" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9f1239">110 (same!)</text>
+
+  <!-- Right Explanation Box -->
+  <rect x="364" y="232" width="282" height="122" rx="9" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.1"/>
+  <text x="505" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">Same nonce ⇒ same pad <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(010) = 110</text>
+  <text x="505" y="276" text-anchor="middle" font-size="12" fill="#1f1d1a">From query 1, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan> knows <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9">1</tspan> and <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="9">2</tspan> = 110 ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9">1</tspan>,</text>
+  <text x="505" y="295" text-anchor="middle" font-size="12" fill="#1f1d1a">so <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan> recovers pad 110 = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="9">2</tspan> ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9">1</tspan></text>
+  <text x="505" y="314" text-anchor="middle" font-size="12" fill="#1f1d1a">and computes <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan baseline-shift="sub" font-size="9">2</tspan>* ⊕ 110 = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>* directly!</text>
+  <text x="505" y="340" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">Occurs with prob.  Pr[BAD] ≤ C(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">q</tspan>, 2)·2<tspan baseline-shift="super" font-size="9">−<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></tspan></text>
+</svg>
