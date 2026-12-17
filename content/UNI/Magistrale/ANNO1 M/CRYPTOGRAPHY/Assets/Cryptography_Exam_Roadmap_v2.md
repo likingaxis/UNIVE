@@ -54,23 +54,23 @@ Le prove esplicitamente omesse dal professore: enunciato, ipotesi e intuizione, 
 
 
 ### 22 dicembre–4 gennaio: studio prevalente, Network distribuito
-| Data | Crypto h | Network h | Obiettivo / esercizio |
-|---|---:|---:|---|
-| Mar 22 | 5 | 0 | M8 UF-CMA, CBC-MAC; E11 o E12 |
-| Mer 23 | 5 | 0 | M9 CCA/AUTH/EtM, E13–14 (selezione) |
-| Gio 24 | 0 | 0 | Riposo |
-| Ven 25 | 0 | 0 | Riposo |
-| Sab 26 | 4 | 1 | M10 CRH, fixed/variable MD e riduzione; E15 solo se tempo |
-| Dom 27 | 3 | 1 | M11 number theory, gruppi, moduli, E17 |
-| Lun 28 | 4 | 1 | M11 DL/CDH/DDH, QR, KE e E18 |
-| Mar 29 | 4 | 1 | M11 RSA/TDP/ElGamal, CPA/CCA; E19 e/o E20 |
-| Mer 30 | 4 | 1 | M12 firme, E22/23 se confermate |
-| Gio 31 | 0 | 0 | Riposo |
-| Ven 1 gen | 0 | 0 | Riposo |
-| Sab 2 | 4 | 1 | M13 ROM/identification, E24/25 se confermati |
-| Dom 3 | 4 | 1 | M14 nuovi temi effettivamente trattati; E26 se pertinente |
-| Lun 4 | 4 | 1 | Buffer, completamento e checkpoint misto; mini prova 90–120m se copertura sufficiente |
-| Totale | 41 | 8 | Scadenza studio 4 gennaio |
+| Data      | Crypto h | Network h | Obiettivo / esercizio                                                                 |
+| --------- | -------: | --------: | ------------------------------------------------------------------------------------- |
+| Mar 22    |        5 |         0 | M8 UF-CMA, CBC-MAC; E11 o E12                                                         |
+| Mer 23    |        5 |         0 | M9 CCA/AUTH/EtM, E13–14 (selezione)                                                   |
+| Gio 24    |        0 |         0 | Riposo                                                                                |
+| Ven 25    |        0 |         0 | Riposo                                                                                |
+| Sab 26    |        4 |         1 | M10 CRH, fixed/variable MD e riduzione; E15 solo se tempo                             |
+| Dom 27    |        3 |         1 | M11 number theory, gruppi, moduli, E17                                                |
+| Lun 28    |        4 |         1 | M11 DL/CDH/DDH, QR, KE e E18                                                          |
+| Mar 29    |        4 |         1 | M11 RSA/TDP/ElGamal, CPA/CCA; E19 e/o E20                                             |
+| Mer 30    |        4 |         1 | M12 firme, E22/23 se confermate                                                       |
+| Gio 31    |        0 |         0 | Riposo                                                                                |
+| Ven 1 gen |        0 |         0 | Riposo                                                                                |
+| Sab 2     |        4 |         1 | M13 ROM/identification, E24/25 se confermati                                          |
+| Dom 3     |        4 |         1 | M14 nuovi temi effettivamente trattati; E26 se pertinente                             |
+| Lun 4     |        4 |         1 | Buffer, completamento e checkpoint misto; mini prova 90–120m se copertura sufficiente |
+| Totale    |       41 |         8 | Scadenza studio 4 gennaio                                                             |
 
 **Disponibilità di preparazione:** 69h Crypto + 8h Network = 77h programmate (non includono lezioni/homework). La teoria Network non è stata diagnosticata: 8 ore sono un minimo di mantenimento proposto, non garanzia di copertura. Rivalutare il carico dopo il 13 dicembre. Se servono più ore Network, sottrarle ai blocchi meno prioritari o scegliere consapevolmente un altro appello; non superare automaticamente il limite.
 
