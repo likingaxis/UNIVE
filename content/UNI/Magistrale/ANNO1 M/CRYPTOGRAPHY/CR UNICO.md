@@ -1770,3 +1770,4 @@ Applying the triangle inequality:
 $$\begin{aligned} \big|\Pr[G_0 = 1] - \Pr[G_1 = 1]\big| &\le \underbrace{\big|\Pr[G_0 = 1] - \Pr[H_0 = 1]\big|}_{\text{PRF security}} + \underbrace{\big|\Pr[H_0 = 1] - \Pr[H_1 = 1]\big|}_{\text{Nonce collision bound}} + \underbrace{\big|\Pr[H_1 = 1] - \Pr[G_1 = 1]\big|}_{\text{PRF security}} \\ &\le \operatorname{negl}_0(\lambda) + \operatorname{negl}_{\mathrm{stat}}(\lambda) + \operatorname{negl}_1(\lambda) \\ &= \operatorname{negl}(\lambda) \end{aligned}$$
 Since the sum of three negligible functions is negligible:
 $$\boxed{\Pi \text{ is CPA-secure}} \qquad \blacksquare$$
+
