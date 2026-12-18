@@ -18,3 +18,7 @@ For the reduction to work, we must show that $B$ runs in probabilistic polynomia
 
 The hypothesis $H$ rules out an attacker like $B$, yet assuming $\neg T$ allowed us to build one.
 Since $H$ is given, we reject $\neg T$ and conclude that the construction is secure under $H$.
+
+
+1. \(\mathcal B\) perfectly simulates the experiment expected by \(\mathcal A\).
+2. \(\mathcal B\) outputs exactly the bit returned by \(\mathcal A\).
