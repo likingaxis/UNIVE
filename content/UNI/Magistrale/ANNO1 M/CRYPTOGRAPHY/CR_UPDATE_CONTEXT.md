@@ -18,7 +18,7 @@ All paths below are relative to `c:\Users\Luca\Desktop\UNI2\quartz\content\UNI\M
   - Slides (2026/27): `Assets/SLIDES/crypto_lecture<NN>_2627*.pdf`
   - Transcripts: `Assets/TRANSCRIPTION/CR LESSON <N> Transcripted.md`
   - Course index: [CR INDICE.md](<CR INDICE.md>)
-  - Persistent course memory: [CRYPTOGRAPHY.md](../_STUD2/MEMORIES/CRYPTOGRAPHY.md)
+  - Study method: [Charter](Assets/Cryptography_Study_Method_Charter.md)
   - Workspace rules: [AGENTS.md](../AGENTS.md)
   - Companion Antigravity skill & helper scripts: [cr-transcribe-update SKILL.md](../../../../../.agent/skills/cr-transcribe-update/SKILL.md)
 
@@ -107,9 +107,9 @@ Maintain the exact cleaned style of `crittografia unico.md` (`~297k` baseline, c
    Split directly from `crittografia unico.md` at the `# Part ... [Provisional — Bianco 2025/26]` heading so verified and provisional files never drift:
    - Keep `crittografia_L1_L13.md` updated for any `L1–L13` edits (or keep `crittografia_verified.md` / `crittografia_L14_plus.md` if verified lectures exceed ChatGPT's preferred single-file size around ~220k chars).
    - Regenerate `crittografia_post_L<K>.md` (or overwrite `crittografia_post_L13.md` / rename cleanly to match the new boundary `K`, removing stale split files only if authorized) containing strictly the remaining `[Provisional — Bianco 2025/26]` part. Verify even `$` / `$$` counts on every generated split file.
-3. **Update `CR INDICE.md` & course memory (`AGENTS.md` compliance):**
+3. **Update `CR INDICE.md` within the authorized scope.**
    - Ensure `CR INDICE.md` lists the slide PDF + `CR LESSON <N> Transcripted.md` with date/provenance.
-   - Add a concise factual bullet in [CRYPTOGRAPHY.md](../_STUD2/MEMORIES/CRYPTOGRAPHY.md) (`§11`) recording what lectures/files were imported/promoted into `crittografia unico.md`, **without** changing study-completion or understanding status.
+   - Report imported files in the handoff. Importing material does not demonstrate learning.
    - Report clickable `file:///` links, lines/chars before & after, promoted Part V topics, omitted proofs/exam cues added, and any remaining audio/slide gaps.
 
 ---
