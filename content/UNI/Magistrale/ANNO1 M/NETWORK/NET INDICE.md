@@ -27,6 +27,7 @@
 - [Module 1 AI Study Context — Access Networks (`MOD1_AI_CONTEXT.md`)](<FIRST MODULE/MOD1_AI_CONTEXT.md>) — self-contained English AI-tutor reference reconstructing `L01`–`L07` (Prof. Francesca Cuomo) from `qwen3` transcripts, Decks `01`–`04`, `Dashboards.pptx` Slides 1–20, and historical exam papers, with inline English SVG briefs, asset pointers, checkpoints, unseen simulation pool, and separate linked answer key.
 - [NET UNICO](NET%20UNICO.md) is the student’s personal theory draft. Keep it separate from the AI references.
 - [[NET REVIEW 03-04 - PON and Wireless|PON and Wireless Infrastructures - Study and Test Review]] — *(note: `.md` file not currently present on disk; its 4 diagrams `net-review-0304-*.svg` remain in `Assets/NET PIC/`)*.
+- [Exam roadmap for both modules](Assets/Network_Infrastructures_Exam_Roadmap.md) - LearnHarness snapshot with 10 study blocks and the December 2026 to January 2027 calendar.
 - [Module 2 study method](Assets/Network_Infrastructures_Module2_Study_Method_Charter.md) and [study roadmap](Assets/Network_Infrastructures_Module2_Study_Roadmap.md), including the screened question bank and readiness tracker.
 - [[SECOND MODULE/NET LESSON 8|Lesson 8 — Introduction to Transport Networks]] — student-maintained notes, editorially cleaned on 6 November 2026, with local SVG diagrams, original slide figures and source links.
 - [[SECOND MODULE/NET LESSON 9|Lesson 9 — Optical Networks]] — student-maintained notes, editorially revised on 15 November 2026, with local SVG diagrams, original NI02 figures and source links.
