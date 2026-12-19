@@ -1,4 +1,4 @@
-﻿## Parte 1
+## Parte 1
 
 Okay, so as always, first of all, let's do a quick summary of the topics that we have covered in the previous lecture. So I remind you that we have started understanding this new technology that is called MPS, that stands for Multi-Waveguide Level Switching.
 

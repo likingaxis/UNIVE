@@ -1,4 +1,4 @@
-﻿## Parte 1 (00:00 - 35:36)
+## Parte 1 (00:00 - 35:36)
 
 Quite slippery. Be careful. I asked the cleaning service to dry the the floor, but at the moment is a bit dangerous. So be careful. Okay. Today, some of your colleagues asked me about the homework. Honestly, I didn't remember that they. The homework was released. Generally, what Pietro does is to publish on Moodle, so the text on Moodle, and with all the details and explanations on how to ask for assistance and how to deliver the deliverable. So this is the way the homework will be released. So it will be announced by mail, and you will find the text on Moodle.
 
