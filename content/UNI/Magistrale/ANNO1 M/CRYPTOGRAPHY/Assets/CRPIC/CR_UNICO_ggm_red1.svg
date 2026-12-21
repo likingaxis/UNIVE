@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 355" role="img" aria-labelledby="gred1-title gred1-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="gred1-title">GGM First Reduction: Game 0 vs. Game 1 (Inductive Hypothesis)</title>
+  <desc id="gred1-desc">First reduction of the GGM inductive step between PPT Adversary A, PPT Reduction B, and Challenger C providing an (m-1)-bit oracle O which is either F'_k (real) or R' (random). On each adaptive query (x, y) from A, B forwards y to O, receives s = O(y), computes G_x(s), and sends G_x(s) back to A. Finally B forwards A's decision bit b prime to C. When O = F'_k this simulates Game 0; when O = R' this simulates Game 1.</desc>
+  <defs>
+    <marker id="gr1-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#57534e"/>
+    </marker>
+    <marker id="gr1-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="gr1-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="353" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Lifelines -->
+  <path d="M112 78 V292 M340 78 V292 M568 78 V292" fill="none" stroke="#d6d0c4" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Actor Headers -->
+  <rect x="24" y="20" width="176" height="56" rx="11" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="112" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9f1239">PPT Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan></text>
+  <text x="112" y="64" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Queries (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>) ∈ {0,1}<tspan baseline-shift="super" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan></text>
+
+  <rect x="252" y="20" width="176" height="56" rx="11" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="340" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">Reduction <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan><tspan baseline-shift="super" font-size="10.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan></text>
+  <text x="340" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4338ca">Attacks (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan> − 1)-bit PRF <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>′<tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan></text>
+
+  <rect x="480" y="20" width="176" height="56" rx="11" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="568" y="45" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">Challenger <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</tspan></text>
+  <text x="568" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#1f6f66"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>′<tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>  or  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>′</text>
+
+  <!-- Adaptive Query Loop Box -->
+  <rect x="24" y="92" width="632" height="142" rx="11" fill="#f5f3ef" stroke="#c7c0b4" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="340" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#57534e">ADAPTIVE QUERIES (repeat up to q(λ) = poly(λ) times)</text>
+
+  <!-- A -> B : (x, y) -->
+  <path d="M112 132 H332" fill="none" stroke="#57534e" stroke-width="2" marker-end="url(#gr1-slate)"/>
+  <rect x="174" y="121" width="100" height="22" rx="11" fill="#ffffff" stroke="#d6d0c4" stroke-width="1"/>
+  <text x="224" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#1f1d1a">(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>)</text>
+
+  <!-- B -> C : y -->
+  <path d="M340 148 H560" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#gr1-indigo)"/>
+  <rect x="394" y="137" width="122" height="22" rx="11" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="455" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> ∈ {0, 1}<tspan baseline-shift="super" font-size="8.5"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan>−1</tspan></text>
+
+  <!-- C -> B : s = O(y) -->
+  <path d="M568 180 H348" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#gr1-indigo)"/>
+  <rect x="404" y="169" width="102" height="22" rx="11" fill="#ffffff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="455" y="184" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>)</text>
+
+  <!-- B -> A : G_x(s) -->
+  <path d="M340 212 H120" fill="none" stroke="#57534e" stroke-width="2" marker-end="url(#gr1-slate)"/>
+  <rect x="160" y="200" width="128" height="24" rx="12" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.2"/>
+  <text x="224" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#92600a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan>) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>))</text>
+
+  <!-- Final Guess & Forward -->
+  <path d="M112 268 H332" fill="none" stroke="#e05a6d" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#gr1-rose)"/>
+  <rect x="168" y="255" width="112" height="24" rx="12" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="224" y="271" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">guess <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ ∈ {0, 1}</text>
+
+  <path d="M340 268 H560" fill="none" stroke="#e05a6d" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#gr1-rose)"/>
+  <rect x="402" y="255" width="106" height="24" rx="12" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="455" y="271" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">forward <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′</text>
+
+  <!-- Bottom World Mapping Strip -->
+  <rect x="24" y="302" width="632" height="36" rx="9" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.2"/>
+  <text x="340" y="325" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>′<tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>  ⇒  simulates Game<tspan baseline-shift="sub" font-size="9">0</tspan>     |     <tspan fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">O</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>′  ⇒  simulates Game<tspan baseline-shift="sub" font-size="9">1</tspan></tspan></text>
+</svg>

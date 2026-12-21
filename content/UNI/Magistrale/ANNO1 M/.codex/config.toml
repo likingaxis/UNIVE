@@ -1,0 +1,15 @@
+[mcp_servers.study_kit]
+command = "node"
+args = ["--input-type=module", "-e", '''
+import fs from 'node:fs'
+import path from 'node:path'
+import {pathToFileURL} from 'node:url'
+let dir=process.cwd()
+while (!fs.existsSync(path.join(dir,'.codex/study-kit/bridge.mjs'))) {
+  if (dir===path.dirname(dir)||fs.existsSync(path.join(dir,'.git'))) throw Error('Open the study workspace')
+  dir=path.dirname(dir)
+}
+await import(pathToFileURL(path.join(dir,'.codex/study-kit/bridge.mjs')))
+''']
+startup_timeout_sec = 20
+tool_timeout_sec = 45

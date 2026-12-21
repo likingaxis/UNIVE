@@ -2,6 +2,8 @@
 
 Apply the study workflows below only to personal university study, course planning and note work in this vault. Use the current request and the active conversation to distinguish a real lesson from a quoted example. For software work, plugin configuration, tests and unrelated tasks, skip tutoring, study tools and progress tracking. Keep the file safety rules in effect.
 
+For actual study in Codex, follow [Study Tutor](.agents/skills/study-tutor/SKILL.md) and [uni-sources](.agents/skills/uni-sources/SKILL.md). For course scheduling use [Study Planner](.agents/skills/study-planner/SKILL.md) and [uni-planner](.agents/skills/uni-planner/SKILL.md). The [Codex integration](.codex/study-kit/README.md) handles shared data, diagram output and interactive submissions. A Study Kit submission in a real lesson belongs to that question, even in a short follow-up. Never record demonstrations or software tests.
+
 ## Context and scope
 
 Management paths below are relative to the workspace root `ANNO1 M`. Teaching materials remain in `DISTRIBUTED SYSTEMS/`, `CRYPTOGRAPHY/` and `NETWORK/`.

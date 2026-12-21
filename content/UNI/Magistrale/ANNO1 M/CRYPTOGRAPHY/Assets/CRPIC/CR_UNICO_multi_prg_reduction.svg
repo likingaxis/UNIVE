@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="mprg-title mprg-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="mprg-title">Multiple-PRG Lemma — Hybrid Reduction</title>
+  <desc id="mprg-desc">Hybrid reduction diagram between PPT Adversary A, PPT Reduction B, and PRG Challenger C. B samples a uniform index i in {1, ..., t}, receives challenge z in {0,1}^(2 lambda) from C (either G(k) or U_(2 lambda)), samples uniform strings u_1 through u_(i-1) from U_(2 lambda) and uniform seeds k_(i+1) through k_t from U_lambda, sends the t-tuple (u_1, ..., u_(i-1), z, G(k_(i+1)), ..., G(k_t)) to A, and forwards A's output bit b prime to C. When z = G(k) this produces H_(i-1); when z is uniform this produces H_i; yielding advantage epsilon(lambda)/t(lambda).</desc>
+  <defs>
+    <marker id="mprg-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="mprg-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+    <marker id="mprg-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="428" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Lifelines -->
+  <path d="M112 76 V362 M340 76 V362 M568 76 V362" fill="none" stroke="#d6d0c4" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Actor Headers -->
+  <rect x="24" y="20" width="176" height="54" rx="11" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="112" y="44" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9f1239">PPT Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan></text>
+  <text x="112" y="63" text-anchor="middle" font-size="11.5" fill="#7f1d1d">Distinguishes <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="8.5">0</tspan> vs. <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">t</tspan></text>
+
+  <rect x="252" y="20" width="176" height="54" rx="11" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="340" y="44" text-anchor="middle" font-size="15.5" font-weight="700" fill="#312e81">Reduction <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan></text>
+  <text x="340" y="63" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4338ca">Attacks single PRG <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan></text>
+
+  <rect x="480" y="20" width="176" height="54" rx="11" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="568" y="44" text-anchor="middle" font-size="15.5" font-weight="700" fill="#115e59">PRG Challenger <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</tspan></text>
+  <text x="568" y="63" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f6f66"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="8.5">λ</tspan>)  or  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="8.5">2λ</tspan></text>
+
+  <!-- Step 1: B samples i <- {1, ..., t} -->
+  <rect x="234" y="92" width="212" height="32" rx="8" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.4"/>
+  <text x="340" y="113" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92600a">Sample <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> ← {1, …, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">t</tspan>} uniformly</text>
+
+  <!-- Step 2: C -> B : z in {0,1}^{2 lambda} -->
+  <path d="M568 152 H348" fill="none" stroke="#2a9d8f" stroke-width="2.2" marker-end="url(#mprg-teal)"/>
+  <rect x="372" y="138" width="182" height="26" rx="13" fill="#e6f4f1" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="463" y="156" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> ∈ {0,1}<tspan baseline-shift="super" font-size="9">2λ</tspan>  (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>) or <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">2λ</tspan>)</text>
+
+  <!-- Step 3: B samples left uniform blocks & right fresh seeds -->
+  <rect x="176" y="180" width="328" height="46" rx="9" fill="#eef0fb" stroke="#c7d2fe" stroke-width="1.4"/>
+  <text x="340" y="199" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Sample left slots:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="9">1</tspan>, …, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="9">−1</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">2λ</tspan></text>
+  <text x="340" y="218" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Sample right seeds:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="9">+1</tspan>, …, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">t</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">λ</tspan></text>
+
+  <!-- Step 4: B -> A : full t-tuple -->
+  <path d="M340 282 H120" fill="none" stroke="#4338ca" stroke-width="2.2" marker-end="url(#mprg-indigo)"/>
+  <rect x="66" y="244" width="320" height="28" rx="14" fill="#ffffff" stroke="#4338ca" stroke-width="1.5"/>
+  <text x="226" y="263" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="9">1</tspan>, …, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">u</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="9">−1</tspan>, <tspan fill="#92600a" font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="9">+1</tspan>), …, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">t</tspan>))</text>
+
+  <!-- Step 5: A -> B -> C : guess b' -->
+  <path d="M112 330 H332" fill="none" stroke="#e05a6d" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#mprg-rose)"/>
+  <rect x="168" y="317" width="112" height="24" rx="12" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="224" y="333" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">guess <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′ ∈ {0, 1}</text>
+
+  <path d="M340 330 H560" fill="none" stroke="#e05a6d" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#mprg-rose)"/>
+  <rect x="400" y="317" width="108" height="24" rx="12" fill="#fbecee" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="454" y="333" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">forward <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">b</tspan>′</text>
+
+  <!-- Bottom Verdict Strip -->
+  <rect x="24" y="374" width="632" height="38" rx="10" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.3"/>
+  <text x="340" y="398" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>) ⇒ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan><tspan baseline-shift="sub" font-size="9">−1</tspan>    |    <tspan fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">z</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9">2λ</tspan> ⇒ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">H</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan></tspan>    |    <tspan fill="#9f1239">Adv<tspan baseline-shift="super" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">B</tspan>(λ) = ε(λ) / <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">t</tspan>(λ)</tspan></text>
+</svg>

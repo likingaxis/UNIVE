@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="ggm-ind-title ggm-ind-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="ggm-ind-title">GGM Security Proof by Induction on Input Length</title>
+  <desc id="ggm-ind-desc">Overview of the GGM PRF security proof by induction on input length m. P(i) denotes that GGM is a secure PRF on i-bit inputs. The base case P(1) follows directly from single PRG security G(U_lambda) computationally indistinguishable from U_(2 lambda). Each inductive step P(i-1) implies P(i) across levels 2 to m uses two reductions: Game_0 (G_x(F'_k(y))) to Game_1 (G_x(R'(y))) via the inductive hypothesis, and Game_1 to Game_2 (R(x, y)) via the Multiple-PRG Lemma.</desc>
+  <defs>
+    <marker id="gi-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="gi-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#e05a6d"/>
+    </marker>
+    <marker id="gi-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#c98a0b"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="418" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top Statement Banner -->
+  <text x="340" y="34" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1f1d1a"><tspan font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan>)</tspan>:  GGM is a secure PRF on <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan>-bit inputs  ({0, 1}<tspan baseline-shift="super" font-size="10" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> → {0, 1}<tspan baseline-shift="super" font-size="10">λ</tspan>)</text>
+
+  <!-- Induction Chain Row -->
+  <!-- P(1) -->
+  <rect x="28" y="54" width="76" height="40" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="2"/>
+  <text x="66" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(1)</text>
+  <path d="M104 74 H136" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#gi-indigo)"/>
+
+  <!-- P(2) -->
+  <rect x="142" y="54" width="76" height="40" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="180" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(2)</text>
+  <path d="M218 74 H250" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#gi-indigo)"/>
+
+  <!-- P(3) -->
+  <rect x="256" y="54" width="76" height="40" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="294" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(3)</text>
+  <path d="M332 74 H356" fill="none" stroke="#4338ca" stroke-width="2"/>
+  <text x="378" y="79" text-anchor="middle" font-size="18" font-weight="700" fill="#57534e">…</text>
+  <path d="M400 74 H424" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#gi-indigo)"/>
+
+  <!-- P(m-1) -->
+  <rect x="430" y="54" width="96" height="40" rx="10" fill="#fbecee" stroke="#e05a6d" stroke-width="1.8"/>
+  <text x="478" y="79" text-anchor="middle" font-size="15.5" font-weight="700" fill="#9f1239"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan> − 1)</text>
+  <path d="M526 74 H562" fill="none" stroke="#e05a6d" stroke-width="2.4" marker-end="url(#gi-rose)"/>
+
+  <!-- P(m) -->
+  <rect x="568" y="54" width="84" height="40" rx="10" fill="#fbecee" stroke="#e05a6d" stroke-width="2"/>
+  <text x="610" y="79" text-anchor="middle" font-size="16" font-weight="700" fill="#9f1239"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan>)</text>
+
+  <!-- Middle Two Cards: Base Case vs Inductive Step -->
+  <!-- Base Case Card -->
+  <rect x="28" y="116" width="288" height="118" rx="12" fill="#ffffff" stroke="#2a9d8f" stroke-width="1.8"/>
+  <rect x="28" y="116" width="288" height="32" rx="12" fill="#e6f4f1"/>
+  <rect x="28" y="136" width="288" height="12" fill="#e6f4f1"/>
+  <line x1="28" y1="148" x2="316" y2="148" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="172" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#115e59">BASE CASE:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(1)</text>
+
+  <text x="172" y="172" text-anchor="middle" font-size="13" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(0) ∥ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(1) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>)</text>
+  <text x="172" y="195" text-anchor="middle" font-size="13" fill="#1f1d1a">Direct from PRG security:</text>
+  <text x="172" y="218" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9.5">λ</tspan>) ≈<tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan> <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan baseline-shift="sub" font-size="9.5">2λ</tspan></text>
+
+  <!-- Inductive Step Card -->
+  <rect x="334" y="116" width="318" height="118" rx="12" fill="#ffffff" stroke="#e05a6d" stroke-width="1.8"/>
+  <rect x="334" y="116" width="318" height="32" rx="12" fill="#fbecee"/>
+  <rect x="334" y="136" width="318" height="12" fill="#fbecee"/>
+  <line x1="334" y1="148" x2="652" y2="148" stroke="#fecdd3" stroke-width="1.2"/>
+  <text x="493" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9f1239">INDUCTIVE STEP:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan> − 1) ⇒ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan>)</text>
+
+  <text x="493" y="172" text-anchor="middle" font-size="13" fill="#1f1d1a">Split input into (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>) ∈ {0,1} × {0,1}<tspan baseline-shift="super" font-size="9"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan>−1</tspan></text>
+  <text x="493" y="195" text-anchor="middle" font-size="13" font-weight="700" fill="#9f1239"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>) = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>′<tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>))</text>
+  <text x="493" y="218" text-anchor="middle" font-size="12.5" fill="#57534e">Proved via 3 games &amp; 2 reductions below</text>
+
+  <!-- Bottom Box: Two Reductions per Inductive Step -->
+  <rect x="28" y="254" width="624" height="146" rx="12" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.6"/>
+  <text x="340" y="278" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92600a">TWO REDUCTIONS PROVE EACH INDUCTIVE STEP</text>
+
+  <!-- Game 0 -->
+  <rect x="46" y="294" width="150" height="58" rx="9" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="121" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">Game<tspan baseline-shift="sub" font-size="9.5">0</tspan> (Real)</text>
+  <text x="121" y="339" text-anchor="middle" font-size="13.5" font-weight="600" fill="#4338ca"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>′<tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>))</text>
+
+  <!-- Bridge 1 -->
+  <text x="231" y="328" text-anchor="middle" font-size="20" font-weight="700" fill="#92600a">≈<tspan baseline-shift="sub" font-size="12" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan></text>
+
+  <!-- Game 1 -->
+  <rect x="265" y="294" width="150" height="58" rx="9" fill="#ffffff" stroke="#c98a0b" stroke-width="1.6"/>
+  <text x="340" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#92600a">Game<tspan baseline-shift="sub" font-size="9.5">1</tspan> (Hybrid)</text>
+  <text x="340" y="339" text-anchor="middle" font-size="13.5" font-weight="600" fill="#92600a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">G</tspan><tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>′(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>))</text>
+
+  <!-- Bridge 2 -->
+  <text x="449" y="328" text-anchor="middle" font-size="20" font-weight="700" fill="#92600a">≈<tspan baseline-shift="sub" font-size="12" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan></text>
+
+  <!-- Game 2 -->
+  <rect x="484" y="294" width="150" height="58" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.6"/>
+  <text x="559" y="317" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">Game<tspan baseline-shift="sub" font-size="9.5">2</tspan> (Ideal)</text>
+  <text x="559" y="339" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1f6f66"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>)</text>
+
+  <!-- Bottom Reduction Pills -->
+  <rect x="132" y="364" width="196" height="24" rx="12" fill="#ffffff" stroke="#e7d3a3" stroke-width="1.2"/>
+  <text x="230" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92600a">Red. 1: Inductive hypothesis</text>
+
+  <rect x="352" y="364" width="196" height="24" rx="12" fill="#ffffff" stroke="#e7d3a3" stroke-width="1.2"/>
+  <text x="450" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92600a">Red. 2: Multiple-PRG Lemma</text>
+</svg>

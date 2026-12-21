@@ -1,0 +1,68 @@
+<div id="study-widget-root" style="display:grid;gap:14px;padding-block:8px">
+  <h3></h3>
+  <div class="viz-row"><select class="form-select" aria-label="Corso"></select><span class="text-small text-muted"></span></div>
+  <div role="group" aria-label="Calendario mensile" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center"></div>
+  <div class="text-small text-muted">● Attività · ◆ Esame · ! Oltre 5 ore</div>
+  <hr>
+  <div aria-live="polite" style="display:grid;gap:9px"></div>
+</div>
+<script>
+(()=>{
+const data=/*PAYLOAD*/null;
+const root=document.getElementById("study-widget-root"), q=s=>root.querySelector(s);
+const filter=q("select"), grid=q("[role=group]"), detail=q("[aria-live]");
+const [year,month]=data.month.split("-").map(Number), start=new Date(year,month-1,1,12), count=new Date(year,month,0).getDate();
+const iso=i=>data.month+"-"+String(i).padStart(2,"0");
+const duration=n=>[n>=60?Math.floor(n/60)+" h":"",n%60?n%60+" min":""].filter(Boolean).join(" ")||"0 h";
+let day=data.today.startsWith(data.month)?Number(data.today.slice(-2)):Number(data.calendar[0]?.date.slice(-2)||1);
+const title=start.toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+q('h3').textContent=title[0].toUpperCase()+title.slice(1);
+filter.add(new Option("Tutti i corsi",""));
+for(const c of data.courses)filter.add(new Option(c.name,c.id));
+function put(parent,tag,text){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+for(const label of ["Lun","Mar","Mer","Gio","Ven","Sab","Dom"])put(grid,"span",label).className="text-small text-muted";
+const buttons=[];
+for(let i=1;i<=count;i++){
+ const b=put(grid,"button","");b.className="btn btn-block";
+ if(i===1)b.style.gridColumnStart=String((start.getDay()+6)%7+1);
+ if(iso(i)===data.today)b.setAttribute("aria-current","date");
+ b.onclick=()=>{day=i;update();store()};buttons.push(b)
+}
+function update(){
+ let total=0;
+ buttons.forEach((b,index)=>{
+  const n=index+1,date=iso(n), matches=id=>!filter.value||id===filter.value;
+  const items=(data.calendar.find(r=>r.date===date)?.items||[]).filter(x=>matches(x.courseId));
+  const exams=data.courses.filter(c=>matches(c.id)&&c.exam===date&&!items.some(x=>x.kind==="exam"&&x.courseId===c.id));
+  const mins=items.reduce((a,x)=>a+x.minutes,0);total+=mins;
+  const exam=exams.length||items.some(x=>x.kind==="exam");
+  b.replaceChildren();const text=put(b,"span",String(n));text.append(document.createElement("br"));
+  put(text,"span",exam?"◆":mins>300?"!":mins?"●":"·").className="text-small";
+  b.setAttribute("aria-pressed",String(n===day));
+  b.setAttribute("aria-label",date+" · "+duration(mins)+(exam?" · Esame":""));
+  if(day!==n)return;
+  detail.replaceChildren();
+  const label=new Date(year,month-1,n,12).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+  put(detail,"h3",label+(date===data.today?" · oggi":"")+" · "+duration(mins));
+  for(const c of exams)put(detail,"strong","Esame · "+c.name);
+  for(const x of items){
+   if(x.kind==="exam"){put(detail,"strong","Esame · "+x.courseName);continue}
+   const entry=put(detail,"div","");
+   put(entry,"strong",[x.courseName,...x.modules,duration(x.minutes)].join(" · "));
+   put(entry,"div",x.task)
+  }
+  if(!items.length&&!exams.length)put(detail,"div","Nessuna attività in piano.")
+ });
+ q(".text-muted").textContent=duration(total)+" in piano · revisione "+data.revision;
+}
+function store(){window.openai?.setWidgetState?.({modelContent:null,privateContent:{month:data.month,day,course:filter.value}})?.catch(()=>{})}
+function restore(s){
+ const v=s?.privateContent;
+ if(v?.month!==data.month||!Number.isInteger(v.day)||v.day<1||v.day>count)return;
+ day=v.day;filter.value=data.courses.some(c=>c.id===v.course)?v.course:"";update()
+}
+filter.onchange=()=>{update();store()};
+window.addEventListener("openai:set_globals",e=>restore(e.detail?.globals?.widgetState));
+update();restore(window.openai?.widgetState)
+})();
+</script>

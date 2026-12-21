@@ -1771,3 +1771,208 @@ $$\begin{aligned} \big|\Pr[G_0 = 1] - \Pr[G_1 = 1]\big| &\le \underbrace{\big|\P
 Since the sum of three negligible functions is negligible:
 $$\boxed{\Pi \text{ is CPA-secure}} \qquad \blacksquare$$
 
+## GGM Construction: Building a PRF from a PRG
+So far we have assumed that secure PRFs exist without constructing one explicitly.
+The **Goldreich–Goldwasser–Micali (GGM) construction** transforms any doubling pseudorandom generator:
+$$G : \{0,1\}^\lambda \longrightarrow \{0,1\}^{2\lambda}$$
+into a secure PRF family:
+$$\mathcal F = \left\{ F_k : \{0,1\}^m \longrightarrow \{0,1\}^\lambda \right\}_{k \in \{0,1\}^\lambda}$$
+for any polynomial input length $m = m(\lambda) = \operatorname{poly}(\lambda)$.
+This completes the foundational theoretical chain:
+$$\boxed{\text{OWF} \longrightarrow \text{PRG} \longrightarrow \text{PRF}}$$
+
+> [!danger] Why two naive PRG-to-PRF ideas fail
+> 1. **Precomputing one giant PRG output of length $2^m \cdot \lambda$:** stretch $k$ into a single long string $G'(k) \in \{0,1\}^{2^m \cdot \lambda}$ and use $x \in \{0,1\}^m$ as an index to select the $x$-th $\lambda$-bit block.
+>    Why $2^m \cdot \lambda$ bits? Because an $m$-bit input $x$ has $2^m$ possible values, and each value needs its own $\lambda$-bit output block concatenated side by side (for example, when $m = 3$, there are $2^3 = 8$ blocks of $\lambda$ bits: $\text{block}(000) \parallel \text{block}(001) \parallel \cdots \parallel \text{block}(111)$).
+>    As soon as $m = \lambda$, generating or indexing $2^\lambda \cdot \lambda$ bits takes **exponential time**, so $F_k$ is not efficiently computable.
+> 2. **Evaluating $G$ directly on the input ($F_k(x) = G(x)$):** this ignores the secret key $k$ altogether, leaving a completely public deterministic function that anyone can evaluate and distinguish from a random function immediately.
+
+Instead of building all $2^m$ outputs upfront, GGM splits the $2\lambda$-bit output of $G(s)$ into two $\lambda$-bit halves:
+$$G(s) = \big(G_0(s),\ G_1(s)\big), \qquad G_0(s), G_1(s) \in \{0,1\}^\lambda$$
+where $G_0(s)$ is the first $\lambda$ bits and $G_1(s)$ is the last $\lambda$ bits.
+Starting from the root seed $k \in \{0,1\}^\lambda$, we iterate $G_0$ and $G_1$ down a conceptual binary tree of depth $m$, following the bits of the input $x = x_1 x_2 \cdots x_m \in \{0,1\}^m$ one bit at a time:
+$$\boxed{F_k(x) = G_{x_m}\!\Big(G_{x_{m-1}}\!\big(\cdots G_{x_1}(k) \cdots\big)\Big)}$$
+Crucially, evaluating $F_k(x)$ computes only the **single root-to-leaf path** specified by $x$, requiring only $m = \operatorname{poly}(\lambda)$ calls to $G$ (never materializing the $2^m$ leaves).
+
+![[CR_UNICO_ggm_tree.svg|640]]
+
+### Multiple-PRG Lemma
+Before proving the security of the GGM PRF construction, we prove a helper lemma showing that polynomially many independent evaluations of a secure PRG remain computationally indistinguishable from independent uniform strings.
+*(In the GGM proof below, we will need this lemma to replace polynomially many fresh PRG outputs with independent uniform strings simultaneously.)*
+
+**Lemma statement.**
+Let $G : \{0,1\}^\lambda \to \{0,1\}^{2\lambda}$ be a secure PRG.
+Then, for every polynomial $t = t(\lambda) = \operatorname{poly}(\lambda)$:
+$$\boxed{\big(G(k_1), G(k_2), \dots, G(k_t)\big) \approx_c \big(U_{2\lambda}, U_{2\lambda}, \dots, U_{2\lambda}\big)}$$
+where $k_1, \dots, k_t \gets U_\lambda$ are sampled independently, and the $t$ copies of $U_{2\lambda}$ on the right-hand side are independent.
+
+**Proof.**
+We replace the $t$ PRG outputs with independent uniform $2\lambda$-bit strings one slot at a time via $t + 1$ hybrid distributions $H_0, H_1, \dots, H_t$:
+$$\begin{aligned} H_0 &\equiv \big(G(k_1), G(k_2), \dots, G(k_t)\big) \\ H_1 &\equiv \big(U_{2\lambda}, G(k_2), \dots, G(k_t)\big) \\ H_i &\equiv \big(\underbrace{U_{2\lambda}, \dots, U_{2\lambda}}_{i \text{ copies}},\ G(k_{i+1}), \dots, G(k_t)\big) \\ H_t &\equiv \big(U_{2\lambda}, U_{2\lambda}, \dots, U_{2\lambda}\big) \end{aligned}$$
+For every $i \in \{1, \dots, t\}$, adjacent hybrids $H_{i-1}$ and $H_i$ differ **only in slot $i$**: $H_{i-1}$ places $G(k_i)$ in slot $i$, whereas $H_i$ places an independent uniform string $u_i \gets U_{2\lambda}$ in slot $i$.
+
+Assume for contradiction that there exists a PPT distinguisher $\mathcal{A}$ that distinguishes $H_0$ from $H_t$ with non-negligible advantage:
+$$\varepsilon(\lambda) = \Big|\Pr\big[\mathcal A(H_0) = 1\big] - \Pr\big[\mathcal A(H_t) = 1\big]\Big|$$
+*(Here `"= 1"` simply denotes $\mathcal{A}$ outputting bit $1$; because of the absolute value, it makes no difference whether $\mathcal{A}$ associates output $1$ with $H_0$ or with $H_t$.)*
+
+We construct a PPT PRG distinguisher (reduction) $\mathcal{B}$ attacking $G$.
+Given a single challenge $z \in \{0,1\}^{2\lambda}$ from the PRG challenger $\mathcal{C}$ (where either $z = G(k)$ for $k \gets U_\lambda$, or $z \gets U_{2\lambda}$):
+1. Sample an index $I \gets \{1, \dots, t\}$ uniformly at random.
+2. Sample $I - 1$ independent uniform strings $u_1, \dots, u_{I-1} \gets U_{2\lambda}$ for the left slots, and $t - I$ independent uniform seeds $k_{I+1}, \dots, k_t \gets U_\lambda$ for the right slots.
+3. Assemble the $t$-tuple $\big(u_1, \dots, u_{I-1}, z, G(k_{I+1}), \dots, G(k_t)\big)$, pass it to $\mathcal{A}$, and forward $\mathcal{A}$'s output bit $b' \in \{0,1\}$ back to $\mathcal{C}$.
+
+![[CR_UNICO_multi_prg_reduction.svg|640]]
+
+Conditioned on $I = i$, $\mathcal{B}$ reproduces the adjacent hybrids exactly:
+- If $z = G(k)$ with $k \gets U_\lambda$, the tuple is distributed identically to $H_{i-1}$ *(the index label $k_i$ is only a name: since all seeds are sampled independently and uniformly from $U_\lambda$, placing the challenger's uniform $k$ in slot $i$ yields the exact same distribution as $H_{i-1}$)*.
+- If $z \gets U_{2\lambda}$, slot $i$ is also an independent uniform $2\lambda$-bit string, so the tuple is distributed identically to $H_i$.
+
+For each $j \in \{0, 1, \dots, t(\lambda)\}$, define $p_j = \Pr[\mathcal{A}(H_j) = 1]$.
+Applying the Law of Total Probability over the uniform choice of $I \gets \{1, \dots, t(\lambda)\}$ (where $\Pr[I = i] = \frac{1}{t(\lambda)}$):
+$$\Pr\big[\mathcal B(G(U_\lambda)) = 1\big] = \frac{1}{t(\lambda)} \sum_{i=1}^{t(\lambda)} p_{i-1}, \qquad \Pr\big[\mathcal B(U_{2\lambda}) = 1\big] = \frac{1}{t(\lambda)} \sum_{i=1}^{t(\lambda)} p_i$$
+Taking their difference, we factor out the constant $\frac{1}{t(\lambda)}$ and all intermediate terms cancel in a telescoping sum:
+$$\begin{aligned} \operatorname{Adv}_{\mathcal B}^{G}(\lambda) &= \Big|\Pr\big[\mathcal B(G(U_\lambda)) = 1\big] - \Pr\big[\mathcal B(U_{2\lambda}) = 1\big]\Big| \\ &= \left|\frac{1}{t(\lambda)} \sum_{i=1}^{t(\lambda)} p_{i-1} - \frac{1}{t(\lambda)} \sum_{i=1}^{t(\lambda)} p_i\right| \\ &= \frac{1}{t(\lambda)} \left|\sum_{i=1}^{t(\lambda)} (p_{i-1} - p_i)\right| \\ &= \frac{|p_0 - p_t|}{t(\lambda)} \\ &= \boxed{\frac{\varepsilon(\lambda)}{t(\lambda)}} \end{aligned}$$
+
+Because $t(\lambda) = \operatorname{poly}(\lambda)$, $\mathcal{B}$ samples at most $t(\lambda)$ strings, evaluates the polynomial-time generator $G$ at most $t(\lambda) - 1$ times, and runs $\mathcal{A}$ once; hence $\mathcal{B}$ is PPT.
+Moreover, since $\varepsilon(\lambda)$ is non-negligible and $t(\lambda) = \operatorname{poly}(\lambda)$, the ratio $\frac{\varepsilon(\lambda)}{t(\lambda)}$ remains non-negligible (by closure of negligible functions under polynomial scaling), contradicting the hypothesis that $G$ is a secure PRG.
+Therefore:
+$$\boxed{H_0 \approx_c H_t} \qquad \square$$
+
+### Proving Security of the GGM PRF Construction
+We want to prove that given a secure length-doubling PRG:
+$$G : \{0,1\}^\lambda \longrightarrow \{0,1\}^{2\lambda}$$
+the GGM construction yields a secure PRF family:
+$$F_k : \{0,1\}^m \longrightarrow \{0,1\}^\lambda$$
+for any polynomial input length $m = m(\lambda) = \operatorname{poly}(\lambda)$, where:
+$$\boxed{F_k(x) = G_{x_m}\!\Big(G_{x_{m-1}}\!\big(\cdots G_{x_1}(k) \cdots\big)\Big)}$$
+
+We prove security by **induction on the input length $m$** (the depth of the GGM tree), letting $P(i)$ denote the statement that the GGM construction is a secure PRF on $i$-bit inputs:
+
+![[CR_UNICO_ggm_induction.svg|640]]
+
+#### Base Case ($m = 1$)
+For $m = 1$, the tree has depth $1$: there is a single seed $k \gets U_\lambda$ and only two possible inputs ($0$ and $1$):
+$$\begin{aligned} F_k(0) &= G_0(k) \\ F_k(1) &= G_1(k) \end{aligned}$$
+Even if the adversary $\mathcal{A}$ queries both inputs, the full truth table it can observe is:
+- **Real world ($\mathcal{O} = F_k$):**
+$$F_k(0) \parallel F_k(1) = G_0(k) \parallel G_1(k) = G(k)$$
+- **Ideal world ($\mathcal{O} = R$):**
+$$R(0) \parallel R(1) = r_0 \parallel r_1 \sim U_{2\lambda}$$
+
+Because $G$ is a secure PRG:
+$$G(U_\lambda) \approx_c U_{2\lambda}$$
+no PPT adversary can distinguish the two worlds with more than **negligible** advantage.
+Thus the base case $P(1)$ holds. $\square$
+
+#### Inductive Step ($m - 1 \implies m$)
+Assume by the inductive hypothesis $P(m - 1)$ that the GGM construction on $(m - 1)$-bit inputs, denoted $F'_k$, is a secure PRF:
+$$F'_k : \{0,1\}^{m-1} \longrightarrow \{0,1\}^\lambda, \qquad \boxed{F'_k \approx_c R'}$$
+where $R' \gets \mathcal{R}(m - 1, \lambda)$ is a uniformly random function.
+
+Split every $m$-bit input to $F_k$ into two parts, written as $(x, y) \in \{0,1\} \times \{0,1\}^{m-1}$:
+- $y \in \{0,1\}^{m-1}$: the path through the first $m - 1$ levels of the tree,
+- $x \in \{0,1\}$: the last bit, which selects the final branch ($G_0$ or $G_1$).
+
+With this notation, the $m$-bit GGM function can be written recursively as:
+$$\boxed{F_k(x, y) = G_x\big(F'_k(y)\big)}$$
+We must prove that $F_k$ is computationally indistinguishable from a uniformly random function $R \gets \mathcal{R}(m, \lambda)$:
+$$\boxed{G_x\big(F'_k(y)\big) \approx_c R(x, y)}$$
+To bridge the two, we introduce three games and prove two reductions:
+$$\begin{aligned} \mathsf{Game}_0 &: G_x\big(F'_k(y)\big) \\ &\quad \downarrow\ \text{Reduction 1 — Inductive hypothesis} \\ \mathsf{Game}_1 &: G_x\big(R'(y)\big) \\ &\quad \downarrow\ \text{Reduction 2 — Multiple-PRG Lemma} \\ \mathsf{Game}_2 &: R(x, y) \end{aligned}$$
+
+#### First Reduction: $\mathsf{Game}_0 \approx_c \mathsf{Game}_1$
+We prove:
+$$G_x\big(F'_k(y)\big) \approx_c G_x\big(R'(y)\big)$$
+The only difference between $\mathsf{Game}_0$ and $\mathsf{Game}_1$ is the intermediate $\lambda$-bit seed fed into $G_x$: in $\mathsf{Game}_0$ it comes from the $(m - 1)$-bit PRF $F'_k(y)$, whereas in $\mathsf{Game}_1$ it comes from the truly random function $R'(y)$.
+
+Assume for contradiction that there exists a PPT adversary $\mathcal{A}$ distinguishing $\mathsf{Game}_0$ from $\mathsf{Game}_1$ with non-negligible advantage:
+$$\left|\Pr\big[\mathsf{Game}_0^{\mathcal A}(\lambda) = 1\big] - \Pr\big[\mathsf{Game}_1^{\mathcal A}(\lambda) = 1\big]\right| = \varepsilon(\lambda)$$
+We construct a PPT reduction $\mathcal{B}^{\mathcal{O}}$ attacking the PRF security of $F'_k$.
+The challenger $\mathcal{C}$ provides $\mathcal{B}$ with oracle access to $\mathcal{O} : \{0,1\}^{m-1} \to \{0,1\}^\lambda$, where:
+$$\mathcal O = \begin{cases} F'_k & \text{Real world} \\ R' & \text{Random world} \end{cases}$$
+Whenever $\mathcal{A}$ submits a query $(x, y) \in \{0,1\} \times \{0,1\}^{m-1}$:
+1. $\mathcal{B}$ forwards only $y$ to its oracle $\mathcal{O}$ and receives $s = \mathcal{O}(y) \in \{0,1\}^\lambda$.
+2. $\mathcal{B}$ evaluates $G_x(s) = G_x(\mathcal{O}(y))$ and returns it to $\mathcal{A}$.
+3. When $\mathcal{A}$ outputs its decision bit $b' \in \{0,1\}$, $\mathcal{B}$ forwards the exact same $b'$ to $\mathcal{C}$.
+
+![[CR_UNICO_ggm_red1.svg|640]]
+
+Because $\mathcal{B}$ simulates $\mathsf{Game}_0$ perfectly when $\mathcal{O} = F'_k$ and $\mathsf{Game}_1$ perfectly when $\mathcal{O} = R'$, the output probabilities match identically:
+$$\Pr\big[\mathcal B^{F'_k}(1^\lambda) = 1\big] = \Pr\big[\mathsf{Game}_0^{\mathcal A}(\lambda) = 1\big], \qquad \Pr\big[\mathcal B^{R'}(1^\lambda) = 1\big] = \Pr\big[\mathsf{Game}_1^{\mathcal A}(\lambda) = 1\big]$$
+Therefore, $\mathcal{B}$'s PRF distinguishing advantage against $F'$ is:
+$$\begin{aligned} \operatorname{Adv}^{\mathrm{PRF}}_{F'}(\mathcal B) &= \Big|\Pr\big[\mathcal B^{F'_k}(1^\lambda) = 1\big] - \Pr\big[\mathcal B^{R'}(1^\lambda) = 1\big]\Big| \\ &= \Big|\Pr\big[\mathsf{Game}_0^{\mathcal A}(\lambda) = 1\big] - \Pr\big[\mathsf{Game}_1^{\mathcal A}(\lambda) = 1\big]\Big| \\ &= \varepsilon(\lambda) \end{aligned}$$
+Since $\mathcal{A}$ is PPT and $\mathcal{B}$ adds only one oracle query and one evaluation of $G$ per query of $\mathcal{A}$, $\mathcal{B}$ is PPT.
+Achieving a non-negligible advantage $\varepsilon(\lambda)$ contradicts the inductive hypothesis that $F'_k$ is a secure PRF.
+Hence:
+$$\boxed{\mathsf{Game}_0 \approx_c \mathsf{Game}_1} \qquad \square$$
+
+#### Second Reduction: $\mathsf{Game}_1 \approx_c \mathsf{Game}_2$
+We now prove:
+$$G_x\big(R'(y)\big) \approx_c R(x, y)$$
+by reducing to the **Multiple-PRG Lemma**: for any polynomial $t = t(\lambda)$ and independently sampled uniform seeds $s_1, \dots, s_t \gets U_\lambda$:
+$$\boxed{\big(G(s_1), \dots, G(s_t)\big) \approx_c \big(U_{2\lambda}^{(1)}, \dots, U_{2\lambda}^{(t)}\big)}$$
+
+Although $y \in \{0,1\}^{m-1}$ has $2^{m-1}$ possible values, any PPT adversary $\mathcal{A}$ makes at most polynomially many queries $q(\lambda) = \operatorname{poly}(\lambda)$, so it can visit at most $q(\lambda)$ distinct prefixes $y$.
+We therefore invoke the Multiple-PRG Lemma with:
+$$\boxed{t(\lambda) = q(\lambda) = \operatorname{poly}(\lambda)}$$
+
+Assume for contradiction that a PPT adversary $\mathcal{A}$ (making at most $q(\lambda)$ queries) distinguishes $\mathsf{Game}_1$ from $\mathsf{Game}_2$ with non-negligible advantage $\varepsilon(\lambda)$.
+We construct a PPT distinguisher $\mathcal{B}$ against the Multiple-PRG Lemma.
+Here the challenger $\mathcal{C}$ does not answer adaptive oracle queries; instead, $\mathcal{C}$ sends $\mathcal{B}$ a single vector of $q(\lambda)$ strings upfront:
+$$(z_1, z_2, \dots, z_q), \qquad z_i \in \{0,1\}^{2\lambda}$$
+drawn from one of two worlds:
+- **Pseudorandom world:** $(z_1, \dots, z_q) = \big(G(s_1), \dots, G(s_q)\big)$ with independent uniform seeds $s_1, \dots, s_q \gets U_\lambda$.
+- **Random world:** $(z_1, \dots, z_q) \gets (U_{2\lambda})^q$ independently and uniformly.
+
+$\mathcal{B}$ splits each $2\lambda$-bit string $z_i$ into two $\lambda$-bit halves:
+$$z_i = \underbrace{z_i^0}_{\lambda \text{ bits}} \parallel \underbrace{z_i^1}_{\lambda \text{ bits}}$$
+In the pseudorandom world, $(z_i^0, z_i^1) = \big(G_0(s_i), G_1(s_i)\big)$ are the two children of a GGM node with uniform seed $s_i$; in the random world, $z_i^0$ and $z_i^1$ are two independent uniform $\lambda$-bit strings.
+
+To answer $\mathcal{A}$'s adaptive queries consistently, $\mathcal{B}$ maintains an initially empty lookup table $T$ that maps each distinct prefix $y$ to an index $i \in \{1, \dots, q\}$ (so $y$ acts purely as a lookup index into the challenge vector).
+Whenever $\mathcal{A}$ sends a query $(x, y) \in \{0,1\} \times \{0,1\}^{m-1}$:
+1. If $y$ has never been queried before, assign it the next unused index $i$ and set $T[y] \gets i$.
+2. Otherwise, retrieve its previously assigned index $i = T[y]$.
+3. Return the $\lambda$-bit half $z_i^x$ to $\mathcal{A}$ (which equals $G_x(s_i)$ in the pseudorandom world, or an independent uniform string in $U_\lambda$ in the random world).
+
+Once $\mathcal{A}$ outputs its decision bit $b'$, $\mathcal{B}$ forwards $b'$ to $\mathcal{C}$.
+
+![[CR_UNICO_ggm_red2.svg|640]]
+
+> [!example]- Quick trace of how $\mathcal{B}$ uses table $T$
+> | Query $(x, y)$ | Table operation | Answer |
+> | --- | --- | --- |
+> | $(0, 101)$ | Assign $T[101] = 1$ | $z_1^0$ |
+> | $(1, 011)$ | Assign $T[011] = 2$ | $z_2^1$ |
+> | $(1, 101)$ | Retrieve $T[101] = 1$ | $z_1^1$ |
+> | $(0, 110)$ | Assign $T[110] = 3$ | $z_3^0$ |
+> | $(0, 101)$ | Retrieve $T[101] = 1$ | $z_1^0$ |
+
+We check that $\mathcal{B}$ simulates both games identically:
+- **Pseudorandom world $\big(z_i = G(s_i)\big)$:** every distinct prefix $y$ is bound via lazy sampling to an independent uniform seed $s_i \gets U_\lambda$, and repeated queries with the same $y$ reuse the same $s_i$, so $\mathcal{B}$ simulates $R'(y)$ exactly and returns:
+$$\boxed{z_i^x = G_x(s_i) \equiv G_x\big(R'(y)\big)}$$
+  which is **$\mathsf{Game}_1$**.
+- **Random world $\big(z_i \gets U_{2\lambda}\big)$:** each pair splits into two independent uniform $\lambda$-bit strings:
+$$z_i = \underbrace{z_i^0}_{\gets U_\lambda} \parallel \underbrace{z_i^1}_{\gets U_\lambda}$$
+  Every distinct query $(x, y)$ receives a fresh independent uniform $\lambda$-bit output (even when $(0, y)$ and $(1, y)$ share the same prefix $y$, they receive the two independent halves $z_i^0$ and $z_i^1$), while repeating the same $(x, y)$ returns the exact same $z_i^x$.
+  Thus $\mathcal{B}$ simulates a uniformly random function $R : \{0,1\}^m \to \{0,1\}^\lambda$ via lazy sampling, which is **$\mathsf{Game}_2$**.
+
+Since both simulations are exact:
+$$\begin{aligned} \Pr\big[\mathcal B(G(s_1), \dots, G(s_q)) = 1\big] &= \Pr\big[\mathsf{Game}_1^{\mathcal A}(\lambda) = 1\big] \\ \Pr\big[\mathcal B(U_{2\lambda}^{(1)}, \dots, U_{2\lambda}^{(q)}) = 1\big] &= \Pr\big[\mathsf{Game}_2^{\mathcal A}(\lambda) = 1\big] \end{aligned}$$
+Consequently, $\mathcal{B}$'s distinguishing advantage against the Multiple-PRG Lemma is:
+$$\begin{aligned} \operatorname{Adv}^{\mathrm{MultiPRG}}_G(\mathcal B) &= \Big|\Pr\big[\mathsf{Game}_1^{\mathcal A}(\lambda) = 1\big] - \Pr\big[\mathsf{Game}_2^{\mathcal A}(\lambda) = 1\big]\Big| \\ &= \varepsilon(\lambda) \end{aligned}$$
+Because $\mathcal{B}$ runs $\mathcal{A}$ once and performs at most $q(\lambda) = \operatorname{poly}(\lambda)$ table lookups/insertions, $\mathcal{B}$ is PPT.
+A non-negligible $\varepsilon(\lambda)$ contradicts the Multiple-PRG Lemma; hence:
+$$\boxed{\mathsf{Game}_1 \approx_c \mathsf{Game}_2} \qquad \square$$
+
+#### Combining the Steps and Concluding the Induction
+Putting both reductions together gives:
+$$\begin{array}{c} \mathsf{Game}_0 : \quad G_x\big(F'_k(y)\big) \\ \underbrace{\approx_c}_{\text{Inductive hypothesis}} \\ \mathsf{Game}_1 : \quad G_x\big(R'(y)\big) \\ \underbrace{\approx_c}_{\text{Multiple-PRG Lemma}} \\ \mathsf{Game}_2 : \quad R(x, y) \end{array}$$
+Writing $p_i = \Pr[\mathsf{Game}_i^{\mathcal{A}}(\lambda) = 1]$ and applying the triangle inequality:
+$$|p_0 - p_2| \le \underbrace{|p_0 - p_1|}_{\text{First reduction}} + \underbrace{|p_1 - p_2|}_{\text{Second reduction}}$$
+Both terms are negligible, and the sum of two negligible functions is negligible, so:
+$$\boxed{\mathsf{Game}_0 \approx_c \mathsf{Game}_2}$$
+which establishes the inductive step:
+$$\boxed{P(m - 1) \Longrightarrow P(m)}$$
+
+Finally, because $m(\lambda) = \operatorname{poly}(\lambda)$, unrolling this induction across all levels incurs only a polynomial security loss: each additional level costs at most $q(\lambda)$ single-PRG hybrid transitions (via the Multiple-PRG Lemma), giving at most $m(\lambda) \cdot q(\lambda) = \operatorname{poly}(\lambda)$ single-PRG transitions overall.
+A polynomial number of hybrid transitions preserves computational indistinguishability, proving that the GGM construction is a secure PRF. $\blacksquare$

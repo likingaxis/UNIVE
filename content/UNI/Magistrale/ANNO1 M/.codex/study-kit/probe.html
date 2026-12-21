@@ -1,0 +1,76 @@
+<div id="study-widget-root" style="display:grid;gap:14px;padding-block:8px">
+  <div class="viz-row"><span class="viz-badge"></span><span class="text-small text-muted"></span></div>
+  <h3 style="white-space:pre-wrap;overflow-wrap:anywhere"></h3>
+  <div role="radiogroup" aria-label="Risposta" style="display:grid;gap:10px"></div>
+  <label class="form-label">Sicurezza · <output class="tabular-nums">non indicata</output><input type="range" class="form-range" min="0" max="100" step="5" value="50"></label>
+  <label class="form-label"><span></span><textarea rows="3" class="form-control" maxlength="4000"></textarea></label>
+  <div class="viz-row"><button type="button" class="btn btn-primary" disabled>Invia al tutor</button><button type="button" class="btn">Mostra testo da inviare</button></div>
+  <div role="status" aria-live="polite"></div>
+  <textarea class="form-control" readonly hidden rows="4" aria-label="Testo da copiare"></textarea>
+</div>
+<script>
+(()=>{
+const data=/*PAYLOAD*/null;
+const root=document.getElementById("study-widget-root"), q=s=>root.querySelector(s);
+const radios=q('[role=radiogroup]'), reason=q('textarea'), confidence=q('input[type=range]');
+const [send,manual]=root.querySelectorAll('button'), status=q('[role=status]'), copy=q('[readonly]');
+q('.viz-badge').textContent=[data.course,data.module].filter(Boolean).join(" · ")||"Study Kit";
+q('.text-muted').textContent=data.contextNote||data.kind;
+q('h3').textContent=data.question;
+reason.previousElementSibling.textContent=data.options.length?"Ragionamento facoltativo":"Risposta";
+reason.placeholder=data.reasoningPlaceholder;
+confidence.parentElement.hidden=!data.allowConfidence;
+const choices=[...data.options];
+if(data.allowDontKnow)choices.push({id:"__dont_know__",label:data.language==="it"?"Non lo so":"I don't know"});
+const fields=choices.map(o=>{
+ const label=document.createElement('label'), input=document.createElement('input'), text=document.createElement('span');
+ label.className="form-check"; input.type="radio";input.name=data.probeId;input.value=o.id;input.className="form-check-input";
+ text.className="form-check-label";text.textContent=(o.id==="__dont_know__"?"":o.id+" · ")+o.label;
+ label.append(input,text);radios.append(label);return input;
+});
+let score=null,token=null,busy=false;
+const choice=()=>fields.find(x=>x.checked)?.value??null;
+function refresh(){
+ send.disabled=busy||(!choice()&&(data.options.length>0||!reason.value.trim()));
+ manual.disabled=send.disabled;
+ q('output').textContent=score===null?"non indicata":score+"%";
+}
+function remember(){
+ const privateContent={id:data.probeId,choiceId:choice(),score,reason:reason.value,token};
+ window.openai?.setWidgetState?.({modelContent:null,privateContent})?.catch(()=>{});
+}
+function edit(){
+ token=null;copy.hidden=true;status.textContent="";refresh();remember()
+}
+function restore(state){
+ const s=state?.privateContent;
+ if(s?.id!==data.probeId)return;
+ score=Number.isInteger(s.score)&&s.score>=0&&s.score<=100?s.score:null;
+ confidence.value=score??50;
+ reason.value=typeof s.reason==="string"?s.reason.slice(0,4000):"";
+ token=typeof s.token==="string"?s.token:null;
+ fields.forEach(x=>x.checked=x.value===s.choiceId);
+ refresh()
+}
+fields.forEach(x=>x.onchange=edit);
+reason.oninput=()=>{if(!data.options.length&&reason.value.trim())fields.forEach(x=>x.checked=false);edit()};
+confidence.oninput=()=>{score=Number(confidence.value);edit()};
+function message(){
+ if(!token)token=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,"0")).join("");
+ remember();
+ return "Study Kit · Registra e correggi questo tentativo. "+JSON.stringify({probeId:data.probeId,attemptId:token,choiceId:choice(),confidence:score,reasoning:reason.value})
+}
+function fallback(prompt){copy.hidden=false;copy.value=prompt;copy.select();status.textContent="Copia il testo e invialo in chat."}
+manual.onclick=()=>fallback(message());
+send.onclick=async()=>{
+ const prompt=message();
+ if(!window.openai?.sendFollowUpMessage)return fallback(prompt);
+ busy=true;refresh();
+ try{await window.openai.sendFollowUpMessage({prompt,title:"Inviare il tentativo per la correzione?"})}
+ catch{fallback(prompt)}
+ finally{busy=false;refresh()}
+};
+window.addEventListener("openai:set_globals",e=>restore(e.detail?.globals?.widgetState));
+restore(window.openai?.widgetState);refresh()
+})();
+</script>
