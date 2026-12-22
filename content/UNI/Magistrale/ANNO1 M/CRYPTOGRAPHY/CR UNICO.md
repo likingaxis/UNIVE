@@ -1845,6 +1845,8 @@ the GGM construction yields a secure PRF family:
 $$F_k : \{0,1\}^m \longrightarrow \{0,1\}^\lambda$$
 for any polynomial input length $m = m(\lambda) = \operatorname{poly}(\lambda)$, where:
 $$\boxed{F_k(x) = G_{x_m}\!\Big(G_{x_{m-1}}\!\big(\cdots G_{x_1}(k) \cdots\big)\Big)}$$
+(undistinguishable function add the random function circa c)
+Fk circa c R
 
 We prove security by **induction on the input length $m$** (the depth of the GGM tree), letting $P(i)$ denote the statement that the GGM construction is a secure PRF on $i$-bit inputs:
 

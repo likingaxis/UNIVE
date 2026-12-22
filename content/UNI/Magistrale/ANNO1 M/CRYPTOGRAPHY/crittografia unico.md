@@ -1,16 +1,16 @@
 # Cryptography — Unified Study Compendium (Sapienza 2026/27 + Full Syllabus)
 
 > **Purpose:** Self-contained single-file Markdown + LaTeX reference for interactive exam prep with ChatGPT (Prof. Daniele Venturi, Sapienza University of Rome, A.Y. 2026/27).
-> - **Parts I–V (Lectures 1–16):** Verified against **2026/27** slides (`L1–9, 11–16`), transcripts (`L1–10, 12–16`; no local transcript for `L11`; no separate slide PDF for `L10`), and course notes; supersedes prior years on notation/conventions.
-> - **Part VI (Post-L16, Provisional Remainder — Bianco 2025/26 + Katz–Lindell):** `[Provisional — Bianco 2025/26 + Katz–Lindell]` (ICM/ROM/HMAC, Bianco Ch. 4–6 exercises, RSA-OAEP, Digital Signatures & FDH, Ch. 7 $\Sigma$-Protocols & Fiat–Shamir, Ch. 8 Lattices & PQC, Ch. 9 IBE), repaired for mathematical typos, pending 2026/27 Lectures 17+.
+> - **Parts I–VI (Lectures 1–20):** Verified against **2026/27** slides (`L1–9, 11–20`), transcripts (`L1–10, 12–20`; no local transcript for `L11`; `L10` reconciled from transcript), and course notes; supersedes prior years on notation/conventions.
+> - **Part VII (Post-L20, Provisional Remainder — Bianco 2025/26 + Katz–Lindell):** `[Provisional — Bianco 2025/26 + Katz–Lindell]` (ICM/HMAC, Bianco Ch. 4–6 exercises, RSA-OAEP, Ch. 7 Claim 2 rewinding proof pending L21, Ch. 8 Lattices & PQC, Ch. 9 IBE), repaired for mathematical typos, pending 2026/27 Lectures 21+.
 
 ---
 
-## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–16)
+## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–20)
 
-> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lecture 11 (`L11` checked across all 23 slide pages; `L10` has no separate local slide PDF).
+> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lecture 11 (`L11` checked across all 23 slide pages); Lecture 21 (`crypto_lecture21_2627.pdf`, 15 pp.) lacks a local transcript and remains pending.
 
-### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–16)
+### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–20)
 
 | Lecture | Topic / Theorem | Classroom Status (Transcript / Slides) |
 | :--- | :--- | :--- |
@@ -31,28 +31,36 @@
 | **L12–L13** | Homomorphic Enc., TLS 1.2 MtE proof, key agility, rand. MACs, SHA-3 Sponge, Step-1 Compression internals | **Context only / out of depth** (*"not studying in a deep manner / not going to study"*) |
 | **L13** | **Merkle Tree** inclusion protocol & CR proof | Inclusion protocol out of scope; Merkle CR omitted (*"same proof"* as MD); VIL MD & compression heuristics completed in **L14** |
 | **L14** | **OWF $\not\to$ CRH** black-box impossibility, **Davies–Meyer ICM** proof, **PNT**, **AKS/Miller–Rabin**, **Lagrange**, **$\mathbb{Z}_p^*$ cyclicity**, general Bézout back-substitution | **Stated without proof / example only** (Euclidean halving & $(14,10)$ Bézout trace proved; Miller–Rabin/Carmichael intuition via Fermat test; ICM deferred) |
-| **L15** | **Active MitM-secure KE**, **EC group law**, **tight DDH random self-reducibility**, **full Naor–Reingold GGM proof** | **Deferred / intuition only** (active KE postponed to DSIG; EC chord-and-tangent rule & DDH-PRG stretch hybrid sketched; Naor–Reingold linked to GGM) |
+| **L15** | **$\mathrm{OWF} \not\to \mathrm{KE}/\mathrm{PKE}$**, **Active MitM-secure KE**, **EC group law**, **tight DDH random self-reducibility**, **full Naor–Reingold GGM proof** | **Stated without proof / deferred / intuition only** ($\mathrm{OWF} \not\to \mathrm{KE}/\mathrm{PKE}$ stated impossible without proof; active KE postponed to DSIG; EC chord-and-tangent & DDH-PRG hybrid sketched; tight DDH reduction flagged as possible future exercise; Naor–Reingold linked to GGM) |
 | **L16** | **Multi-bit PKCS #1 v1.5 CPA proof**, **$\text{FACTORING} \implies \text{RSA}$**, **$\text{TDP} \implies \text{PKE}$ formal proof**, **FHE** | Multi-bit RSA proof & $\text{FACTORING} \implies \text{RSA}$ **open**; TDP-to-PKE 1-bit hard-core proof **sketched** (*"five lines"*); FHE context only (IBE deferred/optional) |
+| **L17** | **Publicly verifiable NIZKs**, **$\mathcal{L}_{\mathrm{DDH}}$ membership-indist. formal reduction**, **HPS soundness** | General NIZK out of scope (*"if time permits"*); $\mathcal{L}_{\mathrm{DDH}}$ reduction & universality$\implies$soundness **sketched**; full HPS CCA game-hop proofs & DDH instantiations completed in **L18** |
+| **L18** | **HPS $G_1 \approx_c G_2$**, **CRHF seed / computational step in $\Pi_2$**, **full Cramer–Shoup assembly** | $G_1 \approx_c G_2$ **left as exercise** (*"Simple reduction to membership indistinguishability"*, solved here); CRHF seed in $pk$ glossed over & full assembly not written out (*"put everything together"*); FDH proof completed in **L19** |
+| **L19** | **Concrete security / tightness** ($1/q_H$ loss), **active/MitM ID security**, **formal interactive ID syntax**, **lattice FDH** | Concrete tightness & active ID security **omitted** (*"do not study / complicated... will not need"*); interactive ID syntax kept semi-formal; **FDH** and **Fiat–Shamir** ROM proofs both **proved in full**; $\Sigma$-protocol constructions begun in **L20**, lattice FDH deferred to PQC |
+| **L20** | **Formal Proof-of-Knowledge / Extractor & stateful $(P_1, P_2)$ definitions**, **general $H_i \approx_c H_{i+1}$**, **$G_1 \to \mathrm{SS}$ (rewinding)** | Abstract PoK/extractor & stateful prover **omitted** (*"very heavy language... beyond scope"*); only $G_0 \approx_c H_1$ drawn explicitly (general $H_i$ implied); **No PPT $A$ wins $G_1$ (rewinding from SS)** **deferred to L21** *(provisional Bianco proof retained in Part VII §5)* |
 
 ### B. Classroom Exercises & Homework Ledger
 
-- **L2–L5:** $\varepsilon=0$ MAC impossibility (`L2`); $H_\infty(X)\ge k \implies \operatorname{Col}(X)\le 2^{-k}$ (`L3`); $\operatorname{negl}(\lambda)$ closures (`L4`); triangle ineq. for $\approx_c$ (`L5`); no universal hard-core `f_bad` (`L5->6`). *(All proved here.)*
+- **L2–L5:** Game-based perfect secrecy equivalence (`L2`), $\varepsilon=0$ MAC impossibility (`L2`), OTP fails as one-time MAC (`L2`), statistical $\Leftrightarrow$ game-based one-time MAC equivalence (`L2`); $H_\infty(X)\ge k \implies \operatorname{Col}(X)\le 2^{-k}$ (`L3`); $\operatorname{negl}(\lambda)$ closures (`L4`); triangle ineq. for $\approx_c$ (`L5`); no universal hard-core `f_bad` (`L5->6`). *(All proved here.)*
 - **L7:** No unbounded-secure PRF. *(Solved in §7.3.)*
-- **L10 (Mid-Course Checkpoint):** Ex. 1 (uniform ciphertexts vs. perfect secrecy); **Ex. 2a** ($n \to 2n$ PRG is OWF, **exam difficulty**); **Ex. 2b `[Tougher Homework]`** ($n \to n+1$ PRG is OWF); Ex. 3 (4 PRF candidates); **Ex. 4 `[Homework]`** (no SKE is unbounded CPA-secure). *(All solved in full.)*
+- **L10 (Mid-Course Checkpoint):** Ex. 1 (uniform ciphertexts vs. perfect secrecy); **Ex. 2a** ($n \to 2n$ PRG is OWF, **exam difficulty**); **Ex. 2b `[Tougher Homework]`** ($n \to n+1$ PRG is OWF); Ex. 3 (4 PRF candidates, with **C4 `[Homework]`**); **Ex. 4 `[Homework]`** (no SKE is unbounded CPA-secure). *(All solved in full.)*
 - **L11 (`Slides 5, 22`):** $0 \parallel F_K(m)$ UF-CMA not PRF (`Slide 5`, solved); raw CBC-MAC FIL UF-CMA (`Slide 22 EXERCISE`).
 - **L12 (`Slides 6, 13`):** PRF-OTP fails CCA (`Slide 6`, solved); **Break MtE in general** (`Slide 13 & Transcript`, solved).
-- **L14–L16:** Extended Euclidean trace on $(14, 10)$ (`L14`, solved); generator $g=3$ vs. $2$ in $\mathbb{Z}_7^*$ (`L14`); breaking DDH in $\mathbb{Z}_p^*$ via $\mathrm{QR}_p$ (`L15`, solved); breaking ElGamal CCA via re-randomization and multiplicative homomorphism (`L16`, solved).
+- **L14–L16:** Extended Euclidean trace on $(14, 10)$ (`L14`, solved); generator $g=3$ vs. $2$ in $\mathbb{Z}_7^*$ (`L14`); breaking DDH in $\mathbb{Z}_p^*$ via $\mathrm{QR}_p$ (`L15`, solved); tight DDH-PRG reduction via random self-reducibility (`L15`, flagged as possible future exercise); breaking ElGamal CCA via re-randomization and multiplicative homomorphism (`L16`, solved).
+- **L18 (`Slide 1`, optional exercise):** Formal reduction proving $G_1(\lambda, b) \approx_c G_2(\lambda, b)$ from membership indistinguishability of $\mathcal{L}$ in the HPS CCA proof *(solved in Part V §4.3)*.
+- **L20 (`Slide 9`, in-class exercise):** Reduction $G_0(\lambda) \approx_c H_1(\lambda)$ from HVZK, illustrating why $sk$ must appear inside the HVZK distributions *(solved in Part VI §3.3)*.
 
 ### C. Prof. Venturi's Exam Calibration, Traps & Strategy Tips
 
-> ### 🎯 KEY EXAM ADVISORIES (Lectures 1, 3, 6, 8, 10, 12, 14–16)
-> 1. **Exam Format & Practice Arc (`L1`, `L3`):** Written exam with **3 parts** (one per course block), each with **1 exercise + 1 theory question**; practice exercises week-by-week (*understanding theory ≠ solving exercises*). Early probability algebra (`Thm. 1.1`) will **not** be a theory exam question; **"later in the course the proofs will be much more intuitive."**
-> 2. **Two Exercise Types (`L6`):** *(i) Prove secure* (reduction/hybrid) or *(ii) break / disprove in general*. For universal claims (*"for every OWF/PRF"*), build `f_bad`/`F_bad` **on top of an assumed secure primitive** (`L6`, `L10`).
-> 3. **Hybrid "Rule of Thumb" & Tightness (`L8`, `L15`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots. Notice zero-loss **"perfect reductions"** (`L6`, `L16` ElGamal) vs. $1/2$, $1/q$, or $\ell\cdot\varepsilon$ hybrid losses that govern real-world modulus sizes (`L15`).
+> ### 🎯 KEY EXAM ADVISORIES (Lectures 1, 2, 3, 6, 8, 10, 12–20)
+> 1. **Exam Format, Logistics & Practice Arc (`L1`, `L3`, `L19`):** Written exam with **3 parts** (one per course block), each with **1 exercise + 1 theory question**; practice exercises week-by-week (*understanding theory ≠ solving exercises*), and complete the **OPIS** course evaluation before booking the exam (`L19`). Early probability algebra (`Thm. 1.1`) will **not** be a theory exam question; **"later in the course the proofs will be much more intuitive."**
+> 2. **Two Exercise Types & Disproofs (`L2`, `L6`):** *(i) Prove secure* (reduction/hybrid) or *(ii) break / disprove in general*. For $\forall$-quantified statistical definitions (e.g., OTP as a MAC), exhibit **concrete values** $(m, m', \tau, \tau')$ violating the bound (`L2`). For universal computational claims (*"for every OWF/PRF"*), build `f_bad`/`F_bad` **on top of an assumed secure primitive** (`L6`, `L10`).
+> 3. **Hybrid "Rule of Thumb", Consistency & Tightness (`L8`, `L15`, `L19`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots, and maintaining **query consistency** (e.g., in GGM Claim 8.2, reuse the same block $z_{i(y)}$ for $(0,y)$ and $(1,y)$). Notice zero-loss **"perfect reductions"** (`L6`, `L16` ElGamal) vs. $1/2$, $1/q_H$, or $\ell\cdot\varepsilon$ losses (`L15`, `L19` FDH/FS: asymptotically fine since $\mathrm{poly} \cdot \mathrm{poly}$ is $\mathrm{poly}$, though concretely non-tight).
 > 4. **Direct Exam Difficulty Benchmark (`L10`):** Ex. 2a ($n \to 2n$) is **"the same degree we might expect at exams"**; Ex. 2b ($n \to n+1$) is **"a bit tougher"** (*"at exams, [exercises are] a little bit easier"*). Exam statements will also specify domains/lengths **"more explicitly"**.
 > 5. **PRF Proof Traps (`L10` Ex. 3):** Don't fall for single-query uniformity (**Trap 1**: C1 $G'(k)\oplus x$). Before reducing, check if the attacker chooses the primitive's key (**clear advice** to refute C2 $F_x(k)$ with `F_bad`). And **"writing a reduction doesn't mean it is correct"**—verify **domain separation** so internal queries don't collide (C3 vs. C4).
-> 6. **Two Hypotheses $\implies$ Two Reductions (`L12`):** For $\text{CPA}+\text{AUTH}\implies\text{CCA}$, *"if I would have to prove this very formally, I would **not** do this reduction directly... make **two reductions**"* via $H_\bot$. Either two-world `Game(...,0/1)` or coin-flip `b <- {0,1}` notation is fine (`L7`).
-> 7. **Number-Theory & PKE Traps (`L14–L16`):** Keep assumption strength straight ($\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL}$, $\mathrm{RSA} \implies \mathrm{FACTORING}$, and DDH **fails** in $\mathbb{Z}_p^*$ even though DL seems hard). Never omit $\omega(\log \lambda)$ padding randomness or confuse **deterministic** PKE (always breaks CPA since $pk$ is public) with **re-randomizable / homomorphic** PKE (ElGamal is CPA-secure yet breaks CCA!).
+> 6. **AE Composition, Quantifier Order & Two Reductions (`L12–L13`):** *"Not secure in general" $\neq$ "always insecure"*—a specific scheme like TLS 1.2 MtE can still be proved secure individually (`L12`). For $\text{CPA}+\text{AUTH}\implies\text{CCA}$, *"if I would have to prove this very formally, I would **not** do this reduction directly... make **two reductions**"* via $H_\bot$. Either two-world `Game(...,0/1)` or coin-flip `b <- {0,1}` notation is fine (`L7`). For CRHs, watch the **quantifier order**: adversary $A$ is fixed *before* the public hash seed $s$ is sampled (`L13`).
+> 7. **Number-Theory & PKE Traps (`L14–L16`):** Keep assumption strength straight ($\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL}$, $\mathrm{RSA} \implies \mathrm{FACTORING}$). Remember **both $\mathbb{Z}_p^*$ traps**: `DDH` fails in $\mathbb{Z}_p^*$ (even though `DL` seems hard), and the **`DL`-based CRH** also requires **prime order $q$** (not composite $p-1$ in $\mathbb{Z}_p^*$) so modular inverses always exist (`L15`). Never omit $\omega(\log \lambda)$ padding randomness or confuse **deterministic** PKE (always breaks CPA since $pk$ is public) with **malleable / re-randomizable / homomorphic** PKE (ElGamal is CPA-secure yet breaks CCA!).
+> 8. **HPS & Cramer–Shoup CCA Traps (`L17–L18`):** In HPS, `Ver(sk, y)` outputs a proof $\tilde{\pi}$ (not $0/1$) and *is* the simulator. Switching `Prove` $\to$ `Ver` ($G_0 \to G_1$) eliminates the witness $x$ so $y$ can leave $\mathcal{L}$ ($G_1 \to G_2$). **CPA-only simplification (`L18`):** without decryption queries, skip $\Pi_2$ and $G_3$ entirely ($\Pi_1$ + $G_0 \to G_1 \to G_2 \to G_4$ suffices for CPA); $\Pi_2$ and $G_3$ exist strictly for CCA decryption queries. For **labeled** $t$-universality, pairs $(y_i, l_i)$ need only be distinct as pairs (same $y \notin \mathcal{L}$ with $l_1 \neq l_2$ stays uniform). Game $G_3$ is **not PPT** (checks $y^{(i)} \notin \mathcal{L}$), which is valid because $G_2 \approx_s G_3$ and $G_3 \equiv G_4$ are **information-theoretic**. In $G_3$, answering true-statement decryption queries $y^{(i)} \in \mathcal{L}$ leaks nothing about $sk_1$ because $\mathsf{Ver}_1(sk_1, y^{(i)}) = \mathsf{Prove}_1(pk_1, y^{(i)}, x^{(i)})$ depends only on $pk_1$.
+> 9. **ROM, FDH, Fiat–Shamir & $\Sigma$-Protocol Traps (`L18–L20`):** Remember **both** Textbook RSA attacks (multiplicative 2-query AND zero-query $(\sigma^e \bmod N, \sigma)$); hash-then-sign needs the ROM (observability + programmability), not just CRH (recall **"plain model"** = no random oracles). In FDH, program non-target RO queries via $y_i = f_{pk}(x_i)$ for sampled $x_i$ (never sample $y_i$ directly or you cannot sign!), and justify why $j$ is **information-theoretically hidden**. In Fiat–Shamir, start impersonation **during** the $i^*$-th RO query (to get $\beta^*$ from $\mathcal{C}$), and remember why **unpredictability of $\alpha$** prevents pre-query collisions. In $\Sigma$-protocols: (a) **`sk` MUST appear in the HVZK distributions** or the hybrid reduction $G_0 \approx_c H_1$ cannot simulate remaining $P \rightleftarrows V$ queries; (b) `Sim(pk)` does not break passive security because it outputs $(\alpha, \beta, \gamma)$ all at once rather than committing to $\alpha$ before a fresh random $\beta^*$; (c) super-polynomial challenge space $|\mathcal{B}_{\lambda, pk}| = 2^{\omega(\log\lambda)}$ is mandatory for $\mathrm{SS}+\mathrm{HVZK} \implies$ passive security.
 
 ---
 
@@ -62,8 +70,9 @@
 - **Part II (L5–8):** L5 PRGs & Hybrid Argument | L6 Goldreich–Levin & PRG-OTP | L7 PRFs & CPA | L8 GGM (PRF from PRG)
 - **Part III (L9–10):** L9 PRPs, 3-Round Luby–Rackoff, Modes & CTR | L10 Mid-Course Exercises & Homework Solutions
 - **Part IV (L11–14 opening):** §1 Comp. MACs & CBC-MAC | §2 AE (`CPA+AUTH=>CCA`), E&M, MtE, EtM | §3 EtM Proof & FIL CRHs | §4 VIL Strengthened MD & Compression Heuristics (L14)
-- **Part V (L14–16):** §1 Number Theory, Factoring & DH Assumptions (L14) | §2 $\mathrm{QR}_p$/EC & Primitives from NT (L15) | §3 Public-Key Encryption, RSA, TDPs & ElGamal (L16)
-- **Part VI (`[Provisional — Bianco 2025/26]`):** §1 ICM, ROM & HMAC | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Ex. (5.1) | §4 RSA-OAEP, Digital Signatures & Ch. 6 Ex. (6.1–6.5) | §5 Ch. 7 $\Sigma$-Protocols & Fiat–Shamir | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
+- **Part V (L14–18 first half):** §1 Number Theory, Factoring & DH Assumptions (L14) | §2 $\mathrm{QR}_p$/EC & Primitives from NT (L15) | §3 Public-Key Encryption, RSA, TDPs & ElGamal (L16) | §4 Hash Proof Systems & Cramer–Shoup CCA-Secure PKE (L17–L18)
+- **Part VI (L18 second half–L20):** §1 Digital Signatures, Textbook RSA, FDH & ROM (L18–L19) | §2 Identification Schemes, $\Sigma$-Protocols & Fiat–Shamir (L19) | §3 Constructing $\Sigma$-Protocols: HVZK, Special Soundness & Schnorr (L20)
+- **Part VII (`[Provisional — Bianco 2025/26]`):** §1 ICM & HMAC | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Ex. (5.1) | §4 RSA-OAEP & Ch. 6 Ex. (6.1–6.5) | §5 Ch. 7 Rewinding Proof (Claim 2, pending L21) | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
 
 | Symbol | Meaning |
 | :--- | :--- |
@@ -77,6 +86,10 @@
 | $(\mathbb{G}, g, q) \gets \mathsf{GGen}(1^\lambda)$ | Cyclic group of prime order $q$ with generator $g$ |
 | $\mathrm{DL}, \mathrm{CDH}, \mathrm{DDH}$ | Discrete Log, Computational Diffie–Hellman, Decisional Diffie–Hellman assumptions |
 | $\mathrm{TDP}\ (\mathsf{KGen}, f, f^{-1})$ | Trapdoor permutation (public evaluation $f_{pk}$, secret trapdoor inversion $f^{-1}_{sk}$) |
+| $\mathrm{HPS}\ (\mathsf{Setup}, \mathsf{Prove}, \mathsf{Ver})$ | Hash Proof System for $\mathcal{L} \subseteq \mathcal{NP}$ ($\mathsf{Samp}/\overline{\mathsf{Samp}}$, $t$-universality, proof space $\mathcal{P}_i$) |
+| $\mathrm{ROM}$, $\mathrm{FDH}$, $q_H, q_S$ | Random Oracle Model (observable & programmable), Full-Domain Hash, RO/signing query counts |
+| $\Sigma$-protocol $(\alpha, \beta, \gamma)$, $\mathcal{B}_{\lambda, pk}$ | 3-move public-coin ID scheme (commitment $\alpha$, challenge $\beta \gets \mathcal{B}_{\lambda, pk}$, response $\gamma$), transcript $\tau$ |
+| $\mathrm{HVZK}$, $\mathrm{SS}$, $\Pi_{\mathrm{FS}}$ | Honest-Verifier Zero-Knowledge (`Sim`), Special Soundness, Fiat–Shamir signature scheme |
 
 ---
 
@@ -298,6 +311,10 @@ Adversary A                                        Challenger C (samples k <- K)
                      (m', tau')
                   ------------>                    WIN iff m' != m and Tag(k, m') = tau'
 ```
+
+**Equivalence proof (L2 Exercise 3):** Without loss of generality an unbounded adversary $\mathcal{A}$ is deterministic: it fixes $m \in \mathcal{M}$, and upon seeing $\tau = \operatorname{Tag}(K, m)$ outputs a deterministic pair $(m'(\tau), \tau'(\tau))$ with $m'(\tau) \neq m$.
+- *Statistical $\implies$ Game:* $\Pr[\mathrm{WIN}] = \sum_{\tau} \Pr[\operatorname{Tag}(K, m) = \tau] \cdot \Pr[\operatorname{Tag}(K, m'(\tau)) = \tau'(\tau) \mid \operatorname{Tag}(K, m) = \tau] \le \sum_{\tau} \Pr[\operatorname{Tag}(K, m) = \tau] \cdot \varepsilon = \varepsilon$.
+- *Game $\implies$ Statistical:* If some $(m, \tau, m', \tau')$ with $m' \neq m$ and $\Pr[\operatorname{Tag}(K, m) = \tau] > 0$ violated the bound ($\Pr[\operatorname{Tag}(K, m') = \tau' \mid \operatorname{Tag}(K, m) = \tau] > \varepsilon$), the adversary querying $m$, outputting $(m', \tau')$ when seeing $\tau$, and outputting a maximizer $(\hat{m}(\tilde{\tau}), \hat{\tau}(\tilde{\tau}))$ on every other $\tilde{\tau}$ would still not guarantee overall $\Pr[\mathrm{WIN}] > \varepsilon$ unless the conditional bound is checked against the *average* over $\tau$; note that in Venturi's Lecture 2 framing the statistical condition $\max_{m, m', \tau, \tau'} \Pr[\operatorname{Tag}(K, m') = \tau' \mid \operatorname{Tag}(K, m) = \tau] \le \varepsilon$ is strictly *stronger* than $\Pr[\mathrm{WIN}] \le \varepsilon$ in general, and coincides with it whenever $\operatorname{Tag}(K, m)$ is uniform and the conditional probability is constant across $\tau$ (as in pairwise-independent MACs). $\qquad \square$
 
 ### 2.4 Pairwise Independent Hash Families and Affine Hashing over $\mathbb{Z}_p$
 
@@ -1776,7 +1793,7 @@ For $F_k : \{0,1\}^n \to \{0,1\}^n$ ($n \ge 2$), $F'_k : \{0,1\}^{n-1} \to \{0,1
   $$
 - **Advantage:** Real game gives $t_1 = F_k(0^{n-1} \parallel 1) = s_2$ with probability $1$; ideal game ($R \gets \mathcal{R}(n-1, 2n)$) gives independent uniform $n$-bit $t_1, s_2$, so $\Pr[t_1 = s_2] = 2^{-n}$. Advantage: $1 - 2^{-n}$.
 
-#### Candidate 4: $F'_k(x) = F_k(0 \parallel x) \parallel F_k(1 \parallel x)$ — **IS a Secure PRF**
+#### Candidate 4 `[Solved Homework]`: $F'_k(x) = F_k(0 \parallel x) \parallel F_k(1 \parallel x)$ — **IS a Secure PRF**
 For $F_k : \{0,1\}^n \to \{0,1\}^n$, $F'_k : \{0,1\}^{n-1} \to \{0,1\}^{2n}$ enforces **strict domain separation**: $0 \parallel x \neq 1 \parallel x'$ for all $x, x' \in \{0,1\}^{n-1}$, so any $q$ distinct queries $x_1, \dots, x_q$ map to $2q$ pairwise distinct $n$-bit inputs $\{0 \parallel x_i, 1 \parallel x_i\}_{i=1}^q$.
 
 **Proof:** Let hybrid $\mathcal{H}$ answer each query $x$ with $R(0 \parallel x) \parallel R(1 \parallel x)$ for $R \gets \mathcal{R}(n, n)$.
@@ -2370,11 +2387,11 @@ How is the underlying compression function $\mathsf{cmps}_s$ built (Step 1)?
   (using $s$ as the block-cipher key and feed-forward $\oplus x$ so knowing $s$ still does not let an attacker invert via $\mathrm{AES}_s^{-1}$). Crucially, **PRF security of AES does not prove collision resistance**: PRF security holds only when the key $s$ is **secret and uniformly random**, whereas in a CRH the seed $s$ is **public** and known/chosen by the adversary (removing the secret-key barrier that prevented inverting/replacing AES with a random table). Heuristic compression design is where historical standards such as MD5 and SHA-1 broke; **SHA-3** adopts a different permutation-based sponge approach (formal details skipped).
 
 > ### ⚠️ [PROOF OMITTED / SCOPE — Lecture 14, Slides 5–6]
-> The black-box separation $\mathrm{OWF} \not\to \mathrm{CRH}$ and any formal Ideal Cipher Model (ICM) proof of Davies–Meyer are omitted in class (*"we will not study this"*; see Part VI §1 for the provisional ICM/ROM summary).
+> The black-box separation $\mathrm{OWF} \not\to \mathrm{CRH}$ and any formal Ideal Cipher Model (ICM) proof of Davies–Meyer are omitted in class (*"we will not study this"*; see Part VII §1 for the provisional ICM summary).
 
 ---
 
-# Part V — Number Theory, Diffie–Hellman, and Public-Key Encryption (Lectures 14–16)
+# Part V — Number Theory, Diffie–Hellman, and Public-Key Encryption (Lectures 14–18 First Half)
 
 Minicrypt relied on unstructured minimal assumptions ($\approx P \neq NP$, OWFs, or AES). Achieving **collision-resistant hashing** in theory, **key exchange** over public channels, and **public-key encryption** requires **structured concrete hardness assumptions**, drawn classically from **number theory** and post-quantumly from **lattices**. *(Classroom context: Shor's quantum algorithm breaks classical number-theoretic assumptions in quantum polynomial time, though current quantum hardware has only factored small integers such as $21$; nevertheless, "harvest now, decrypt later" motivates transitioning to post-quantum schemes, while number theory remains essential both for today's deployed standards and as mathematical foundation for lattices.)*
 
@@ -2574,11 +2591,11 @@ Algebraic hardness yields all symmetric primitives—and also CRHs, overcoming t
 
 Public-key cryptography removes the pre-shared key assumption and splits into two core primitives (Slide 1):
 - **Public-Key Encryption (PKE):** Bob generates $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$ and publishes $pk$; Alice encrypts $c \gets \mathsf{Enc}(pk, m)$ using only $pk$, and Bob recovers $m = \mathsf{Dec}(sk, c)$ using $sk$.
-- **Digital Signatures (DSIG):** Alice holds $(sk, pk)$, signs $\sigma \gets \mathsf{Sign}(sk, m)$, and anyone verifies $\mathsf{Vrfy}(pk, m, \sigma) \in \{0, 1\}$ (Accept/Reject) using only $pk$—providing non-repudiation (in contrast to zero-knowledge). *(Formal DSIG security is covered later; Part VI §4 contains the provisional Bianco treatment.)*
+- **Digital Signatures (DSIG):** Alice holds $(sk, pk)$, signs $\sigma \gets \mathsf{Sign}(sk, m)$, and anyone verifies $\mathsf{Vrfy}(pk, m, \sigma) \in \{0, 1\}$ (Accept/Reject) using only $pk$—providing non-repudiation (in contrast to zero-knowledge). *(Formally developed in Part VI §1.)*
 
 **Implicit necessary assumption — Public-Key Infrastructure (PKI, Slide 2):** Both primitives silently assume Alice and Bob **trust that $pk$ actually belongs to its claimed owner**; otherwise Eve substitutes her own $pk_E$ in a MitM attack (just as unauthenticated DH falls to MitM unless messages are authenticated). In practice, **Certificate Authorities (CAs)** *certify* public keys by signing `(identity, pk)` bindings, forming certificate chains anchored in root CA public keys hardwired into operating systems and browsers (with certificate expiration and revocation lists CRLs/OCSP forming the primary practical bottleneck).
 
-**Identity-Based Encryption overview (Shamir 1984, Slide 3):** To eliminate certificates (since a raw 2000-bit `pk` reveals no human identity), Shamir proposed using an arbitrary identifier such as $\mathrm{ID}_{\mathrm{Bob}}$ (email, SSN) directly as Bob's public key. Because anyone knows $\mathrm{ID}_{\mathrm{Bob}}$, Bob cannot generate his matching secret key alone; a central **Key Generation Center (KGC)** holding a master secret key `MSK` issues $\mathrm{SK}_{\mathrm{Bob}}$. IBE trades PKI management for **key escrow** (the KGC can decrypt all ciphertexts unless decentralized via MPC) and leads toward fine-grained **Attribute-Based Encryption** *(context only in L16; see Part VI §7 for provisional formalizations)*.
+**Identity-Based Encryption overview (Shamir 1984, Slide 3):** To eliminate certificates (since a raw 2000-bit `pk` reveals no human identity), Shamir proposed using an arbitrary identifier such as $\mathrm{ID}_{\mathrm{Bob}}$ (email, SSN) directly as Bob's public key. Because anyone knows $\mathrm{ID}_{\mathrm{Bob}}$, Bob cannot generate his matching secret key alone; a central **Key Generation Center (KGC)** holding a master secret key `MSK` issues $\mathrm{SK}_{\mathrm{Bob}}$. IBE trades PKI management for **key escrow** (the KGC can decrypt all ciphertexts unless decentralized via MPC) and leads toward fine-grained **Attribute-Based Encryption** *(context only in L16; see Part VII §7 for provisional formalizations)*.
 
 ### 3.2 PKE Security Definitions: `IND-CPA` and `IND-CCA`
 
@@ -2602,7 +2619,7 @@ The first concrete PKE scheme (Rivest–Shamir–Adleman) builds on modular arit
 2. **Randomized padding (`PKCS #1 v1.5` idea):** Define $c = (m \parallel r)^e \bmod n$ for random $r$ (plus structural formatting bits).
    - **Randomness length:** $|r|$ must be $\omega(\log \lambda)$; if $|r| = O(\log \lambda)$, $A$ can enumerate all $2^{|r|} = \mathrm{poly}(\lambda)$ candidates and test $(m^*_b \parallel r)^e \stackrel{?}{=} c^*$.
    - **1-bit messages ($|m| = 1$):** Provably `IND-CPA` secure—not from `FACTORING` directly, but under the **RSA Assumption** (given $(n, e)$ and $x^e \bmod n$ for $x \gets \mathbb{Z}_n^*$, no PPT adversary outputs $x$ except with negligible probability). Clearly $\mathrm{RSA} \implies \mathrm{FACTORING}$ (factoring $n$ reveals $\varphi(n)$ and $d = e^{-1} \bmod \varphi(n)$), whereas whether $\mathrm{FACTORING} \implies \mathrm{RSA}$ remains open.
-   - **Practical lengths ($|m| \approx |r|$):** CPA security of PKCS #1 v1.5 padding under the RSA assumption alone remains **unproven** (CCA-secure OAEP in the ROM is left in provisional Part VI §4.1).
+   - **Practical lengths ($|m| \approx |r|$):** CPA security of PKCS #1 v1.5 padding under the RSA assumption alone remains **unproven** (CCA-secure OAEP in the ROM is left in provisional Part VII §4.1).
 
 ### 3.4 Trapdoor Permutations (`TDP`) and `IND-CPA` PKE from Any `TDP`
 
@@ -2618,7 +2635,7 @@ In RSA, $f_{pk}(x) = x^e \bmod n$ and $f^{-1}_{sk}(y) = y^d \bmod n$ over $\math
 $$
 \mathsf{Enc}(pk, m) = \bigl(f_{pk}(r),\ h_{pk}(r) \oplus m\bigr) \qquad (r \gets \mathcal{X}),
 $$
-with decryption $\mathsf{Dec}(sk, (c_0, c_1)) = c_1 \oplus h_{pk}(f^{-1}_{sk}(c_0))$. Given $f_{pk}(r)$, $h_{pk}(r) \approx_c U_1$ masks $m$ just like OTP (see Part VI Problem 6.1 for the formal reduction). Multi-bit messages $m \in \{0, 1\}^n$ can be encrypted bit-by-bit using independent randomness $r_1, \dots, r_n$, yielding long ciphertexts. $\qquad \square$
+with decryption $\mathsf{Dec}(sk, (c_0, c_1)) = c_1 \oplus h_{pk}(f^{-1}_{sk}(c_0))$. Given $f_{pk}(r)$, $h_{pk}(r) \approx_c U_1$ masks $m$ just like OTP (see Part VII Problem 6.1 for the formal reduction). Multi-bit messages $m \in \{0, 1\}^n$ can be encrypted bit-by-bit using independent randomness $r_1, \dots, r_n$, yielding long ciphertexts. $\qquad \square$
 
 ### 3.5 ElGamal PKE, Full `IND-CPA` Proof, and `IND-CCA` Insecurity
 
@@ -2633,7 +2650,7 @@ Under `DDH`, **ElGamal PKE** encrypts entire group elements in a single compact 
 > **Theorem 3.4 (`IND-CPA` Security of ElGamal).** Under the `DDH` assumption for $\mathsf{GGen}$, ElGamal PKE is `IND-CPA` secure.
 
 **Proof (Lecture 16, Slides 13–15).** Let $G(\lambda, b) = \mathsf{Game}^{\mathrm{cpa}}_{\Pi, A}(\lambda, b)$, where $A$ receives $pk = h = g^x$, submits $(m^*_0, m^*_1)$, and receives $(c^*_1 = g^r,\ c^*_2 = h^r \cdot m^*_b)$. Define hybrid $H(\lambda, b)$ identically except $c^*_2 = g^z \cdot m^*_b$ for an independent random $z \gets \mathbb{Z}_q$.
-1. **$\forall b \in \{0, 1\},\ G(\lambda, b) \approx_c H(\lambda, b)$:** Build a PPT reduction $\mathcal{B}$ against the `DDH` challenger $\mathcal{C}$ giving $(\mathbb{G}, g, q, X = g^x, Y = g^r, Z)$ (where $Z = g^{rx}$ or $Z = g^z$):
+1. **$\forall b \in \{0, 1\},\ G(\lambda, b) \approx_c H(\lambda, b)$:** Build a PPT reduction $\mathcal{B}$ against the `DDH` challenger $\mathcal{C}$ giving $(\mathbb{G}, g, q, X = g^x, Y = g^r, Z)$ (where $Z = g^{rx}$ or $Z = g^z$). *(Note: for fixed $b$, the inner adversary $A$ distinguishes $G(\lambda, b)$ from $H(\lambda, b)$—not $G(\lambda,0)$ from $G(\lambda,1)$—and must receive $pk = X = g^x$ first.)*
    - $\mathcal{B}$ sends $pk = X$ to $A$, receives $(m^*_0, m^*_1)$, returns $(Y,\ Z \cdot m^*_b)$ to $A$, and forwards $A$'s output bit $b'$ to $\mathcal{C}$.
    - If $Z = g^{xr}$, then $(Y, Z \cdot m^*_b) = (g^r, X^r \cdot m^*_b)$, matching $A$'s view in $G(\lambda, b)$ identically.
    - If $Z = g^z$, then $(Y, Z \cdot m^*_b) = (g^r, g^z \cdot m^*_b)$, matching $A$'s view in $H(\lambda, b)$ identically.
@@ -2654,32 +2671,424 @@ Neither padded RSA nor ElGamal achieves `IND-CCA` security. Given any ElGamal ch
   $$
   \tilde{c} = (c_1 \cdot c'_1,\ c_2 \cdot c'_2) = \bigl(g^{r + r'},\ h^{r + r'} \cdot (m \cdot m')\bigr),
   $$
-  an encryption of the product $m \cdot m'$ (which both enables another CCA attack via multiplying by an encryption of a known $m' \neq 1$, and provides useful **partial multiplicative homomorphism** for privacy-preserving computation). Going further to **Fully Homomorphic Encryption (FHE)**—evaluating *arbitrary* functions $f$ on encrypted data without decrypting—remained an open problem for decades until Craig Gentry's breakthrough construction *(mentioned for context)*.
+  an encryption of the product $m \cdot m'$ (viewed negatively as **malleability** enabling another CCA attack via multiplying by an encryption of a known $m' \neq 1$, and viewed positively as **partial multiplicative homomorphism** for privacy-preserving computation). Going further to **Fully Homomorphic Encryption (FHE)**—evaluating *arbitrary* functions $f$ on encrypted data without decrypting—remained an open problem for decades until Craig Gentry's breakthrough construction *(mentioned for context)*.
 
 ---
 
-# Part VI — Post-Lecture-16 Material and Provisional Sections [Provisional — Bianco 2025/26]
+## 4. Hash Proof Systems and Cramer–Shoup CCA-Secure PKE (Lectures 17 & 18, Slides 1–13)
 
-> **Provenance:** Sourced from Simone Bianco's 2025/26 notes (*Cryptography.pdf*, remaining uncovered portions of §4.7–Ch. 9) and Katz–Lindell (cross-checked with Laurenti's notes where noted). **Not yet verified against Prof. Venturi's 2026/27 Lectures 17+.** Topics already verified in 2026/27 Lectures 14–16 (VIL Strengthened MD, AES Davies–Meyer intuition, Number Theory brush-up, $\mathrm{QR}_p$/EC/DDH primitives, Textbook/padded RSA, TDPs, and ElGamal PKE) have been promoted into Part IV §4 and Part V §§1–3 above.
+Both randomized RSA (vulnerable in practice to Bleichenbacher's adaptive chosen-ciphertext attack in early TLS) and ElGamal fail `IND-CCA` security. **Cramer and Shoup** first constructed an explicit `IND-CCA`-secure PKE scheme from `DDH` in **1998** and then abstracted the paradigm into **Hash Proof Systems (HPS)** in **2002**, yielding a general modular recipe for CCA-secure PKE from multiple hardness assumptions (Lecture 17, Slide 1).
+
+### 4.1 Hash Proof Systems: Syntax, Completeness, Universality, and Labels
+
+Let $\mathcal{L} \subseteq \mathcal{NP}$ be an NP language defined by a polynomial-time relation $R : \{0,1\}^* \times \{0,1\}^* \to \{0,1\}$:
+$$
+\mathcal{L} = \bigl\{\, y \in \{0,1\}^* : \exists x \in \{0,1\}^* \text{ s.t. } R(x, y) = 1 \,\bigr\},
+$$
+where $y$ is a statement and $x$ is its witness (Slide 1). A **Hash Proof System (HPS)** is modeled as a special **designated-verifier non-interactive proof** for $\mathcal{L}$ consisting of three PPT algorithms $(\mathsf{Setup}, \mathsf{Prove}, \mathsf{Ver})$ with proof space $\mathcal{P}$ (Slide 2):
+- **$\mathsf{Setup}(1^\lambda) \to (pk, sk)$:** Samples a reusable public/secret key pair (independent of the statement $y$).
+- **$\mathsf{Prove}(pk, y, x) \to \pi$:** Given $pk$, statement $y \in \mathcal{L}$, and witness $x$, computes a proof $\pi \in \mathcal{P}$.
+- **$\mathsf{Ver}(sk, y) \to \tilde{\pi}$:** Using $sk$ and $y$ alone (without $x$ or $\pi$), deterministically recomputes $\tilde{\pi} \in \mathcal{P}$ (defined for *all* $y$, including $y \notin \mathcal{L}$).
+
+```text
+Prove(pk, y, x)  -------- pi -------->  Ver(sk, y) -> pi_tilde   (accepts iff pi == pi_tilde)
+```
+
+> **Definition 4.1 (Completeness and $t$-Universality of an HPS — L17, Slides 2–4).**
+> 1. **Completeness:** For every $(x, y)$ such that $R(x, y) = 1$,
+>    $$
+>    \Pr\bigl[\pi = \tilde{\pi} : (pk, sk) \gets \mathsf{Setup}(1^\lambda),\; \pi \gets \mathsf{Prove}(pk, y, x),\; \tilde{\pi} \gets \mathsf{Ver}(sk, y)\bigr] = 1.
+>    $$
+> 2. **$t$-Universality:** The HPS is **$t$-universal** if for every $t$ **distinct** false statements $y_1, \dots, y_t \notin \mathcal{L}$,
+>    $$
+>    \bigl(pk,\ \mathsf{Ver}(sk, y_1),\ \dots,\ \mathsf{Ver}(sk, y_t)\bigr) \equiv \bigl(pk,\ v_1,\ \dots,\ v_t\bigr),
+>    $$
+>    where $(pk, sk) \gets \mathsf{Setup}(1^\lambda)$ and $v_1, \dots, v_t \gets \mathcal{P}$ are independent and uniformly random.
+
+**Zero knowledge vs. soundness intuition (L17, Slides 3–4):**
+- In general publicly verifiable non-interactive zero-knowledge (NIZK) proofs, $\mathsf{Ver}(pk, y, \pi) \in \{0,1\}$ holds no $sk$, and zero knowledge demands a separate PPT trapdoor simulator $\mathsf{Sim}(pk, sk, y) \to \tilde{\pi}$ indistinguishable from $\mathsf{Prove}(pk, y, x)$. In an HPS, **$\mathsf{Ver}$ itself is the simulator**: because the verifier recomputes $\pi$ from $(sk, y)$ without $x$, completeness automatically guarantees $\pi$ reveals nothing about $x$. Thus an HPS acts like a key-exchange mechanism yielding two ways to derive the same shared value $\pi$—either via $(pk, x)$ or via $sk$.
+- **$t$-Universality implies soundness:** For any $y \notin \mathcal{L}$, $\mathsf{Ver}(sk, y)$ is uniform over $\mathcal{P}$ given $pk$, so no adversary (even unbounded) can produce $\pi = \mathsf{Ver}(sk, y)$ with probability better than blind guessing $1/|\mathcal{P}|$ (negligible when $|\mathcal{P}|$ is super-polynomial).
+
+**Extension to labeled HPS (L17, Slides 4–5):** To bind auxiliary data $l \in \{0,1\}^*$ to the proof, extend the language to
+$$
+\mathcal{L}' = \mathcal{L} \parallel \{0,1\}^* = \bigl\{\, (y, l) : \exists x \text{ s.t. } R(x, y) = 1,\; l \in \{0,1\}^* \,\bigr\}.
+$$
+Both $\mathsf{Prove}(pk, (y, l), x)$ and $\mathsf{Ver}(sk, (y, l))$ additionally take $l$. Completeness is unchanged, while **$t$-universality** now quantifies over all **$t$ distinct pairs** $(y_1, l_1), \dots, (y_t, l_t)$ with $y_i \notin \mathcal{L}$—crucially, two pairs may share the **same** false statement $y \notin \mathcal{L}$ as long as their labels differ ($l_1 \neq l_2$), which blocks malleability attacks that keep $y$ fixed and tamper with $l$.
+
+### 4.2 Membership Indistinguishability and the `DDH` Language
+
+> **Definition 4.2 (Membership Indistinguishability — L17, Slides 5–6).** A language $\mathcal{L} \subseteq \mathcal{NP}$ is **membership indistinguishable** (or **membership hard**) if there exists a language $\overline{\mathcal{L}}$ such that:
+> 1. $\mathcal{L} \cap \overline{\mathcal{L}} = \emptyset$;
+> 2. There exists a PPT sampler $\mathsf{Samp}(1^\lambda) \to (y, x)$ outputting $y \in \mathcal{L}$ together with a witness $x$ satisfying $R(x, y) = 1$;
+> 3. There exists a PPT sampler $\overline{\mathsf{Samp}}(1^\lambda) \to y$ outputting $y \in \overline{\mathcal{L}}$ such that
+>    $$
+>    \bigl\{\, y : (y, x) \gets \mathsf{Samp}(1^\lambda) \,\bigr\} \approx_c \bigl\{\, y : y \gets \overline{\mathsf{Samp}}(1^\lambda) \,\bigr\}.
+>    $$
+
+**Running example — $\mathcal{L}_{\mathrm{DDH}}$ (L17, Slides 6–7):** Fix a prime-order cyclic group $(\mathbb{G}, q)$ and two public random generators $g_1, g_2 \in \mathbb{G}$ (say $g_1 = g$, $g_2 = g^x$). Define
+$$
+\mathcal{L}_{\mathrm{DDH}} = \bigl\{\, (y_1, y_2) \in \mathbb{G}^2 : \exists r \in \mathbb{Z}_q \text{ s.t. } y_1 = g_1^r,\; y_2 = g_2^r \,\bigr\},
+$$
+$$
+\overline{\mathcal{L}}_{\mathrm{DDH}} = \bigl\{\, (y_1, y_2) \in \mathbb{G}^2 : \exists r_1, r_2 \in \mathbb{Z}_q \text{ s.t. } r_1 \neq r_2,\; y_1 = g_1^{r_1},\; y_2 = g_2^{r_2} \,\bigr\}.
+$$
+Properties (1) and (2) are immediate ($\mathsf{Samp}$ samples $r \gets \mathbb{Z}_q$ and outputs $((g_1^r, g_2^r), r)$; $\overline{\mathsf{Samp}}$ samples distinct $r_1 \neq r_2 \in \mathbb{Z}_q$ and outputs $(g_1^{r_1}, g_2^{r_2})$). Property (3) follows directly from `DDH`: writing $g_1 = g$ and $g_2 = g^x$, we have $(y_1, y_2) = (g^r, g^{xr})$ inside $\mathcal{L}_{\mathrm{DDH}}$, and $(g^x, g^r, g^{xr}) \approx_c (g^x, g^r, g^{r'})$ (noting that conditioning on $r_1 \neq r_2$ shifts $g_2^{r_2}$ from uniform over $\mathbb{G}$ by statistical distance $1/q = \operatorname{negl}(\lambda)$).
+
+### 4.3 General CCA-Secure PKE from Hash Proof Systems
+
+Given a membership-hard language $\mathcal{L}$, a **1-universal** HPS $\Pi_1 = (\mathsf{Setup}_1, \mathsf{Prove}_1, \mathsf{Ver}_1)$ for $\mathcal{L}$ (with proof space $\mathcal{P}_1$), and a **2-universal labeled** HPS $\Pi_2 = (\mathsf{Setup}_2, \mathsf{Prove}_2, \mathsf{Ver}_2)$ for $\mathcal{L} \parallel \{0,1\}^*$ (with proof space $\mathcal{P}_2$), where messages $m$ and proofs $\pi_1 \in \mathcal{P}_1$ belong to a common **multiplicative group**, define the PKE scheme $\Pi = (\mathsf{KGen}, \mathsf{Enc}, \mathsf{Dec})$ (L17, Slides 7–9):
+- **$\mathsf{KGen}(1^\lambda)$:** Run $(pk_1, sk_1) \gets \mathsf{Setup}_1(1^\lambda)$ and $(pk_2, sk_2) \gets \mathsf{Setup}_2(1^\lambda)$; output $pk = (pk_1, pk_2)$, $sk = (sk_1, sk_2)$.
+- **$\mathsf{Enc}(pk, m)$:** Sample $(y, x) \gets \mathsf{Samp}(1^\lambda)$, compute $\pi_1 \gets \mathsf{Prove}_1(pk_1, y, x)$, set label $l = \pi_1 \cdot m$, compute $\pi_2 \gets \mathsf{Prove}_2(pk_2, (y, l), x)$, and output $c = (c_1, c_2, c_3) = (y, l, \pi_2)$.
+- **$\mathsf{Dec}(sk, c)$:** Parse $c = (y, l, \pi_2)$; compute $\tilde{\pi}_1 = \mathsf{Ver}_1(sk_1, y)$ and $\tilde{\pi}_2 = \mathsf{Ver}_2(sk_2, (y, l))$. If $\tilde{\pi}_2 \neq \pi_2$, output $\bot$; else return $m = l \cdot (\tilde{\pi}_1)^{-1}$.
+
+*(Design intuition: $\Pi_1$ alone masks $m$ for `IND-CPA` security—without decryption queries one skips $\Pi_2$ and $G_3$ entirely, jumping $G_0 \to G_1 \to G_2 \to G_4$; $\Pi_2$ and $G_3$ exist strictly to handle CCA decryption queries by authenticating $(y, l)$ as a designated-verifier tag.)*
+
+> **Theorem 4.1 (CCA Security of HPS-Based PKE — L17 Slide 9 & L18 Slides 1–4).** Assuming $\mathcal{L}$ is membership indistinguishable, $\Pi_1$ is 1-universal, and $\Pi_2$ is 2-universal with super-polynomial proof space $|\mathcal{P}_2| = 2^{\omega(\log\lambda)}$ (so $1/|\mathcal{P}_2| = \operatorname{negl}(\lambda)$), the PKE scheme above is `IND-CCA` secure.
+
+**Proof (Game-Hopping Sequence — L17 Slides 10–11 & L18 Slides 1–4).** Fix challenge bit $b \in \{0,1\}$ and define five games $G_0(\lambda, b), \dots, G_4(\lambda, b)$, denoting the challenge ciphertext by $c = (y, l, \pi_2)$ and the $i$-th decryption query by $c^{(i)} = (y^{(i)}, l^{(i)}, \pi_2^{(i)})$ ($c^{(i)} \neq c$):
+- **$G_0(\lambda, b)$:** The real `IND-CCA` game.
+- **$G_1(\lambda, b)$:** Identical to $G_0$, except the challenge proofs are computed using the secret keys without the witness $x$: sample $(y, x) \gets \mathsf{Samp}(1^\lambda)$ and set $\pi_1 = \mathsf{Ver}_1(sk_1, y)$, $l = \pi_1 \cdot m_b$, and $\pi_2 = \mathsf{Ver}_2(sk_2, (y, l))$.
+- **$G_2(\lambda, b)$:** Identical to $G_1$, except the challenge statement is sampled outside $\mathcal{L}$: $y \gets \overline{\mathsf{Samp}}(1^\lambda)$, with $\pi_1 = \mathsf{Ver}_1(sk_1, y)$, $l = \pi_1 \cdot m_b$, and $\pi_2 = \mathsf{Ver}_2(sk_2, (y, l))$.
+- **$G_3(\lambda, b)$:** Identical to $G_2$, except the decryption oracle rejects all false statements: on query $c^{(i)} = (y^{(i)}, l^{(i)}, \pi_2^{(i)})$, **if $y^{(i)} \notin \mathcal{L}$, output $\bot$**; else answer honestly (output $\bot$ if $\pi_2^{(i)} \neq \mathsf{Ver}_2(sk_2, (y^{(i)}, l^{(i)}))$, else return $l^{(i)} \cdot (\tilde{\pi}_1^{(i)})^{-1}$). *(Notice $G_3$ is **not PPT** because deciding $y^{(i)} \notin \mathcal{L}$ may require exponential time; this is completely valid because the remaining hops $G_2 \approx_s G_3$ and $G_3 \equiv G_4$ are **information-theoretic**.)*
+- **$G_4(\lambda, b)$:** Identical to $G_3$, except in the challenge ciphertext $\pi_1 \gets \mathcal{P}_1$ is sampled uniformly at random (with $y \gets \overline{\mathsf{Samp}}(1^\lambda)$, $l = \pi_1 \cdot m_b$, and $\pi_2 = \mathsf{Ver}_2(sk_2, (y, l))$ as before).
+
+We prove each hop for every $b \in \{0,1\}$:
+
+1. **Lemma 1 ($G_0(\lambda, b) \equiv G_1(\lambda, b)$):** Purely syntactical. For every $(y, x) \gets \mathsf{Samp}(1^\lambda)$, $R(x, y) = 1$, so by completeness of $\Pi_1$ and $\Pi_2$, $\mathsf{Prove}_1(pk_1, y, x) = \mathsf{Ver}_1(sk_1, y)$ and $\mathsf{Prove}_2(pk_2, (y, l), x) = \mathsf{Ver}_2(sk_2, (y, l))$ with probability $1$.
+
+2. **Lemma 2 ($G_1(\lambda, b) \approx_c G_2(\lambda, b)$):** Follows by a direct reduction to membership indistinguishability of $\mathcal{L}$ (left as an exercise on L18 Slide 1 and solved below).
+
+> ### 📝 [OPTIONAL EXERCISE — Lecture 18, Slide 1]
+> **Exercise:** Write the formal reduction proving $G_1(\lambda, b) \approx_c G_2(\lambda, b)$ for all $b \in \{0,1\}$ from the membership indistinguishability of $\mathcal{L}$.
+>
+> **Solution:** Given a membership-indistinguishability challenge $y^*$ (either $y^* \gets \mathsf{Samp}(1^\lambda)$ or $y^* \gets \overline{\mathsf{Samp}}(1^\lambda)$), build a PPT distinguisher $\mathcal{B}(y^*)$:
+> 1. Run $(pk_1, sk_1) \gets \mathsf{Setup}_1(1^\lambda)$ and $(pk_2, sk_2) \gets \mathsf{Setup}_2(1^\lambda)$, and send $pk = (pk_1, pk_2)$ to $A$.
+> 2. Answer every decryption query $c^{(i)}$ honestly using $sk = (sk_1, sk_2)$ via $\mathsf{Dec}(sk, c^{(i)})$.
+> 3. Upon receiving challenge messages $(m_0, m_1)$, compute $\pi_1 = \mathsf{Ver}_1(sk_1, y^*)$, $l = \pi_1 \cdot m_b$, and $\pi_2 = \mathsf{Ver}_2(sk_2, (y^*, l))$ using $(sk_1, sk_2)$—no witness is needed—and return $c = (y^*, l, \pi_2)$ to $A$.
+> 4. Answer post-challenge decryption queries $c^{(i)} \neq c$ via $\mathsf{Dec}(sk, c^{(i)})$, and output $A$'s decision bit $b'$.
+>
+> If $y^*$ came from $\mathsf{Samp}(1^\lambda)$, $\mathcal{B}$ simulates $G_1(\lambda, b)$ identically; if $y^*$ came from $\overline{\mathsf{Samp}}(1^\lambda)$, $\mathcal{B}$ simulates $G_2(\lambda, b)$ identically. Thus $|{\Pr[G_1(\lambda, b) = 1] - \Pr[G_2(\lambda, b) = 1]}| \le \operatorname{negl}(\lambda)$. $\qquad \square$
+
+3. **Lemma 3 ($G_2(\lambda, b) \approx_s G_3(\lambda, b)$ — the hardest step):** Games $G_2$ and $G_3$ can differ **only** on a decryption query $c^{(i)} = (y^{(i)}, l^{(i)}, \pi_2^{(i)})$ with $y^{(i)} \notin \mathcal{L}$: $G_3$ always returns $\bot$, whereas $G_2$ returns $\bot$ iff $\pi_2^{(i)} \neq \mathsf{Ver}_2(sk_2, (y^{(i)}, l^{(i)})) = \tilde{\pi}_2^{(i)}$. *(Note: L18 Slide 2 accidentally swapped the labels $G_2$ and $G_3$ in this sentence; corrected in class.)* Split into two cases relative to the challenge $c = (y, l, \pi_2)$:
+   - **Case 1: $(y^{(i)}, l^{(i)}) = (y, l)$.** Because CCA forbids replaying the challenge ($c^{(i)} \neq c$), we must have $\pi_2^{(i)} \neq \pi_2 = \mathsf{Ver}_2(sk_2, (y, l)) = \mathsf{Ver}_2(sk_2, (y^{(i)}, l^{(i)}))$. Hence $G_2$ also returns $\bot$, matching $G_3$ identically.
+   - **Case 2: $(y^{(i)}, l^{(i)}) \neq (y, l)$.** Define event $\mathrm{BAD}$: some query $i \in [q]$ has $y^{(i)} \notin \mathcal{L}$ and $\pi_2^{(i)} = \mathsf{Ver}_2(sk_2, (y^{(i)}, l^{(i)}))$. Up to the first query triggering $\mathrm{BAD}$, $A$ only knows $pk_2$ and at most one evaluation $\pi_2 = \mathsf{Ver}_2(sk_2, (y, l))$ on a false statement $y \notin \mathcal{L}$ (all true-statement decryption queries depend only on $pk_2$ via completeness). By **2-universality** of $\Pi_2$, since $(y^{(i)}, l^{(i)}) \neq (y, l)$ and both $y, y^{(i)} \notin \mathcal{L}$, $\mathsf{Ver}_2(sk_2, (y^{(i)}, l^{(i)}))$ is uniformly random over $\mathcal{P}_2$ independent of $(pk_2, \pi_2)$. Across $q = \mathrm{poly}(\lambda)$ queries (accounting even for repeated queries on the same $(y^{(i)}, l^{(i)})$ eliminating at most $q$ rejected candidates), a union bound gives
+     $$
+     \Pr[\mathrm{BAD}] \le \frac{q}{|\mathcal{P}_2| - q} \le \operatorname{negl}(\lambda),
+     $$
+     (or $q / |\mathcal{P}_2|$ for distinct pairs) since $|\mathcal{P}_2| = 2^{\omega(\log\lambda)}$ *(written shorthand as $\#\mathcal{P}_2 = \omega(\log\lambda)$ on L18 Slide 3)*. Because $G_2$ and $G_3$ are identical unless $\mathrm{BAD}$ occurs, $G_2(\lambda, b) \approx_s G_3(\lambda, b)$.
+
+4. **Lemma 4 ($G_3(\lambda, b) \equiv G_4(\lambda, b)$ and $G_4(\lambda, 0) \equiv G_4(\lambda, 1)$):**
+   - *$G_3(\lambda, b) \equiv G_4(\lambda, b)$:* In $G_3$, the decryption oracle evaluates $\tilde{\pi}_1^{(i)} = \mathsf{Ver}_1(sk_1, y^{(i)})$ **only** on true statements $y^{(i)} \in \mathcal{L}$ (rejecting all $y^{(i)} \notin \mathcal{L}$ upfront). By completeness of $\Pi_1$, $\mathsf{Ver}_1(sk_1, y^{(i)}) = \mathsf{Prove}_1(pk_1, y^{(i)}, x^{(i)})$, which depends **only on $pk_1$** and leaks zero additional information about $sk_1$. Therefore, by **1-universality** of $\Pi_1$, for the challenge $y \in \overline{\mathcal{L}}$ ($y \notin \mathcal{L}$), $\pi_1 = \mathsf{Ver}_1(sk_1, y)$ is uniformly distributed over $\mathcal{P}_1$ conditioned on $A$'s entire view, matching $G_4(\lambda, b)$ identically.
+   - *$G_4(\lambda, 0) \equiv G_4(\lambda, 1)$:* Because $\pi_1 \gets \mathcal{P}_1$ is uniform and independent of everything else in the multiplicative group, $l = \pi_1 \cdot m_b$ is uniform independent of $m_b$ (one-time pad in a group).
+
+Combining all four lemmas yields $G_0(\lambda, 0) \equiv G_1(\lambda, 0) \approx_c G_2(\lambda, 0) \approx_s G_3(\lambda, 0) \equiv G_4(\lambda, 0) \equiv G_4(\lambda, 1) \equiv G_3(\lambda, 1) \approx_s G_2(\lambda, 1) \approx_c G_1(\lambda, 1) \equiv G_0(\lambda, 1)$. $\qquad \square$
+
+### 4.4 Instantiating $\Pi_1$ and $\Pi_2$ for $\mathcal{L}_{\mathrm{DDH}}$: Cramer–Shoup PKE (L18, Slides 5–13)
+
+Fix prime-order group $(\mathbb{G}, q)$ with public generators $g_1, g_2 \in \mathbb{G}$ where $g_2 = g_1^\alpha$ ($\alpha \in \mathbb{Z}_q^*$), and language $\mathcal{L}_{\mathrm{DDH}} = \{(c_1, c_2) \in \mathbb{G}^2 : \exists r \in \mathbb{Z}_q \text{ s.t. } c_1 = g_1^r,\ c_2 = g_2^r\}$.
+
+#### 1-Universal HPS $\Pi_1$ for $\mathcal{L}_{\mathrm{DDH}}$ (L18, Slides 5–8)
+- **$\mathsf{Setup}_1(1^\lambda)$:** Sample $x_1, x_2 \gets \mathbb{Z}_q$; output $pk_1 = h_1 = g_1^{x_1} g_2^{x_2}$ and $sk_1 = (x_1, x_2)$.
+- **$\mathsf{Prove}_1(pk_1, (c_1, c_2), r)$:** Output $\pi_1 = h_1^r$.
+- **$\mathsf{Ver}_1(sk_1, (c_1, c_2))$:** Output $\tilde{\pi}_1 = c_1^{x_1} c_2^{x_2}$.
+
+> **Theorem 4.2 ($\Pi_1$ is a 1-Universal HPS for $\mathcal{L}_{\mathrm{DDH}}$).** $\Pi_1$ satisfies completeness and 1-universality.
+
+**Proof (L18, Slides 6–8).**
+- *Completeness:* For $(c_1, c_2) = (g_1^r, g_2^r)$, $\pi_1 = h_1^r = (g_1^{x_1} g_2^{x_2})^r = (g_1^r)^{x_1} (g_2^r)^{x_2} = c_1^{x_1} c_2^{x_2} = \tilde{\pi}_1$.
+- *1-Universality:* Fix any $(c_1, c_2) \notin \mathcal{L}_{\mathrm{DDH}}$, so $c_1 = g_1^{r_1}$ and $c_2 = g_2^{r_2} = g_1^{\alpha r_2}$ with $r_1 \neq r_2$. Consider $\mu(x_1, x_2) = (pk_1, \tilde{\pi}_1) = (g_1^{x_1} g_2^{x_2},\ c_1^{x_1} c_2^{x_2}) = (g_1^{x_1 + \alpha x_2},\ g_1^{r_1 x_1 + \alpha r_2 x_2})$. Taking base-$g_1$ discrete logarithms gives the linear map $\mu' : \mathbb{Z}_q^2 \to \mathbb{Z}_q^2$:
+  $$
+  \mu'(x_1, x_2) = \begin{pmatrix} z_1 \\ z_2 \end{pmatrix} = \begin{pmatrix} 1 & \alpha \\ r_1 & \alpha r_2 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}.
+  $$
+  Since $g_2 \neq 1$ ($\alpha \not\equiv 0 \pmod q$) and $r_1 \not\equiv r_2 \pmod q$, $\det = \alpha(r_2 - r_1) \not\equiv 0 \pmod q$. Thus $\mu'$ (and hence $\mu$) is injective—therefore bijective on the finite set $\mathbb{Z}_q^2$—so uniform $(x_1, x_2) \gets \mathbb{Z}_q^2$ maps to uniform $(pk_1, \tilde{\pi}_1) \in \mathbb{G}^2$. $\qquad \square$
+
+#### 2-Universal Labeled HPS $\Pi_2$ for $\mathcal{L}_{\mathrm{DDH}}$ (L18, Slides 8–13)
+Using a collision-resistant hash function $H : \{0,1\}^* \to \mathbb{Z}_q$ *(formally keyed with its seed included in $pk$)*:
+- **$\mathsf{Setup}_2(1^\lambda)$:** Sample $x_3, x_4, x_5, x_6 \gets \mathbb{Z}_q$; output $pk_2 = (h_2, h_3) = (g_1^{x_3} g_2^{x_4},\ g_1^{x_5} g_2^{x_6})$ and $sk_2 = (x_3, x_4, x_5, x_6)$.
+- **$\mathsf{Prove}_2(pk_2, ((c_1, c_2), l), r)$:** Set $\beta = H(c_1, c_2, l)$ and output $\pi_2 = h_2^r \cdot h_3^{\beta r}$.
+- **$\mathsf{Ver}_2(sk_2, ((c_1, c_2), l))$:** Set $\beta = H(c_1, c_2, l)$ and output $\tilde{\pi}_2 = c_1^{x_3 + \beta x_5} \cdot c_2^{x_4 + \beta x_6}$.
+
+> **Theorem 4.3 ($\Pi_2$ is a 2-Universal Labeled HPS for $\mathcal{L}_{\mathrm{DDH}}$).** Assuming $H$ is collision-resistant, $\Pi_2$ satisfies completeness and (computational) 2-universality *(see scope caveat below)*.
+
+**Proof (L18, Slides 9–13).**
+- *Completeness:* For $(c_1, c_2) = (g_1^r, g_2^r)$ and $\beta = H(c_1, c_2, l)$,
+  $$
+  \pi_2 = h_2^r \cdot h_3^{\beta r} = (g_1^{x_3} g_2^{x_4})^r (g_1^{x_5} g_2^{x_6})^{\beta r} = c_1^{x_3} c_2^{x_4} (c_1^{x_5} c_2^{x_6})^\beta = c_1^{x_3 + \beta x_5} c_2^{x_4 + \beta x_6} = \tilde{\pi}_2.
+  $$
+- *2-Universality:* Fix distinct pairs $((c_1, c_2), l) \neq ((c_1', c_2'), l')$ with $(c_1, c_2) = (g_1^{r_1}, g_2^{r_2}) \notin \mathcal{L}_{\mathrm{DDH}}$ ($r_1 \neq r_2$) and $(c_1', c_2') = (g_1^{r_1'}, g_2^{r_2'}) \notin \mathcal{L}_{\mathrm{DDH}}$ ($r_1' \neq r_2'$). Let $\beta = H(c_1, c_2, l)$ and $\beta' = H(c_1', c_2', l')$. Taking $\log_{g_1}$ of $\mu(x_3, x_4, x_5, x_6) = \bigl(h_2,\ h_3,\ \mathsf{Ver}_2(sk_2, (c_1, c_2), l),\ \mathsf{Ver}_2(sk_2, (c_1', c_2'), l')\bigr)$ yields the $4 \times 4$ linear system over $\mathbb{Z}_q$:
+  $$
+  \begin{pmatrix} z_1 \\ z_2 \\ z_3 \\ z_4 \end{pmatrix} =
+  \begin{pmatrix}
+  1 & \alpha & 0 & 0 \\
+  0 & 0 & 1 & \alpha \\
+  r_1 & \alpha r_2 & \beta r_1 & \alpha \beta r_2 \\
+  r_1' & \alpha r_2' & \beta' r_1' & \alpha \beta' r_2'
+  \end{pmatrix}
+  \begin{pmatrix} x_3 \\ x_4 \\ x_5 \\ x_6 \end{pmatrix}.
+  $$
+  Computing the determinant gives
+  $$
+  \det = \alpha^2 (r_2 - r_1)(r_2' - r_1')(\beta - \beta').
+  $$
+  Because $\alpha \neq 0$, $r_2 \neq r_1$, $r_2' \neq r_1'$, and $\beta \neq \beta'$ (by collision resistance of $H$ on the distinct inputs $(c_1, c_2, l) \neq (c_1', c_2', l')$), we have $\det \not\equiv 0 \pmod q$, so the map is bijective on $\mathbb{Z}_q^4$ and the output quadruple is uniformly distributed in $\mathbb{G}^4$. $\qquad \square$
+
+**Assembled Cramer–Shoup CCA-Secure PKE:** Plugging $\Pi_1$ and $\Pi_2$ into §4.3 gives $pk = (h_1, h_2, h_3)$ (3 group elements + CRH key), $sk = (x_1, \dots, x_6) \in \mathbb{Z}_q^6$, ciphertext $c = \bigl(c_1 = g_1^r,\ c_2 = g_2^r,\ l = h_1^r \cdot m,\ \pi_2 = h_2^r h_3^{\beta r}\bigr)$ where $\beta = H(c_1, c_2, l)$, and decryption checking $\pi_2 \stackrel{?}{=} c_1^{x_3 + \beta x_5} c_2^{x_4 + \beta x_6}$ before returning $m = l \cdot (c_1^{x_1} c_2^{x_2})^{-1}$.
+
+> ### ⚠️ [PROOF OMITTED / SCOPE — Lectures 17–18]
+> - **General publicly verifiable NIZKs** are out of scope in L17 (only contrasted briefly with HPS).
+> - **CRHF subtlety in $\Pi_2$ (L18 Slides 8, 13):** Formally, the hash key/seed is part of $pk$ and ruling out $\beta = \beta'$ requires a computational reduction to collision resistance (or target collision resistance) inside the $G_2 \to G_3$ step rather than purely unconditional injectivity; Venturi explicitly glosses over the seed and leaves the full combined Cramer–Shoup assembly implicit (*"if you put everything together, you get the proof"*).
 
 ---
 
-## 1. Uncovered §4.7 Topics — Ideal Cipher Model, Hash-Based MACs, and the Random Oracle Model [Provisional — Bianco 2025/26]
+# Part VI — Digital Signatures, the Random Oracle Model, and $\Sigma$-Protocols (Lectures 18 Second Half – 20)
 
-*(Lecture 14 introduced $\mathsf{cmps}(s, x) = \mathrm{AES}_s(x) \oplus x$ heuristically; the formal Ideal Cipher Model, Random Oracle Model, and HMAC analysis below remain provisional until covered in 2026/27.)*
+Whereas Public-Key Encryption requires structured algebraic assumptions outside Minicrypt, **Digital Signatures (DSIG)** theoretically live inside **Minicrypt** (they can be built from OWFs alone, though impractically). Practical and standardized signatures instead combine structured assumptions (RSA, DL, or post-quantum lattices) with hash functions modeled in the **Random Oracle Model (ROM)**.
+
+---
+
+## 1. Digital Signatures, Textbook RSA, Full-Domain Hash, and the Random Oracle Model (L18 Slides 13–19 & L19 Slides 2–5)
+
+### 1.1 Syntax and `UF-CMA` Security (L18, Slides 13–14)
+
+A **digital signature scheme** is a triple of PPT algorithms $\Pi = (\mathsf{KGen}, \mathsf{Sign}, \mathsf{Vrfy})$:
+- $\mathsf{KGen}(1^\lambda) \to (pk, sk)$;
+- $\mathsf{Sign}(sk, m) \to \sigma$ (message $m$ is sent in the clear alongside $\sigma$);
+- $\mathsf{Vrfy}(pk, m, \sigma) \in \{0, 1\}$,
+
+satisfying correctness: $\Pr[\mathsf{Vrfy}(pk, m, \mathsf{Sign}(sk, m)) = 1] = 1$ (or $\ge 1 - \operatorname{negl}(\lambda)$). Unlike symmetric MACs, signing uses $sk$ while anyone can verify using $pk$, so $\mathsf{Sign}$ and $\mathsf{Vrfy}$ are distinct algorithms.
+
+> **Definition 1.1 (`UF-CMA` Security for Digital Signatures — L18, Slide 14).** In $\mathsf{Game}^{\mathrm{ufcma}}_{\Pi, A}(\lambda)$:
+> 1. Challenger $\mathcal{C}$ samples $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$ and sends $pk$ to $A$.
+> 2. $A$ adaptively makes $q_S = \mathrm{poly}(\lambda)$ signing queries $m_i$, receiving $\sigma_i \gets \mathsf{Sign}(sk, m_i)$.
+> 3. $A$ outputs a forgery $(m^*, \sigma^*)$ and **wins** iff $\mathsf{Vrfy}(pk, m^*, \sigma^*) = 1$ and $m^*$ is **fresh** ($m^* \notin \{m_1, \dots, m_{q_S}\}$).
+>
+> $\Pi$ is **UF-CMA secure** if $\Pr[\mathsf{Game}^{\mathrm{ufcma}}_{\Pi, A}(\lambda) = 1] \le \operatorname{negl}(\lambda)$ for all PPT adversaries $A$.
+
+### 1.2 Textbook RSA Signatures and Why They Fail (L18, Slides 14–15)
+
+With RSA keys $pk = (N, e)$ and $sk = (N, d)$ ($N = p \cdot q$, $ed \equiv 1 \pmod{\varphi(N)}$), **Textbook RSA** sets $\mathsf{Sign}(sk, m) = m^d \bmod N$ and $\mathsf{Vrfy}(pk, m, \sigma) = 1[\sigma^e \equiv m \pmod N]$. It completely fails `UF-CMA` via three elementary attacks:
+1. **Multiplicative 2-query forgery (Slide 14):** Query $m_1, m_2$ to obtain $\sigma_1 = m_1^d \bmod N$ and $\sigma_2 = m_2^d \bmod N$; output $m^* = m_1 \cdot m_2 \bmod N$ and $\sigma^* = \sigma_1 \cdot \sigma_2 \bmod N$, which verifies since $(\sigma_1 \sigma_2)^e \equiv (m_1 m_2)^{ed} \equiv m_1 m_2 \pmod N$. *(Can even forge a **chosen** target $m_1$ by picking $m_2 \in \mathbb{Z}_N^*$ with $m_1 \notin \{m_1 m_2, m_2^{-1}\} \bmod N$ and querying $m_1 m_2 \bmod N$ and $m_2^{-1} \bmod N$.)*
+2. **Zero-query existential forgery (Transcript):** Pick any $\sigma^* \in \mathbb{Z}_N^*$, compute $m^* = (\sigma^*)^e \bmod N$, and output $(m^*, \sigma^*)$ without making a single signing query.
+3. **Trivial forgery (Transcript):** $(m^*, \sigma^*) = (1, 1)$ always verifies since $1^e \equiv 1 \pmod N$ *(in practice implementations typically disallow $m = 1$)*.
+
+### 1.3 Full-Domain Hash (`FDH`) and the Random Oracle Model (`ROM`) (L18, Slides 16–19)
+
+**Hash-then-Sign:** Hashing the message first ($\sigma = H(m)^d \bmod N$, verify $\sigma^e \equiv H(m) \pmod N$) intuitively destroys both the multiplicative homomorphism and the zero-query attack—yet collision resistance of $H$ alone is **not** enough to prove `UF-CMA` security. Generalizing RSA to any **Trapdoor Permutation (TDP)** $(\mathsf{KGen}, f, f^{-1})$ with $f_{pk} : \mathcal{X} \to \mathcal{X}$, $f_{sk}^{-1} : \mathcal{X} \to \mathcal{X}$, and $f_{sk}^{-1}(f_{pk}(x)) = x$ yields **Full-Domain Hash (`FDH`)**:
+- **$\mathsf{KGen}(1^\lambda)$:** Output $(pk, sk) \gets \mathsf{KGen}_{\mathrm{TDP}}(1^\lambda)$.
+- **$\mathsf{Sign}(sk, m)$:** Output $\sigma = f_{sk}^{-1}(H(m))$.
+- **$\mathsf{Vrfy}(pk, m, \sigma)$:** Accept iff $f_{pk}(\sigma) = H(m)$.
+
+**The Random Oracle Model (`ROM` — L18, Slides 17–19):** Model $H : \{0,1\}^* \to \mathcal{X}$ as a truly random function sampled uniformly from all tables $\{0,1\}^* \to \mathcal{X}$, accessible to **every** algorithm (honest parties and adversary $A$) solely via oracle queries. *(Unlike a PRF, a hash function has no secret key, so it cannot be modeled as a keyed PRF; since a random table is exponentially large, $A$ can only access it by querying.)* In security proofs, the ROM grants any reduction $\mathcal{B}$ two super-powers unavailable in the standard model:
+1. **Observability:** Whenever $A$ evaluates $H(m)$, $\mathcal{B}$ sees the query input $m$ (whereas in reality $A$ computes SHA-2/SHA-3 locally).
+2. **Programmability:** $\mathcal{B}$ can choose each fresh response $H(m)$ adaptively as long as the resulting output distribution remains **uniform** over $\mathcal{X}$.
+
+**Why study the ROM?** Standard-model proofs (also called **plain-model** proofs—with no random oracles) are stronger, yet often unknown or far less efficient. A ROM proof is vastly better than no proof (it validates the high-level protocol logic assuming no structural flaw in the hash function), and ROM schemes—including RSA-FDH, Fiat–Shamir, and modern post-quantum signature standards—are the ones standardized and deployed in practice.
+
+### 1.4 Security Proof of Full-Domain Hash in the ROM (L19, Slides 2–5)
+
+> **Theorem 1.1 (`FDH` is `UF-CMA` Secure in the ROM — L19, Slides 2–5).** If $(\mathsf{KGen}, f, f^{-1})$ is a trapdoor permutation and $H : \{0,1\}^* \to \mathcal{X}$ is modeled as a random oracle, then $\Pi_{\mathrm{FDH}}$ is `UF-CMA` secure.
+
+**Proof.** Let $A$ be a PPT adversary breaking `UF-CMA` of $\Pi_{\mathrm{FDH}}$ with non-negligible probability $\varepsilon(\lambda) \ge 1/\mathrm{poly}(\lambda)$, making at most $q_H = \mathrm{poly}(\lambda)$ random-oracle queries. Without loss of generality (adding queries cannot decrease $A$'s advantage), assume:
+1. $A$ never repeats a random-oracle query.
+2. Whenever $A$ queries $\mathsf{Sign}(sk, m_i)$ (or outputs forgery $(m^*, \sigma^*)$), $A$ has already queried $m_i$ (respectively $m^*$) to $H$.
+
+Build a PPT TDP inverter $\mathcal{B}$ against challenger $\mathcal{C}$ (which samples $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$, $x \gets \mathcal{X}$, and sends $(pk, y = f_{pk}(x))$ to $\mathcal{B}$):
+- **(0) Setup & Guess:** $\mathcal{B}$ forwards $pk$ to $A$ and samples a uniform index $j \gets [q_H]$—a guess for which RO query will be $A$'s forgery message $m^*$.
+- **(1) On the $i$-th RO query $m_i$:**
+  - If $i \neq j$: sample $x_i \gets \mathcal{X}$, store $(m_i, x_i, y_i)$, and program $H(m_i) \stackrel{!}{=} y_i = f_{pk}(x_i)$.
+  - If $i = j$: store $(m_j, \bot, y)$ and program $H(m_j) \stackrel{!}{=} y$ (the TDP challenge).
+- **(2) On signing query $m_i$:** Look up $m_i$'s RO record. If $m_i = m_j$ (the $j$-th RO query), **ABORT**; otherwise return $\sigma_i = x_i$.
+- **(3) On forgery $(m^*, \sigma^*)$:** If $m^* \neq m_j$, **ABORT**; otherwise output $\sigma^*$ to $\mathcal{C}$.
+
+**Analysis (L19, Slide 5):**
+- *Perfect simulation:* Because $f_{pk}$ is a permutation on $\mathcal{X}$ and $x_i, x \gets \mathcal{X}$ are uniform, every $y_i = f_{pk}(x_i)$ and $y = f_{pk}(x)$ is **uniform and independent** over $\mathcal{X}$. Moreover, $\mathcal{B}$ knows the exact pre-image $x_i = f_{sk}^{-1}(H(m_i)) = \sigma_i$ for every message except $m_j$.
+- *Information-theoretic hiding of $j$:* Because the distribution of RO outputs is identical for $i = j$ and $i \neq j$, the guessed index $j$ is **information-theoretically hidden** from $A$ prior to any abort.
+- *Success probability:* Whenever $A$ outputs a valid fresh forgery $(m^*, \sigma^*)$, $m^*$ was never queried to $\mathsf{Sign}$ (so if $m^* = m_j$, Step 2 never aborts) and $f_{pk}(\sigma^*) = H(m^*) = y \implies \sigma^* = f_{sk}^{-1}(y) = x$. Since $j$ matches $m^*$'s RO index with probability $1/q_H$ independently of $A$'s win,
+  $$
+  \Pr[\mathcal{B} \text{ wins}] \ge \frac{1}{\mathrm{poly}(\lambda)} \cdot \frac{1}{q_H} \ge \frac{1}{\mathrm{poly}(\lambda)},
+  $$
+  contradicting one-wayness of the TDP. $\qquad \square$
+
+> ### 🎯 [EXAM CALIBRATION / PROOF ADVICE — Lectures 18–19]
+> - **Never sample $y_i$ directly in FDH:** If $\mathcal{B}$ picks $y_i \gets \mathcal{X}$ directly for $i \neq j$, it has no trapdoor to invert $f_{pk}$ when $A$ asks to sign $m_i$. Sampling $x_i \gets \mathcal{X}$ first and setting $y_i = f_{pk}(x_i)$ keeps $y_i$ uniform *because $f_{pk}$ is a permutation* while handing $\mathcal{B}$ the signature $x_i$.
+> - **Asymptotic vs. concrete tightness (L19):** Losing a factor $1/q_H$ is completely fine asymptotically (polynomial $\times$ polynomial = polynomial), though concretely the reduction is **non-tight** (in practice requiring larger moduli to compensate; concrete parameter sizing is out of scope).
+
+---
+
+## 2. Identification Schemes, $\Sigma$-Protocols, and the Fiat–Shamir Transform (Lecture 19, Slides 6–14)
+
+### 2.1 Identification Schemes and Passive Security (L19, Slides 6–8)
+
+An **Identification (ID) scheme** $\Pi = (\mathsf{KGen}, P, V)$ is an interactive protocol (analogous to a digital ID card or car key fob) in which prover $P(pk, sk)$ convinces verifier $V(pk)$ of its identity:
+- $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$;
+- $P(pk, sk) \rightleftarrows V(pk)$ exchanges messages forming a **transcript** $\tau$;
+- At the end, $V(pk)$ outputs **Accept** ($1$) or **Reject** ($0$) (with correctness $\Pr[V \text{ accepts}] = 1$).
+
+> **Definition 2.1 (Passive Security of an ID Scheme — L19, Slides 7–8).** In the passive impersonation game between adversary $A$ and challenger $\mathcal{C}$:
+> 1. $\mathcal{C}$ samples $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$ and sends $pk$ to $A$.
+> 2. **Transcript queries:** $A$ sends `"EMPTY"` polynomially many times to $\mathcal{C}$, receiving fresh honest transcripts $\tau \gets (P(pk, sk) \rightleftarrows V(pk))$.
+> 3. **Impersonation phase:** $A$ interacts directly with $V(pk)$ run by $\mathcal{C}$ *(transcript queries may be interleaved with the impersonation phase)*.
+>
+> $A$ **wins** iff $V(pk)$ accepts in the impersonation phase. $\Pi$ is **passively secure** if no PPT $A$ wins except with $\operatorname{negl}(\lambda)$ probability.
+
+*(Passive security is weak for standalone identification—it ignores active/MitM attacks—but it is sufficient to obtain full `UF-CMA` signatures via Fiat–Shamir.)*
+
+### 2.2 $\Sigma$-Protocols and the Fiat–Shamir Transform (L19, Slides 8–9)
+
+A **$\Sigma$-protocol** (named by Ron Cramer) is a special **3-move, public-coin** ID scheme:
+```text
+P(pk, sk)  -------- alpha (commitment) -------->  V(pk)
+P(pk, sk)  <------- beta <- B_{lambda, pk} -----  V(pk)   [PUBLIC COIN]
+P(pk, sk)  -------- gamma (response) ---------->  V(pk)   [Accept / Reject]
+```
+where the verifier's second message $\beta$ is simply a uniform random sample from a challenge space $\mathcal{B}_{\lambda, pk}$ (which may depend on $\lambda$ and $pk$, e.g. $\mathbb{Z}_q$).
+
+> **Definition 2.2 (Unpredictability / Non-Degeneracy of $\alpha$ — L19, Slide 9).** A $\Sigma$-protocol is **non-degenerate** (has **unpredictable** commitments $\alpha$) if for every $sk$ and every fixed string $\hat{\alpha}$,
+> $$
+> \Pr\bigl[\alpha = \hat{\alpha}\bigr] \le \operatorname{negl}(\lambda),
+> $$
+> where $\alpha$ is the first message generated by $P(pk, sk)$.
+
+**The Fiat–Shamir (`FS`) Transform (L19, Slide 9):** Given any $\Sigma$-protocol $\Sigma$ and a hash function $H : \{0,1\}^* \to \mathcal{B}_{\lambda, pk}$ modeled as a random oracle, construct the non-interactive signature scheme $\Pi_{\mathrm{FS}} = (\mathsf{KGen}, \mathsf{Sign}, \mathsf{Vrfy})$:
+- **$\mathsf{KGen}(1^\lambda)$:** Same as $\Sigma.\mathsf{KGen}(1^\lambda)$.
+- **$\mathsf{Sign}(sk, m)$:** Generate first message $\alpha$ via $P(pk, sk)$, compute challenge $\beta = H(\alpha, m)$, generate response $\gamma$ via $P(pk, sk)$ on $\beta$, and output $\sigma = (\alpha, \beta, \gamma)$.
+- **$\mathsf{Vrfy}(pk, m, \sigma)$:** Parse $\sigma = (\alpha, \beta, \gamma)$ and accept iff $(\alpha, \beta, \gamma)$ is a **valid accepting transcript** for $V(pk)$ **and** $\beta = H(\alpha, m)$.
+
+### 2.3 Security Proof of Fiat–Shamir in the ROM (L19, Slides 11–14)
+
+> **Theorem 2.1 (Fiat–Shamir `UF-CMA` Security in the ROM — L19, Slides 11–14).** If $\Sigma$ is a passively secure and non-degenerate ($\alpha$ unpredictable) $\Sigma$-protocol and $H$ is modeled as a random oracle onto $\mathcal{B}_{\lambda, pk}$, then $\Pi_{\mathrm{FS}}$ is `UF-CMA` secure.
+
+**Proof.** Let $A$ be a PPT adversary breaking `UF-CMA` of $\Pi_{\mathrm{FS}}$ with probability $\ge 1/\mathrm{poly}(\lambda)$, making $q_H = \mathrm{poly}(\lambda)$ RO queries and $q_S = \mathrm{poly}(\lambda)$ signing queries. Without loss of generality, assume:
+- (i) $A$ never repeats queries;
+- (ii) Since each signing query on $m_i$ returns $\sigma_i = (\alpha_i, \beta_i, \gamma_i)$ defining $\beta_i = H(\alpha_i, m_i)$, $A$ never queries $(\alpha_i, m_i)$ to the RO *afterwards* *(purely for bookkeeping: if $A$ did, $\mathcal{B}$ would simply return the recorded $\beta_i$)*;
+- (iii) If $A$ outputs a forgery $(m^*, \sigma^* = (\alpha^*, \beta^*, \gamma^*))$, it queried the RO on $(\alpha^*, m^*)$ at some point.
+
+Build a PPT adversary $\mathcal{B}$ against the passive security challenger $\mathcal{C}$ of $\Sigma$ (which sends $pk$ to $\mathcal{B}$):
+- **(0) Setup & Pre-fetch:** $\mathcal{B}$ forwards $pk$ to $A$, sends $q_S$ `"EMPTY"` queries to $\mathcal{C}$ to obtain honest transcripts $\tau_1, \dots, \tau_{q_S}$ with $\tau_i = (\alpha_i, \beta_i, \gamma_i)$, and samples a random guess $i^* \gets [q_H]$ for the RO query index of $(\alpha^*, m^*)$.
+- **(1) On the $j$-th RO query $(\alpha_j, m_j)$:**
+  - If $j \neq i^*$: sample and return uniform $\beta_j \gets \mathcal{B}_{\lambda, pk}$.
+  - If $j = i^*$: **start the impersonation phase with $\mathcal{C}$** by sending $\alpha^* = \alpha_j$ to $\mathcal{C}$, receive $\mathcal{C}$'s uniform challenge $\beta^* \gets \mathcal{B}_{\lambda, pk}$, and program $H(\alpha_j, m_j) \stackrel{!}{=} \beta^*$.
+- **(2) On the $i$-th signing query $m_i$:** Take $\tau_i = (\alpha_i, \beta_i, \gamma_i)$. If $(\alpha_i, m_i)$ was **already queried to the RO earlier**, **ABORT**. Otherwise reply with $\sigma_i = \tau_i$ (implicitly programming $H(\alpha_i, m_i) \stackrel{!}{=} \beta_i$).
+- **(3)+(4) On forgery $(m^*, \sigma^* = (\alpha^*, \beta^*, \gamma^*))$:** If $(\alpha^*, m^*)$ was not the $i^*$-th RO query, **ABORT**. Otherwise **finish the impersonation** by sending $\gamma^*$ to $\mathcal{C}$.
+
+**Analysis (L19, Slide 14):**
+- *Perfect simulation conditioned on no abort:* Every RO response ($\beta_j$, $\beta^*$, and programmed $\beta_i$) is uniform over $\mathcal{B}_{\lambda, pk}$, and each $\sigma_i = \tau_i$ is an honest accepting transcript satisfying $H(\alpha_i, m_i) = \beta_i$.
+- *Bounding aborts:*
+  1. **Step 2 abort (RO collision):** Because $\alpha_i$ comes from an independent fresh transcript $\tau_i$, by **unpredictability of $\alpha$**, for each signing query $i \in [q_S]$ the probability that $\alpha_i$ matches any of the at most $q_H$ earlier RO queries is at most $q_H \cdot \operatorname{negl}(\lambda) = \operatorname{negl}(\lambda)$. By a union bound over all $q_S$ signing queries, Step 2 aborts with probability at most $q_S \cdot \operatorname{negl}(\lambda)$.
+  2. **Step 3 abort (wrong guess):** Because the distribution of RO responses is identical at $j = i^*$ and $j \neq i^*$, $i^*$ is information-theoretically hidden from $A$. Because $m^*$ is fresh, $(\alpha^*, m^*)$ was never programmed in Step 2, so by assumption (iii) it must be one of the $q_H$ explicit RO queries; thus $i^*$ hits it with probability $1/q_H$.
+- *Conclusion:* Whenever $A$ wins and neither abort occurs, $(\alpha^*, \beta^*, \gamma^*)$ is an accepting transcript for $V(pk)$, so $\mathcal{B}$ wins the passive security game. On Slide 14 this is written as
+  $$
+  \Pr[\mathcal{B} \text{ wins}] \ge \Pr[\neg \mathrm{Abort}] \cdot \Pr[A \text{ wins}] \ge \frac{1}{q_H} \cdot \frac{1}{\mathrm{poly}(\lambda)} \cdot \bigl(1 - q_S \cdot \operatorname{negl}(\lambda)\bigr) \ge \frac{1}{\mathrm{poly}(\lambda)}
+  $$
+  *(more precisely, by a union bound without assuming independence of Step 2 aborts from $A$'s win, $\Pr[\mathcal{B} \text{ wins}] \ge \frac{1}{q_H}\bigl(\Pr[A \text{ wins}] - q_S \cdot \operatorname{negl}(\lambda)\bigr) \ge \frac{1}{\mathrm{poly}(\lambda)}$)*, contradicting passive security of $\Sigma$. $\qquad \square$
+
+> ### ⚠️ [PROOF OMITTED / SCOPE — Lecture 19]
+> - **Active / MitM security for standalone ID schemes** and **formal multi-algorithm interactive ID syntax** are intentionally omitted (*"complicated to model... we will not need it"*).
+> - **Post-quantum (lattice) instantiations** of FDH and $\Sigma$-protocols are deferred to the PQC block at the end of the course.
+
+---
+
+## 3. Constructing $\Sigma$-Protocols: HVZK, Special Soundness, and Schnorr (Lecture 20, Slides 1–9)
+
+With Theorem 2.1 established, constructing ROM signatures reduces purely to building **passively secure $\Sigma$-protocols** (no random oracle needed from here on). $\Sigma$-protocols are specialized interactive proofs for NP statements (statement $= pk$, witness $= sk$), characterized by two modular properties: **Honest-Verifier Zero-Knowledge (`HVZK`)** and **Special Soundness (`SS`)** (L20, Slide 1).
+
+### 3.1 Honest-Verifier Zero-Knowledge (`HVZK`) and Special Soundness (`SS`)
+
+> **Definition 3.1 (Honest-Verifier Zero-Knowledge — `HVZK`, L20, Slides 1–2).** A $\Sigma$-protocol satisfies **HVZK** if there exists a PPT simulator $\mathsf{Sim}$ such that
+> $$
+> \bigl\{\, pk,\ sk,\ P(pk, sk) \rightleftarrows V(pk) \,\bigr\} \approx_c \bigl\{\, pk,\ sk,\ \mathsf{Sim}(pk) \,\bigr\},
+> $$
+> where $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$. If the two distributions are identical ($\equiv$), the protocol satisfies **perfect HVZK**.
+
+**Two crucial points (L20, Slide 2 & Transcript):**
+1. **Why `Sim(pk)` does NOT break passive security:** `Sim(pk)` outputs an accepting transcript $(\alpha, \beta, \gamma)$ **all at once** without knowing $sk$ (e.g., choosing $\beta, \gamma$ first and solving for $\alpha$). By contrast, a passive-security attacker must commit to $\alpha^*$ **first** and then answer a fresh uniform challenge $\beta^* \gets \mathcal{B}_{\lambda, pk}$.
+2. **Why `sk` MUST appear in both distributions:** Conditioning on $(pk, sk)$ requires the simulated transcript to remain indistinguishable even to a distinguisher who holds `sk`—this is **essential** for the hybrid reduction in §3.3 so $\mathcal{B}$ can simulate the remaining real transcripts $P(pk, sk) \rightleftarrows V(pk)$.
+
+**Motivation for Special Soundness (L20, Slide 3):** Standard soundness says no prover can prove a *false* statement. In algebraic settings like cyclic groups, however, **every** public key $y \in \mathbb{G}$ has a corresponding secret key $x = \log_g y$, so there are no false statements. We therefore need a **proof of knowledge** guarantee: the prover must actually *know* $sk$. Rather than formalizing abstract knowledge extractors, we capture this via **Special Soundness**:
+
+> **Definition 3.2 (Special Soundness — `SS`, L20, Slide 3).** A $\Sigma$-protocol satisfies **(computational) Special Soundness** if, given $pk$ from $(pk, sk) \gets \mathsf{KGen}(1^\lambda)$, no PPT adversary $A$ can output a tuple $(\alpha, \beta, \gamma, \beta', \gamma')$ except with $\operatorname{negl}(\lambda)$ probability such that:
+> 1. $\beta \neq \beta'$, and
+> 2. Both $(\alpha, \beta, \gamma)$ and $(\alpha, \beta', \gamma')$ are **accepting** transcripts for $V(pk)$ *(note: $\gamma$ and $\gamma'$ need not be distinct)*.
+
+### 3.2 Concrete Instantiation: The Schnorr $\Sigma$-Protocol (L20, Slides 3–6)
+
+Let $(\mathbb{G}, g, q)$ be a cyclic group of **prime** order $q$ with generator $g$. Set $sk = x \gets \mathbb{Z}_q$ and $pk = y = g^x$, with challenge space $\mathcal{B}_{\lambda, pk} = \mathbb{Z}_q$:
+1. **$P \to V$:** Sample $a \gets \mathbb{Z}_q$ (kept as secret state) and send $\alpha = g^a$.
+2. **$V \to P$:** Sample and send $\beta \gets \mathbb{Z}_q$.
+3. **$P \to V$:** Compute and send $\gamma = \beta x + a \bmod q$.
+- **Verification:** $V(pk, \tau = (\alpha, \beta, \gamma)) = 1$ iff $g^\gamma = \alpha \cdot y^\beta$.
+
+**Full verification of Schnorr's properties (L20, Slides 4–6):**
+1. **Completeness:** $g^\gamma = g^{\beta x + a} = g^a \cdot (g^x)^\beta = \alpha \cdot y^\beta$ with probability $1$. *(Also non-degenerate: $\alpha = g^a$ is uniform in $\mathbb{G}$, so $\Pr[\alpha = \hat{\alpha}] = 1/q = \operatorname{negl}(\lambda)$.)*
+2. **Special Soundness (under `DL`):** Given a `DL` challenge $(\mathbb{G}, g, q, y)$, feed $pk = y$ to a PPT `SS` adversary $A$ to obtain accepting $(\alpha, \beta, \gamma)$ and $(\alpha, \beta', \gamma')$ with $\beta \neq \beta'$. Both satisfy
+   $$
+   g^\gamma \cdot y^{-\beta} = \alpha = g^{\gamma'} \cdot y^{-\beta'} \implies g^{\gamma - \gamma'} = y^{\beta - \beta'}.
+   $$
+   Because $\beta \not\equiv \beta' \pmod q$ and $q$ is prime, $(\beta - \beta')^{-1} \bmod q$ exists, yielding
+   $$
+   y = g^{(\gamma - \gamma')(\beta - \beta')^{-1}} \implies x = (\gamma - \gamma')(\beta - \beta')^{-1} \pmod q,
+   $$
+   which breaks the `DL` assumption with the exact same probability as $A$. $\qquad \square$
+3. **Perfect HVZK (unconditional):** Fix any $(pk = y, sk = x)$. In an honest execution, $\beta \gets \mathbb{Z}_q$ is uniform, $\gamma = \beta x + a \bmod q$ is uniform in $\mathbb{Z}_q$ independently of $\beta$ (masked by uniform $a \gets \mathbb{Z}_q$), and $\alpha$ is the unique group element making $V$ accept, namely $\alpha = g^\gamma \cdot y^{-\beta}$. Define $\mathsf{Sim}(y)$: sample $\beta, \gamma \gets \mathbb{Z}_q$, set $\alpha = g^\gamma \cdot y^{-\beta}$, and output $(\alpha, \beta, \gamma)$. Then $(pk, sk, P \rightleftarrows V) \equiv (pk, sk, \mathsf{Sim}(pk))$. $\qquad \square$
+
+### 3.3 Main Theorem: $\mathrm{SS} + \mathrm{HVZK} \implies$ Passive Security (L20, Slides 6–9)
+
+> **Theorem 3.1 ($\mathrm{SS} + \mathrm{HVZK} \implies$ Passive Security — L20, Slide 6).** Let $\Sigma$ be a $\Sigma$-protocol with super-polynomial challenge space $|\mathcal{B}_{\lambda, pk}| = 2^{\omega(\log\lambda)}$ *(written shorthand as $|\mathcal{B}_{\lambda, pk}| = \omega(\log\lambda)$ on Slide 6)*. If $\Sigma$ satisfies Special Soundness and HVZK, then $\Sigma$ is passively secure.
+
+*(Why large challenge space is necessary: if $|\mathcal{B}_{\lambda, pk}| = 2$, an attacker could guess $\beta^*$ ahead of time and impersonate with probability $1/2$ despite `SS` and `HVZK`.)*
+
+**Proof (Part 1 completed in L20, Slides 7–9; Part 2 deferred to L21).** Let $A$ be a PPT adversary making $q = \mathrm{poly}(\lambda)$ `"EMPTY"` transcript queries in the passive security game. Define two games:
+- **$G_0(\lambda)$:** The real passive security game, where each `"EMPTY"` query is answered with a real transcript $\tau \gets (P(pk, sk) \rightleftarrows V(pk))$, followed by the impersonation phase $(\alpha^*, \beta^*, \gamma^*)$.
+- **$G_1(\lambda)$:** Identical to $G_0(\lambda)$, except every `"EMPTY"` query is answered with a simulated transcript $\tau \gets \mathsf{Sim}(pk)$.
+
+**Step 1 — Lemma ($G_0(\lambda) \approx_c G_1(\lambda)$, and $\equiv$ under perfect HVZK):** Define hybrids $H_0(\lambda), H_1(\lambda), \dots, H_q(\lambda)$, where $H_i(\lambda)$ answers the first $i$ `"EMPTY"` queries with $\mathsf{Sim}(pk)$ and the remaining $q - i$ queries with real transcripts $P(pk, sk) \rightleftarrows V(pk)$ ($H_0 = G_0$ and $H_q = G_1$):
+```text
+G_0(lambda) = H_0:  P <-> V,  P <-> V,  ...,  P <-> V
+H_1(lambda):        Sim(pk),  P <-> V,  ...,  P <-> V
+H_2(lambda):        Sim(pk),  Sim(pk),  ...,  P <-> V
+   ...
+G_1(lambda) = H_q:  Sim(pk),  Sim(pk),  ...,  Sim(pk)
+```
+
+> ### 📝 [ASSIGNED EXERCISE / HOMEWORK — Lecture 20, Slide 9 (In-Class Worked Reduction)]
+> **Reduction for $G_0(\lambda) \approx_c H_1(\lambda)$ (and general $H_{i-1} \approx_c H_i$):** Given an HVZK challenge $(\tau^*, pk, sk)$ from $\mathcal{C}$ (where $\tau^*$ is either real $P(pk, sk) \rightleftarrows V(pk)$ or simulated $\mathsf{Sim}(pk)$), PPT reduction $\mathcal{B}$ sends $pk$ to $A$ and answers `"EMPTY"` queries as follows:
+> - Queries $1, \dots, i-1$ (empty for $G_0$ vs. $H_1$): run $\mathsf{Sim}(pk)$ locally.
+> - Query $i$ (1st query for $G_0$ vs. $H_1$): return $\tau^*$.
+> - Queries $i+1, \dots, q$: **using $sk$ received from $\mathcal{C}$**, run the real interaction $P(pk, sk) \rightleftarrows V(pk)$ locally and return the resulting transcript.
+> - Impersonation phase: run $V(pk)$ honestly against $A$ on $(\alpha^*, \beta^*, \gamma^*)$ and output $V$'s acceptance bit.
+>
+> If $\tau^*$ is real, $\mathcal{B}$ simulates $H_{i-1}(\lambda)$ identically; if $\tau^*$ is simulated, $\mathcal{B}$ simulates $H_i(\lambda)$ identically. By HVZK and a hybrid argument over $i = 1, \dots, q$, $G_0(\lambda) \approx_c G_1(\lambda)$. $\qquad \square$
+
+> ### 🎯 [EXAM CALIBRATION / PROOF ADVICE — Lecture 20, Slide 9]
+> **Critical Reduction Trap:** If $sk$ were omitted from the HVZK distributions, $\mathcal{B}$ would **fail** because it could not generate the real transcripts $P(pk, sk) \rightleftarrows V(pk)$ for queries $i+1, \dots, q$. Always verify that your HVZK definition explicitly includes **both $pk$ and $sk$**.
+
+**Step 2 — No PPT $A$ can win $G_1(\lambda)$ (Deferred to Lecture 21):** In $G_1(\lambda)$, the adversary's transcript queries use only $\mathsf{Sim}(pk)$ (no $sk$ at all). Reducing a winner in $G_1(\lambda)$ to **Special Soundness** uses the **rewinding** technique (running $A$ twice from the same commitment $\alpha^*$ on two fresh challenges $\beta_0^*, \beta_1^*$ and applying Jensen's inequality)—deferred to Lecture 21. *(See Part VII §5 for the provisional Bianco proof of this rewinding step pending Lecture 21.)*
+
+> ### ⚠️ [PROOF OMITTED / SCOPE — Lecture 20]
+> - **Formal Proof-of-Knowledge / Extractor definitions** and **formal stateful prover notation $(P_1, P_2)$** are omitted as out of scope (*"very heavy language... beyond the scope of what we do"*).
+> - **Completion of Theorem 3.1 (Step 2: $\Pr[G_1(\lambda) = 1] \le \operatorname{negl}(\lambda)$ via rewinding from `SS`)** is deferred to **Lecture 21** (provisional Bianco version preserved in Part VII §5).
+
+---
+
+# Part VII — Post-Lecture-20 Material and Provisional Sections [Provisional — Bianco 2025/26]
+
+> **Provenance:** Sourced from Simone Bianco's 2025/26 notes (*Cryptography.pdf*, remaining uncovered portions of §4.7–Ch. 9) and Katz–Lindell (cross-checked with Laurenti's notes where noted). **Not yet verified against Prof. Venturi's 2026/27 Lectures 21+.** Topics verified in 2026/27 Lectures 14–20 (VIL Strengthened MD, Number Theory, $\mathrm{QR}_p$/EC/DDH primitives, RSA/TDPs/ElGamal, Hash Proof Systems & Cramer–Shoup, Digital Signatures, FDH, ROM, Identification Schemes, $\Sigma$-Protocols, Fiat–Shamir, HVZK, Special Soundness, and Schnorr) have been promoted into Part IV §4, Part V §§1–4, and Part VI §§1–3 above.
+
+---
+
+## 1. Uncovered §4.7 Topics — Ideal Cipher Model and Hash-Based MACs [Provisional — Bianco 2025/26]
+
+*(Lecture 14 introduced $\mathsf{cmps}(s, x) = \mathrm{AES}_s(x) \oplus x$ heuristically, and Lecture 18 formally introduced the Random Oracle Model in Part VI §1.3; the formal Ideal Cipher Model and HMAC analysis below remain provisional until covered in 2026/27.)*
 
 ### 1.1 Davies–Meyer in the Ideal Cipher Model (ICM)
 
 Writing the generic block-cipher compression design as $h(x_1, x_2) = E_{x_1}(x_2) \oplus x_2$ (with key $x_1$ and plaintext/feed-forward mask $x_2$), notice again why PRP security alone fails: modifying $E$ at two points so $E'_{0^n}(0^n) = 0^n$ and $E'_{1^n}(1^n) = 1^n$ preserves PRP security yet creates $h(0^n, 0^n) = 0^n = h(1^n, 1^n)$. In the **Ideal Cipher Model (ICM)**, $E_K(\cdot)$ is instead modeled as an independent truly random permutation for every key $K$, accessible solely via forward ($E_K$) and inverse ($E_K^{-1}$) oracle queries, under which Davies–Meyer achieves collision resistance up to query bound $O(q^2 / 2^n)$ *(Laurenti Theorem 24, proof omitted)*.
 
-### 1.2 Hash-Based MACs and the Random Oracle Model (ROM)
+### 1.2 Hash-Based MACs and HMAC
 
-Consider the **secret-prefix MAC** $\mathrm{Tag}(K, m) = H(K \| m)$. If $H$ is modeled as a public random oracle, then $H(K \| m)$ is a secure PRF and hence a UFCMA-secure MAC (without querying $K \| m$, the output is uniform and independent of prior tags). However, if $H$ is instantiated via Merkle–Damgård, $\mathrm{Tag}(K, m) = H(K \| m)$ fails to a **length-extension attack**: given $\tau = H(K \| m)$ and $|K \| m|$, an adversary continues the compression chain from state $\tau$ on an extra block $m'$ to forge a valid tag for $m \| \mathrm{pad} \| m'$ without knowing $K$. **HMAC** defeats length-extension via nested double-hashing with inner and outer padded keys:
+Consider the **secret-prefix MAC** $\mathrm{Tag}(K, m) = H(K \| m)$. If $H$ is modeled as a public random oracle (Part VI §1.3), then $H(K \| m)$ is a secure PRF and hence a UFCMA-secure MAC (without querying $K \| m$, the output is uniform and independent of prior tags). However, if $H$ is instantiated via Merkle–Damgård, $\mathrm{Tag}(K, m) = H(K \| m)$ fails to a **length-extension attack**: given $\tau = H(K \| m)$ and $|K \| m|$, an adversary continues the compression chain from state $\tau$ on an extra block $m'$ to forge a valid tag for $m \| \mathrm{pad} \| m'$ without knowing $K$. **HMAC** defeats length-extension via nested double-hashing with inner and outer padded keys:
 $$\mathrm{HMAC}(K, m) = H\big((K \oplus \mathrm{opad}) \| H((K \oplus \mathrm{ipad}) \| m)\big).$$
-
-#### Assumption 4.1 (Random Oracle Model — ROM)
-
-In the **Random Oracle Model (ROM)**, a hash function $H : \{0,1\}^* \to \{0,1\}^n$ (or $\{0,1\}^{\ell(n)} \to \{0,1\}^n$) is sampled uniformly at random from all functions with that domain and codomain, and all parties (honest algorithms and adversaries) evaluate $H$ exclusively through oracle queries. *(Full HMAC security proof omitted.)*
+*(Full HMAC security proof omitted.)*
 
 ---
 
@@ -2791,9 +3200,9 @@ so $\mathcal{A}_{\mathrm{DL}}$ succeeds w.p. $\ge \frac{1}{n\lambda^c}$, contrad
 
 ---
 
-## 4. RSA-OAEP, Digital Signatures, and Bianco Chapter 6 Exercises [Provisional — Bianco 2025/26]
+## 4. RSA-OAEP and Bianco Chapter 6 Exercises [Provisional — Bianco 2025/26]
 
-*(PKE definitions, Textbook/padded RSA, TDPs, and ElGamal PKE are now verified in Part V §3; RSA-OAEP, formal Digital Signatures beyond L16's overview, and Bianco Ch. 6 exercises remain provisional below.)*
+*(PKE definitions, Textbook/padded RSA, TDPs, and ElGamal PKE are verified in Part V §3; formal Digital Signatures, Textbook RSA signature attacks, and Full-Domain Hash in the ROM are verified in Part VI §1. Only RSA-OAEP and Bianco Ch. 6 exercises remain provisional below.)*
 
 ### 4.1 RSA-OAEP (CCA-2 RSA in the Random Oracle Model)
 
@@ -2805,43 +3214,7 @@ To achieve CCA-2 security (PKCS #1 v2.0), Bellare–Rogaway **Optimal Asymmetric
 
 ---
 
-### 4.2 Digital Signatures (`Game^{UFCMA}`, Textbook RSA, and Full-Domain Hash)
-
-#### Definition 6.3 & $\mathrm{Game}^{\mathrm{UFCMA}}$
-
-A **digital signature (DS) scheme** $\Pi = (\mathrm{KGen}, \mathrm{Sign}, \mathrm{Vrfy})$ generates $(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda)$, signs $\sigma \leftarrow \mathrm{Sign}(sk, m)$, and verifies $\mathrm{Vrfy}(pk, m, \sigma) \in \{0,1\}$, satisfying correctness $\Pr[\mathrm{Vrfy}(pk, m, \mathrm{Sign}(sk, m)) = 1] = 1$ (or $\ge 1 - \mathrm{negl}(\lambda)$). *(In a PKI, Certificate Authorities sign `(identity, pk)` bindings to defeat MitM attacks on public keys.)*
-
-In $\mathrm{Game}^{\mathrm{UFCMA}}_{\Pi, \mathcal{A}}(\lambda)$:
-1. Challenger sends $pk$ from $(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda)$ to $\mathcal{A}$.
-2. $\mathcal{A}$ adaptively queries $q = \mathrm{poly}(\lambda)$ messages $m_i$ to receive $\sigma_i \leftarrow \mathrm{Sign}(sk, m_i)$.
-3. $\mathcal{A}$ outputs $(m^*, \sigma^*)$ and wins iff $\mathrm{Vrfy}(pk, m^*, \sigma^*) = 1$ and $m^* \notin \{m_1, \dots, m_q\}$.
-$\Pi$ is **UFCMA-secure** if $\Pr[\mathrm{Game}^{\mathrm{UFCMA}}_{\Pi, \mathcal{A}}(\lambda) = 1] \le \mathrm{negl}(\lambda)$ for all PPT $\mathcal{A}$.
-
-#### Algorithm 6.4 (Textbook RSA DS) & Forgeries
-
-With RSA keys $((n, e), (n, d))$, $\mathrm{Sign}(sk, m) = m^d \bmod n$ and $\mathrm{Vrfy}(pk, m, \sigma) = 1[\sigma^e \equiv m \pmod n]$. It is **not UFCMA-secure**:
-1. *Multiplicative 2-query forgery:* Query $m_1, m_2 \in \mathbb{Z}_n^* \setminus \{1\}$ (with $m_1 m_2 \notin \{m_1, m_2\}$) to get $\sigma_1, \sigma_2$; then $(m_1 m_2 \bmod n,\; \sigma_1 \sigma_2 \bmod n)$ verifies since $(\sigma_1 \sigma_2)^e \equiv m_1 m_2 \pmod n$.
-2. *No-message forgery:* Pick any $\sigma^* \in \mathbb{Z}_n$ and output $((\sigma^*)^e \bmod n,\; \sigma^*)$.
-
-#### Algorithm 6.5 & Theorem 6.4 (Full-Domain Hash — FDH)
-
-Given a TDP $(\mathrm{KGen}, f, f^{-1})$ with domain $X_{pk}$ and hash $H : \mathcal{M} \to X_{pk}$, **FDH** sets $\mathrm{Sign}(sk, m) = f^{-1}(sk, H(m))$ and $\mathrm{Vrfy}(pk, m, \sigma) = 1[f(pk, \sigma) = H(m)]$.
-
-**Theorem 6.4:** If $(\mathrm{KGen}, f, f^{-1})$ is a TDP and $H$ is modeled as a random oracle onto $X_{pk}$, then $\Pi_{\mathrm{FDH}}$ is UFCMA-secure in the ROM.
-
-**Proof.** Suppose a PPT adversary $\mathcal{A}_H$ breaks UFCMA w.p. $\varepsilon(\lambda) \ge \lambda^{-c}$. W.l.o.g., assume $\mathcal{A}_H$ never repeats RO queries, queries $H(m_i)$ before $\mathrm{Sign}(m_i)$, and queries $H(m^*)$ before outputting $(m^*, \sigma^*)$ (making at most $q = \mathrm{poly}(\lambda)$ distinct RO queries). Build a PPT TDP inverter $\mathcal{A}(pk, y = f(pk, x))$:
-1. Forward $pk$ to $\mathcal{A}_H$, sample $j \in_R [q]$, initialize table $T$ and counter $t = 0$.
-2. *RO query $m$:* If $(m, \cdot, y_m) \in T$, return $y_m$. Otherwise increment $t \leftarrow t + 1$:
-   - If $t = j$, store $(m, \perp, y) \in T$ and return $y$.
-   - If $t \neq j$, sample $x_t \in_R X_{pk}$, compute $y_t = f(pk, x_t)$, store $(m, x_t, y_t) \in T$, and return $y_t$.
-3. *Sign query $m$:* Look up $(m, x_m, y_m) \in T$. If $x_m = \perp$ (the $j$-th RO query), **abort**; otherwise return $\sigma = x_m$.
-4. *Forgery $(m^*, \sigma^*)$:* If $m^*$ was the $j$-th RO query and $\mathrm{Vrfy}(pk, m^*, \sigma^*) = 1$, output $\sigma^*$; else abort.
-
-Because $f(pk, \cdot)$ is a permutation on $X_{pk}$, every simulated RO answer is uniform and independent in $X_{pk}$, so $\mathcal{A}_H$'s view before any abort is independent of $j$. Let $i^* \in [q]$ be the RO index of $m^*$. Whenever $j = i^*$ (w.p. $1/q$), freshness of $m^*$ prevents $\mathcal{A}_H$ from querying $\mathrm{Sign}(m^*)$ in a winning run, so $\mathcal{A}$ never aborts and $f(pk, \sigma^*) = y \implies \sigma^* = x$. Thus $\Pr[\mathcal{A} \text{ inverts } y] \ge \frac{1}{q}\varepsilon(\lambda) \ge \frac{1}{q\lambda^c}$, contradicting TDP one-wayness. $\blacksquare$
-
----
-
-### 4.3 Solved Exercises (Bianco Ch. 6) [Provisional — Bianco 2025/26]
+### 4.2 Solved Exercises (Bianco Ch. 6) [Provisional — Bianco 2025/26]
 
 #### Problem 6.1
 
@@ -2910,103 +3283,27 @@ In **CCA-1** (non-adaptive CCA), decryption queries are allowed only *before* re
 
 ---
 
-## 5. Chapter 7 — Identification Schemes, $\Sigma$-Protocols, and Fiat–Shamir [Provisional — Bianco 2025/26]
+## 5. Chapter 7 Remainder — Rewinding Proof of $\mathrm{SS} + \mathrm{HVZK} \implies$ Passive Security [Provisional — Bianco 2025/26, pending Lecture 21]
 
-### 7.1 Identification Schemes, $\Sigma$-Protocols, and Zero-Knowledge
+*(Identification schemes, passive security, $\Sigma$-protocols, the Fiat–Shamir transform and its ROM security proof, HVZK, Special Soundness, Schnorr's $\Sigma$-protocol, and Step 1 $G_0(\lambda) \approx_c G_1(\lambda)$ of Theorem 3.1 are now verified in Part VI §§2–3. Only Step 2—showing no PPT adversary wins $G_1(\lambda)$ via rewinding from Special Soundness—remains provisional pending Lecture 21.)*
 
-In an **identification scheme (IDS)**, a prover $P$ proves knowledge of $sk$ matching $pk$ to a verifier $V$ without revealing $sk$. Let $P(pk, sk) \rightleftarrows V(pk)$ denote an interactive execution producing transcript $\tau$ and verifier decision $\mathrm{out}_V(P(pk, sk) \rightleftarrows V(pk)) \in \{0,1\}$.
+### 5.1 Claim 2 (Rewinding Reduction from $G_1(\lambda)$ to Special Soundness)
 
-#### Definition 7.1 & 7.2 (Identification Scheme and Passive Security)
+In the proof of $\mathrm{SS} + \mathrm{HVZK} \implies$ Passive Security (Part VI §3.3), recall that $G_1(\lambda)$ answers all $q = \mathrm{poly}(\lambda)$ transcript queries with $\mathrm{Sim}(pk)$ (never using $sk$), after which the adversary attempts impersonation against $V(pk)$ with challenge space $B_{\lambda, pk}$ of size $|B_{\lambda, pk}| = 2^{\omega(\log \lambda)}$.
 
-An **IDS** $\Pi = (\mathrm{KGen}, P, V)$ is a triple of PPT algorithms where $\mathrm{KGen}(1^\lambda) \to (pk, sk)$ and $P, V$ satisfy **perfect correctness**: $\Pr[\mathrm{out}_V(P(pk, sk) \rightleftarrows V(pk)) = 1] = 1$.
+**Claim ($\Pr[G_1(\lambda) = 1] \le \mathrm{negl}(\lambda)$):** Suppose a PPT adversary $\mathcal{B} = (\mathcal{B}_1, \mathcal{B}_2)$ wins $G_1(\lambda)$ w.p. $\varepsilon(\lambda) \ge \lambda^{-c}$. Build a PPT adversary $\mathcal{B}'(pk)$ against $\mathrm{Game}^{\mathrm{SS}}_{\Sigma, \mathcal{B}'}(\lambda)$ by **rewinding**:
+- Sample $\tau_1, \dots, \tau_q \leftarrow \mathrm{Sim}(pk)$ and random coins $\rho = (\rho_1, \rho_2)$, compute $s = \mathcal{B}_1(pk, \tau_1, \dots, \tau_q; \rho_1)$, run $\mathcal{B}_2(s, pk; \rho_2)$ to obtain $\alpha^*$, and save state $Z = (pk, s, \alpha^*, \rho_2)$.
+- Run $\mathcal{B}_2$ from $Z$ on $\beta_0^* \in_R B_{\lambda, pk}$ to get $\gamma_0^*$; **rewind** $\mathcal{B}_2$ to $Z$, feed fresh independent $\beta_1^* \in_R B_{\lambda, pk}$ to get $\gamma_1^*$, and output $(\alpha^*, \beta_0^*, \gamma_0^*, \beta_1^*, \gamma_1^*)$.
 
-In the **passive impersonation game** $\mathrm{Game}^{\mathrm{ID}}_{\Pi, \mathcal{A}}(\lambda)$ for a two-stage PPT adversary $\mathcal{A} = (\mathcal{A}_1, \mathcal{A}_2)$:
-1. Challenger generates $(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda)$ and sends $pk$ to $\mathcal{A}_1$.
-2. $\mathcal{A}_1$ receives $q = \mathrm{poly}(\lambda)$ independent honest transcripts $\tau_1, \dots, \tau_q \leftarrow (P(pk, sk) \rightleftarrows V(pk))$ and outputs state $s$.
-3. $\mathcal{A}_2(s, pk)$ interacts live with an honest verifier $V(pk)$, winning (output $1$) iff $\mathrm{out}_V(\mathcal{A}_2(s, pk) \rightleftarrows V(pk)) = 1$.
+For each state $z$, let $\delta_z = \Pr_\beta[V_2(pk, \alpha^*, \beta, \gamma) = 1 \mid Z = z]$, so $\mathbb{E}[\delta_Z] = \varepsilon(\lambda) \ge \lambda^{-c}$. Conditioned on $Z = z$, independent challenges $\beta_0^*, \beta_1^*$ both accept w.p. $\delta_z^2$, giving overall joint acceptance probability $\mathbb{E}[\delta_Z^2]$. Let $G = \{\beta_0^* \neq \beta_1^*\}$, so $\Pr[\neg G] = |B_{\lambda, pk}|^{-1} = 2^{-\omega(\log \lambda)}$. By $\Pr[A \land G] \ge \Pr[A] - \Pr[\neg G]$ and Jensen's inequality ($\mathbb{E}[\delta_Z^2] \ge \mathbb{E}[\delta_Z]^2$),
+$$\Pr\big[\mathrm{Game}^{\mathrm{SS}}_{\Sigma, \mathcal{B}'}(\lambda) = 1\big] \ge \mathbb{E}[\delta_Z^2] - \frac{1}{|B_{\lambda, pk}|} \ge \big(\mathbb{E}[\delta_Z]\big)^2 - 2^{-\omega(\log \lambda)} \ge \frac{1}{\lambda^{2c}} - \mathrm{negl}(\lambda),$$
+contradicting special soundness. Combining Step 1 ($G_0 \approx_c G_1$, Part VI §3.3) with Claim 2 yields $\Pr[G_0(\lambda) = 1] \le \mathrm{negl}(\lambda)$. $\blacksquare$
 
-$\Pi$ is **passively secure** if $\Pr[\mathrm{Game}^{\mathrm{ID}}_{\Pi, \mathcal{A}}(\lambda) = 1] \le \mathrm{negl}(\lambda)$ for all PPT $\mathcal{A}$.
+**Corollaries (combining Part VI §§2–3 with Claim 2):**
+1. Under `DL` for prime-order $\mathsf{GGen}$, Schnorr's $\Sigma$-protocol is passively secure.
+2. Fiat–Shamir applied to Schnorr's $\Sigma$-protocol is a `UF-CMA`-secure digital signature scheme in the ROM under `DL`.
 
-#### Definition 7.3 ($\Sigma$-Protocol)
-
-A $\Sigma$-protocol $\Sigma = (\mathrm{KGen}, P, V)$ is an IDS with $P = (P_1, P_2)$ and $V = (V_1, V_2)$ satisfying:
-1. **Three-move public-coin interaction:**
-   - *Commitment:* $(\alpha, \mathrm{st}) \leftarrow P_1(pk, sk)$; $P$ sends $\alpha$ to $V$.
-   - *Challenge:* $V_1(pk, \alpha)$ samples $\beta \in_R B_{\lambda, pk}$ from a super-polynomial challenge space $|B_{\lambda, pk}| = 2^{\omega(\log \lambda)}$ and sends $\beta$ to $P$.
-   - *Response:* $\gamma \leftarrow P_2(pk, sk, \alpha, \beta, \mathrm{st})$; $P$ sends $\gamma$ to $V$.
-   - *Decision:* $V$ deterministically outputs $V_2(pk, \alpha, \beta, \gamma) \in \{0,1\}$.
-2. **Non-triviality:** For all $(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda)$ and every fixed string $\hat{\alpha}$, $\Pr[\alpha = \hat{\alpha} : (\alpha, \mathrm{st}) \leftarrow P_1(pk, sk)] \le \mathrm{negl}(\lambda)$.
-
-#### Algorithm 7.1 (Schnorr's $\Sigma$-Protocol)
-
-Let $\mathrm{GroupGen}(1^\lambda)$ output $(G, g, q)$ of **prime** order $q$ ($|q| \ge \lambda$).
-- $\mathrm{KGen}(1^\lambda)$: sample $x \in_R \mathbb{Z}_q$; set $pk = (G, g, q, y = g^x)$ and $sk = x$ (challenge space $B_{\lambda, pk} = \mathbb{Z}_q$).
-- **Interaction:**
-  1. $P_1(pk, sk)$: sample $a \in_R \mathbb{Z}_q$, send $\alpha = g^a \in G$ (with $\mathrm{st} = a$).
-  2. $V_1(pk, \alpha)$: sample and send $\beta \in_R \mathbb{Z}_q$.
-  3. $P_2(pk, sk, \alpha, \beta, a)$: compute and send $\gamma = \beta x + a \bmod q$.
-  4. $V_2(pk, \alpha, \beta, \gamma)$: output $1$ iff $\alpha \in G$, $\gamma \in \mathbb{Z}_q$, and $g^\gamma = \alpha \cdot y^\beta$.
-
-Correctness holds since $g^{(\beta x + a)\bmod q} = g^a (g^x)^\beta = \alpha y^\beta$; non-triviality holds since $\alpha = g^a \sim U_G$ gives $\Pr[\alpha = \hat{\alpha}] = 1/q \le 2^{-\lambda+1}$.
-
-#### Definition 7.4 & Proposition 7.1 (Honest-Verifier Zero-Knowledge — HVZK)
-
-An IDS $\Pi$ satisfies **HVZK** if there exists a PPT simulator $\mathrm{Sim}$ such that
-$$\big\{(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda) : \big(pk, sk, \mathrm{Sim}(pk)\big)\big\} \approx_c \big\{(pk, sk) \leftarrow \mathrm{KGen}(1^\lambda) : \big(pk, sk, (P(pk, sk) \rightleftarrows V(pk))\big)\big\}.$$
-
-**Proposition 7.1:** Schnorr's $\Sigma$-protocol satisfies (perfect) HVZK.
-
-**Proof.** Define $\mathrm{Sim}(pk)$: sample $\beta', \gamma' \in_R \mathbb{Z}_q$, set $\alpha' = g^{\gamma'} y^{-\beta'}$, and output $(\alpha', \beta', \gamma')$. In $\mathrm{Sim}(pk)$, $(\beta', \gamma') \sim U_{\mathbb{Z}_q^2}$ and $\alpha'$ is the unique group element satisfying $g^{\gamma'} = \alpha' y^{\beta'}$. In a real execution, $a, \beta \in_R \mathbb{Z}_q$ are independent, so conditioned on any $\beta \in \mathbb{Z}_q$, $\gamma = (\beta x + a) \bmod q$ is uniform in $\mathbb{Z}_q$; thus $(\beta, \gamma) \sim U_{\mathbb{Z}_q^2}$ and $\alpha = g^a = g^{\gamma - \beta x} = g^\gamma y^{-\beta}$ satisfies the exact same equation. Hence real and simulated transcripts are identically distributed. $\blacksquare$
-
-#### Definition 7.5 & Proposition 7.2 (Special Soundness — SS)
-
-In $\mathrm{Game}^{\mathrm{SS}}_{\Sigma, \mathcal{A}}(\lambda)$, $\mathcal{A}(pk)$ outputs $(\alpha, \beta, \gamma, \beta', \gamma')$ and wins iff $\beta \neq \beta'$ and $V_2(pk, \alpha, \beta, \gamma) = V_2(pk, \alpha, \beta', \gamma') = 1$. $\Sigma$ satisfies **(computational) special soundness** if $\Pr[\mathrm{Game}^{\mathrm{SS}}_{\Sigma, \mathcal{A}}(\lambda) = 1] \le \mathrm{negl}(\lambda)$ for all PPT $\mathcal{A}$.
-
-**Proposition 7.2:** Under the DL assumption for prime-order $\mathrm{GroupGen}$, Schnorr's $\Sigma$-protocol satisfies special soundness.
-
-**Proof.** Given DL challenge $(G, g, q, y)$, a PPT solver $\mathcal{A}'$ runs $\mathcal{A}(G, g, q, y)$ to get $(\alpha, \beta, \gamma, \beta', \gamma')$. Whenever $\mathcal{A}$ wins, $g^\gamma = \alpha y^\beta$ and $g^{\gamma'} = \alpha y^{\beta'}$ with $\beta \not\equiv \beta' \pmod q$. Dividing gives $g^{\gamma - \gamma'} = y^{\beta - \beta'}$. Since $q$ is prime, $(\beta - \beta')^{-1} \bmod q$ exists, so $\mathcal{A}'$ computes and outputs $x' = (\gamma - \gamma')(\beta - \beta')^{-1} \bmod q = \log_g y$ with the same non-negligible probability as $\mathcal{A}$. $\blacksquare$
-
-#### Theorem 7.1 (HVZK + Special Soundness $\implies$ Passive Security)
-
-Let $\Sigma = (\mathrm{KGen}, P, V)$ be a $\Sigma$-protocol ($|B_{\lambda, pk}| = 2^{\omega(\log \lambda)}$). If $\Sigma$ satisfies HVZK and special soundness, then $\Sigma$ is passively secure.
-
-**Proof.** Let $\mathcal{A} = (\mathcal{A}_1, \mathcal{A}_2)$ make $q = \mathrm{poly}(\lambda)$ transcript queries in $G_0(\lambda) = \mathrm{Game}^{\mathrm{ID}}_{\Sigma, \mathcal{A}}(\lambda)$, and let $G_1(\lambda)$ replace all $q$ transcripts with $\mathrm{Sim}(pk)$.
-1. *Claim 1 ($|\Pr[G_0(\lambda)=1] - \Pr[G_1(\lambda)=1]| \le \mathrm{negl}(\lambda)$):* Define hybrids $H_0, \dots, H_q$ where $H_i$ answers the first $i$ queries with $\mathrm{Sim}(pk)$ and the remaining $q - i$ with $P(pk, sk) \rightleftarrows V(pk)$ ($H_0 \equiv G_0$, $H_q \equiv G_1$). A single PPT HVZK distinguisher $\mathcal{A}'$ on input $(pk, sk, \tau)$ samples $I \in_R \{0, \dots, q-1\}$, answers queries $j \le I$ with $\mathrm{Sim}(pk)$, query $j = I+1$ with $\tau$, and queries $j > I+1$ with $P(pk, sk) \rightleftarrows V(pk)$ (using $sk$), then simulates $\mathcal{A}_2(s, pk) \rightleftarrows V(pk)$ and outputs $V$'s decision bit. By telescoping over $I$, $\mathcal{A}'$'s HVZK advantage equals $|\Pr[G_0(\lambda)=1] - \Pr[G_1(\lambda)=1]| / q(\lambda)$, which must be negligible.
-2. *Claim 2 ($\Pr[G_1(\lambda) = 1] \le \mathrm{negl}(\lambda)$):* Suppose $\mathcal{B} = (\mathcal{B}_1, \mathcal{B}_2)$ wins $G_1(\lambda)$ w.p. $\varepsilon(\lambda) \ge \lambda^{-c}$. Build a PPT adversary $\mathcal{B}'(pk)$ against $\mathrm{Game}^{\mathrm{SS}}_{\Sigma, \mathcal{B}'}(\lambda)$ by **rewinding**:
-   - Sample $\tau_1, \dots, \tau_q \leftarrow \mathrm{Sim}(pk)$ and random coins $\rho = (\rho_1, \rho_2)$, compute $s = \mathcal{B}_1(pk, \tau_1, \dots, \tau_q; \rho_1)$, run $\mathcal{B}_2(s, pk; \rho_2)$ to obtain $\alpha^*$, and save state $Z = (pk, s, \alpha^*, \rho_2)$.
-   - Run $\mathcal{B}_2$ from $Z$ on $\beta_0^* \in_R B_{\lambda, pk}$ to get $\gamma_0^*$; **rewind** $\mathcal{B}_2$ to $Z$, feed fresh independent $\beta_1^* \in_R B_{\lambda, pk}$ to get $\gamma_1^*$, and output $(\alpha^*, \beta_0^*, \gamma_0^*, \beta_1^*, \gamma_1^*)$.
-
-   For each state $z$, let $\delta_z = \Pr_\beta[V_2(pk, \alpha^*, \beta, \gamma) = 1 \mid Z = z]$, so $\mathbb{E}[\delta_Z] = \varepsilon(\lambda) \ge \lambda^{-c}$. Conditioned on $Z = z$, independent challenges $\beta_0^*, \beta_1^*$ both accept w.p. $\delta_z^2$, giving overall joint acceptance probability $\mathbb{E}[\delta_Z^2]$. Let $G = \{\beta_0^* \neq \beta_1^*\}$, so $\Pr[\neg G] = |B_{\lambda, pk}|^{-1} = 2^{-\omega(\log \lambda)}$. By $\Pr[A \land G] \ge \Pr[A] - \Pr[\neg G]$ and Jensen's inequality ($\mathbb{E}[\delta_Z^2] \ge \mathbb{E}[\delta_Z]^2$),
-   $$\Pr\big[\mathrm{Game}^{\mathrm{SS}}_{\Sigma, \mathcal{B}'}(\lambda) = 1\big] \ge \mathbb{E}[\delta_Z^2] - \frac{1}{|B_{\lambda, pk}|} \ge \big(\mathbb{E}[\delta_Z]\big)^2 - 2^{-\omega(\log \lambda)} \ge \frac{1}{\lambda^{2c}} - \mathrm{negl}(\lambda),$$
-   contradicting special soundness. Combining Claims 1 and 2 yields $\Pr[G_0(\lambda) = 1] \le \mathrm{negl}(\lambda)$. $\blacksquare$
-
-**Corollary 7.1:** Under DL for prime-order $\mathrm{GroupGen}$, Schnorr's $\Sigma$-protocol is passively secure.
-
----
-
-### 7.2 The Fiat–Shamir Transform
-
-#### Definition 7.6 & Theorem 7.2 (Fiat–Shamir Signatures)
-
-Given a $\Sigma$-protocol $\Sigma = (\mathrm{KGen}, P, V)$ with challenge space $B_{\lambda, pk}$ and hash $H : \{0,1\}^* \to B_{\lambda, pk}$, the **Fiat–Shamir signature scheme** $\Pi_{\Sigma, H} = (\mathrm{KGen}, \mathrm{Sign}, \mathrm{Vrfy})$ uses $\Sigma.\mathrm{KGen}$, signs $m$ via $(\alpha, \mathrm{st}) \leftarrow P_1(pk, sk)$, $\beta = H(\alpha, m)$, $\gamma \leftarrow P_2(pk, sk, \alpha, \beta, \mathrm{st})$, $\sigma = (\alpha, \gamma)$, and verifies via $V_2(pk, \alpha, H(\alpha, m), \gamma)$.
-
-**Theorem 7.2:** If $\Sigma$ is a non-trivial, passively secure $\Sigma$-protocol and $H$ is modeled as a random oracle onto $B_{\lambda, pk}$, then $\Pi_{\Sigma, H}$ is UFCMA-secure in the ROM.
-
-**Proof.** Suppose a PPT adversary $\mathcal{A}_H$ breaks UFCMA w.p. $\varepsilon(\lambda)$ using at most $q_h = \mathrm{poly}(\lambda)$ distinct RO queries (w.l.o.g. including $H(\alpha^*, m^*)$ before outputting $(m^*, (\alpha^*, \gamma^*))$) and $q_s = \mathrm{poly}(\lambda)$ signing queries. Build $\mathcal{A} = (\mathcal{A}_1, \mathcal{A}_2)$ breaking $\mathrm{Game}^{\mathrm{ID}}_{\Sigma, \mathcal{A}}(\lambda)$:
-1. *Setup:* $\mathcal{A}_1(pk)$ pre-fetches $q_s$ honest transcripts $\tau_1, \dots, \tau_{q_s}$ ($\tau_k = (\alpha_k, \beta_k, \gamma_k)$), samples $j \in_R [q_h]$, initializes RO table $T$ and fresh-RO counter $t = 0$, and sends $pk$ to $\mathcal{A}_H$.
-2. *RO query $(\tilde{\alpha}, \tilde{m})$:* If already in $T$, return $T[(\tilde{\alpha}, \tilde{m})]$. Otherwise set $t \leftarrow t + 1$:
-   - If $t = j$: $\mathcal{A}_1$ transitions to $\mathcal{A}_2$, sends $\tilde{\alpha}$ as its first message to $V(pk)$, receives $V$'s challenge $\beta^\# \in_R B_{\lambda, pk}$, sets $T[(\tilde{\alpha}, \tilde{m})] := \beta^\#$, and returns $\beta^\#$.
-   - If $t \neq j$: sample $\beta \in_R B_{\lambda, pk}$, set $T[(\tilde{\alpha}, \tilde{m})] := \beta$, and return $\beta$.
-3. *Sign query $m'_k$ ($k \in [q_s]$):* Using $\tau_k = (\alpha_k, \beta_k, \gamma_k)$, if $(\alpha_k, m'_k)$ already appears in $T$, **abort**; otherwise program $T[(\alpha_k, m'_k)] := \beta_k$ and return $(\alpha_k, \gamma_k)$.
-4. *Forgery $(m^*, (\alpha^*, \gamma^*))$:* If $(\alpha^*, m^*)$ was the $j$-th fresh RO query and $V_2(pk, \alpha^*, \beta^\#, \gamma^*) = 1$, $\mathcal{A}_2$ sends $\gamma^*$ to $V(pk)$; otherwise abort.
-
-By **non-triviality** of $\Sigma$, each fresh $\alpha_k$ collides with any of the $\le q_h$ prior entries in $T$ w.p. $\le \mathrm{negl}(\lambda)$, so $\Pr[\text{abort}] \le q_s q_h \cdot \mathrm{negl}(\lambda) = \mathrm{negl}(\lambda)$. Conditioned on not aborting, every RO output and signature matches the real ROM game identically, keeping $\mathcal{A}_H$'s view independent of $j$. Whenever $\mathcal{A}_H$ outputs a fresh valid forgery $(m^*, (\alpha^*, \gamma^*))$, $m^*$ was never queried to $\mathrm{Sign}$, so $(\alpha^*, m^*)$ could not have been programmed in Step 3 and must be some fresh RO query $i^* \in [q_h]$. When $j = i^*$ (w.p. $1/q_h$), $\mathcal{A}$ wins $\mathrm{Game}^{\mathrm{ID}}_{\Sigma, \mathcal{A}}(\lambda)$, giving
-$$\Pr\big[\mathrm{Game}^{\mathrm{ID}}_{\Sigma, \mathcal{A}}(\lambda) = 1\big] \ge \frac{1}{q_h}\big(\varepsilon(\lambda) - \Pr[\text{abort}]\big),$$
-contradicting passive security of $\Sigma$. $\blacksquare$
-
-**Corollary 7.2:** Fiat–Shamir applied to Schnorr's $\Sigma$-protocol is a UFCMA-secure DS scheme in the ROM under the DL assumption (for prime-order $\mathrm{GroupGen}$).
-
-*(Caveat: Active security of IDSs and alternative $\Sigma$-protocols such as Okamoto's protocol are omitted here.)*
+*(Caveat: Active security of ID schemes and alternative $\Sigma$-protocols such as Okamoto's protocol are omitted.)*
 
 ---
 

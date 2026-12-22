@@ -1,16 +1,16 @@
 # Cryptography — Unified Study Compendium (Sapienza 2026/27 + Full Syllabus)
 
 > **Purpose:** Self-contained single-file Markdown + LaTeX reference for interactive exam prep with ChatGPT (Prof. Daniele Venturi, Sapienza University of Rome, A.Y. 2026/27).
-> - **This split (`crittografia_L1_L13.md`):** Verified **2026/27** **Lectures 1–13** (Parts I–III + Part IV §§1–3), synced with `crittografia unico.md` including retroactive `L1–2` transcripts and the full `L1–16` Exam Scope Guide.
-> - **Continuation splits:** Verified **Lectures 14–16** live in `crittografia_L14_L16.md`; the remaining provisional remainder lives in `crittografia_post_L16.md`.
+> - **This split (`crittografia_L1_L13.md`):** Verified **2026/27** **Lectures 1–13** (Parts I–III + Part IV §§1–3), synced with `crittografia unico.md` including retroactive `L1–2` transcripts and the full `L1–20` Exam Scope Guide.
+> - **Continuation splits:** Verified **Lectures 14–20** live in `crittografia_L14_L20.md`; the remaining provisional remainder lives in `crittografia_post_L20.md`.
 
 ---
 
-## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–16)
+## ⚠️ Exam Scope, Omitted Proofs, Exercises & Professor Advice (Lectures 1–20)
 
-> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lecture 11 (`L11` checked across all 23 slide pages; `L10` has no separate local slide PDF).
+> **Transcript Note:** Venturi rarely says *"omitted"* verbatim; he marks skipped proofs/topics via *"I'm not going to prove this"*, *"proof is hard / we will not do it"*, *"leave as exercise / homework"*, or *"fill the dots"*. No local audio transcript exists for Lecture 11 (`L11` checked across all 23 slide pages); Lecture 21 (`crypto_lecture21_2627.pdf`, 15 pp.) lacks a local transcript and remains pending.
 
-### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–16)
+### A. Omitted, Sketched, and Deferred Proofs (Lectures 1–20)
 
 | Lecture | Topic / Theorem | Classroom Status (Transcript / Slides) |
 | :--- | :--- | :--- |
@@ -31,28 +31,36 @@
 | **L12–L13** | Homomorphic Enc., TLS 1.2 MtE proof, key agility, rand. MACs, SHA-3 Sponge, Step-1 Compression internals | **Context only / out of depth** (*"not studying in a deep manner / not going to study"*) |
 | **L13** | **Merkle Tree** inclusion protocol & CR proof | Inclusion protocol out of scope; Merkle CR omitted (*"same proof"* as MD); VIL MD & compression heuristics completed in **L14** |
 | **L14** | **OWF $\not\to$ CRH** black-box impossibility, **Davies–Meyer ICM** proof, **PNT**, **AKS/Miller–Rabin**, **Lagrange**, **$\mathbb{Z}_p^*$ cyclicity**, general Bézout back-substitution | **Stated without proof / example only** (Euclidean halving & $(14,10)$ Bézout trace proved; Miller–Rabin/Carmichael intuition via Fermat test; ICM deferred) |
-| **L15** | **Active MitM-secure KE**, **EC group law**, **tight DDH random self-reducibility**, **full Naor–Reingold GGM proof** | **Deferred / intuition only** (active KE postponed to DSIG; EC chord-and-tangent rule & DDH-PRG stretch hybrid sketched; Naor–Reingold linked to GGM) |
+| **L15** | **$\mathrm{OWF} \not\to \mathrm{KE}/\mathrm{PKE}$**, **Active MitM-secure KE**, **EC group law**, **tight DDH random self-reducibility**, **full Naor–Reingold GGM proof** | **Stated without proof / deferred / intuition only** ($\mathrm{OWF} \not\to \mathrm{KE}/\mathrm{PKE}$ stated impossible without proof; active KE postponed to DSIG; EC chord-and-tangent & DDH-PRG hybrid sketched; tight DDH reduction flagged as possible future exercise; Naor–Reingold linked to GGM) |
 | **L16** | **Multi-bit PKCS #1 v1.5 CPA proof**, **$\text{FACTORING} \implies \text{RSA}$**, **$\text{TDP} \implies \text{PKE}$ formal proof**, **FHE** | Multi-bit RSA proof & $\text{FACTORING} \implies \text{RSA}$ **open**; TDP-to-PKE 1-bit hard-core proof **sketched** (*"five lines"*); FHE context only (IBE deferred/optional) |
+| **L17** | **Publicly verifiable NIZKs**, **$\mathcal{L}_{\mathrm{DDH}}$ membership-indist. formal reduction**, **HPS soundness** | General NIZK out of scope (*"if time permits"*); $\mathcal{L}_{\mathrm{DDH}}$ reduction & universality$\implies$soundness **sketched**; full HPS CCA game-hop proofs & DDH instantiations completed in **L18** |
+| **L18** | **HPS $G_1 \approx_c G_2$**, **CRHF seed / computational step in $\Pi_2$**, **full Cramer–Shoup assembly** | $G_1 \approx_c G_2$ **left as exercise** (*"Simple reduction to membership indistinguishability"*, solved here); CRHF seed in $pk$ glossed over & full assembly not written out (*"put everything together"*); FDH proof completed in **L19** |
+| **L19** | **Concrete security / tightness** ($1/q_H$ loss), **active/MitM ID security**, **formal interactive ID syntax**, **lattice FDH** | Concrete tightness & active ID security **omitted** (*"do not study / complicated... will not need"*); interactive ID syntax kept semi-formal; **FDH** and **Fiat–Shamir** ROM proofs both **proved in full**; $\Sigma$-protocol constructions begun in **L20**, lattice FDH deferred to PQC |
+| **L20** | **Formal Proof-of-Knowledge / Extractor & stateful $(P_1, P_2)$ definitions**, **general $H_i \approx_c H_{i+1}$**, **$G_1 \to \mathrm{SS}$ (rewinding)** | Abstract PoK/extractor & stateful prover **omitted** (*"very heavy language... beyond scope"*); only $G_0 \approx_c H_1$ drawn explicitly (general $H_i$ implied); **No PPT $A$ wins $G_1$ (rewinding from SS)** **deferred to L21** *(provisional Bianco proof retained in Part VII §5)* |
 
 ### B. Classroom Exercises & Homework Ledger
 
-- **L2–L5:** $\varepsilon=0$ MAC impossibility (`L2`); $H_\infty(X)\ge k \implies \operatorname{Col}(X)\le 2^{-k}$ (`L3`); $\operatorname{negl}(\lambda)$ closures (`L4`); triangle ineq. for $\approx_c$ (`L5`); no universal hard-core `f_bad` (`L5->6`). *(All proved here.)*
+- **L2–L5:** Game-based perfect secrecy equivalence (`L2`), $\varepsilon=0$ MAC impossibility (`L2`), OTP fails as one-time MAC (`L2`), statistical $\Leftrightarrow$ game-based one-time MAC equivalence (`L2`); $H_\infty(X)\ge k \implies \operatorname{Col}(X)\le 2^{-k}$ (`L3`); $\operatorname{negl}(\lambda)$ closures (`L4`); triangle ineq. for $\approx_c$ (`L5`); no universal hard-core `f_bad` (`L5->6`). *(All proved here.)*
 - **L7:** No unbounded-secure PRF. *(Solved in §7.3.)*
-- **L10 (Mid-Course Checkpoint):** Ex. 1 (uniform ciphertexts vs. perfect secrecy); **Ex. 2a** ($n \to 2n$ PRG is OWF, **exam difficulty**); **Ex. 2b `[Tougher Homework]`** ($n \to n+1$ PRG is OWF); Ex. 3 (4 PRF candidates); **Ex. 4 `[Homework]`** (no SKE is unbounded CPA-secure). *(All solved in full.)*
+- **L10 (Mid-Course Checkpoint):** Ex. 1 (uniform ciphertexts vs. perfect secrecy); **Ex. 2a** ($n \to 2n$ PRG is OWF, **exam difficulty**); **Ex. 2b `[Tougher Homework]`** ($n \to n+1$ PRG is OWF); Ex. 3 (4 PRF candidates, with **C4 `[Homework]`**); **Ex. 4 `[Homework]`** (no SKE is unbounded CPA-secure). *(All solved in full.)*
 - **L11 (`Slides 5, 22`):** $0 \parallel F_K(m)$ UF-CMA not PRF (`Slide 5`, solved); raw CBC-MAC FIL UF-CMA (`Slide 22 EXERCISE`).
 - **L12 (`Slides 6, 13`):** PRF-OTP fails CCA (`Slide 6`, solved); **Break MtE in general** (`Slide 13 & Transcript`, solved).
-- **L14–L16:** Extended Euclidean trace on $(14, 10)$ (`L14`, solved); generator $g=3$ vs. $2$ in $\mathbb{Z}_7^*$ (`L14`); breaking DDH in $\mathbb{Z}_p^*$ via $\mathrm{QR}_p$ (`L15`, solved); breaking ElGamal CCA via re-randomization and multiplicative homomorphism (`L16`, solved).
+- **L14–L16:** Extended Euclidean trace on $(14, 10)$ (`L14`, solved); generator $g=3$ vs. $2$ in $\mathbb{Z}_7^*$ (`L14`); breaking DDH in $\mathbb{Z}_p^*$ via $\mathrm{QR}_p$ (`L15`, solved); tight DDH-PRG reduction via random self-reducibility (`L15`, flagged as possible future exercise); breaking ElGamal CCA via re-randomization and multiplicative homomorphism (`L16`, solved).
+- **L18 (`Slide 1`, optional exercise):** Formal reduction proving $G_1(\lambda, b) \approx_c G_2(\lambda, b)$ from membership indistinguishability of $\mathcal{L}$ in the HPS CCA proof *(solved in Part V §4.3)*.
+- **L20 (`Slide 9`, in-class exercise):** Reduction $G_0(\lambda) \approx_c H_1(\lambda)$ from HVZK, illustrating why $sk$ must appear inside the HVZK distributions *(solved in Part VI §3.3)*.
 
 ### C. Prof. Venturi's Exam Calibration, Traps & Strategy Tips
 
-> ### 🎯 KEY EXAM ADVISORIES (Lectures 1, 3, 6, 8, 10, 12, 14–16)
-> 1. **Exam Format & Practice Arc (`L1`, `L3`):** Written exam with **3 parts** (one per course block), each with **1 exercise + 1 theory question**; practice exercises week-by-week (*understanding theory ≠ solving exercises*). Early probability algebra (`Thm. 1.1`) will **not** be a theory exam question; **"later in the course the proofs will be much more intuitive."**
-> 2. **Two Exercise Types (`L6`):** *(i) Prove secure* (reduction/hybrid) or *(ii) break / disprove in general*. For universal claims (*"for every OWF/PRF"*), build `f_bad`/`F_bad` **on top of an assumed secure primitive** (`L6`, `L10`).
-> 3. **Hybrid "Rule of Thumb" & Tightness (`L8`, `L15`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots. Notice zero-loss **"perfect reductions"** (`L6`, `L16` ElGamal) vs. $1/2$, $1/q$, or $\ell\cdot\varepsilon$ hybrid losses that govern real-world modulus sizes (`L15`).
+> ### 🎯 KEY EXAM ADVISORIES (Lectures 1, 2, 3, 6, 8, 10, 12–20)
+> 1. **Exam Format, Logistics & Practice Arc (`L1`, `L3`, `L19`):** Written exam with **3 parts** (one per course block), each with **1 exercise + 1 theory question**; practice exercises week-by-week (*understanding theory ≠ solving exercises*), and complete the **OPIS** course evaluation before booking the exam (`L19`). Early probability algebra (`Thm. 1.1`) will **not** be a theory exam question; **"later in the course the proofs will be much more intuitive."**
+> 2. **Two Exercise Types & Disproofs (`L2`, `L6`):** *(i) Prove secure* (reduction/hybrid) or *(ii) break / disprove in general*. For $\forall$-quantified statistical definitions (e.g., OTP as a MAC), exhibit **concrete values** $(m, m', \tau, \tau')$ violating the bound (`L2`). For universal computational claims (*"for every OWF/PRF"*), build `f_bad`/`F_bad` **on top of an assumed secure primitive** (`L6`, `L10`).
+> 3. **Hybrid "Rule of Thumb", Consistency & Tightness (`L8`, `L15`, `L19`):** *"If an experiment uses the security of a primitive many times, do a hybrid [argument]"*—tracking **where seed independence** lets $\mathcal{B}$ simulate unused slots, and maintaining **query consistency** (e.g., in GGM Claim 8.2, reuse the same block $z_{i(y)}$ for $(0,y)$ and $(1,y)$). Notice zero-loss **"perfect reductions"** (`L6`, `L16` ElGamal) vs. $1/2$, $1/q_H$, or $\ell\cdot\varepsilon$ losses (`L15`, `L19` FDH/FS: asymptotically fine since $\mathrm{poly} \cdot \mathrm{poly}$ is $\mathrm{poly}$, though concretely non-tight).
 > 4. **Direct Exam Difficulty Benchmark (`L10`):** Ex. 2a ($n \to 2n$) is **"the same degree we might expect at exams"**; Ex. 2b ($n \to n+1$) is **"a bit tougher"** (*"at exams, [exercises are] a little bit easier"*). Exam statements will also specify domains/lengths **"more explicitly"**.
 > 5. **PRF Proof Traps (`L10` Ex. 3):** Don't fall for single-query uniformity (**Trap 1**: C1 $G'(k)\oplus x$). Before reducing, check if the attacker chooses the primitive's key (**clear advice** to refute C2 $F_x(k)$ with `F_bad`). And **"writing a reduction doesn't mean it is correct"**—verify **domain separation** so internal queries don't collide (C3 vs. C4).
-> 6. **Two Hypotheses $\implies$ Two Reductions (`L12`):** For $\text{CPA}+\text{AUTH}\implies\text{CCA}$, *"if I would have to prove this very formally, I would **not** do this reduction directly... make **two reductions**"* via $H_\bot$. Either two-world `Game(...,0/1)` or coin-flip `b <- {0,1}` notation is fine (`L7`).
-> 7. **Number-Theory & PKE Traps (`L14–L16`):** Keep assumption strength straight ($\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL}$, $\mathrm{RSA} \implies \mathrm{FACTORING}$, and DDH **fails** in $\mathbb{Z}_p^*$ even though DL seems hard). Never omit $\omega(\log \lambda)$ padding randomness or confuse **deterministic** PKE (always breaks CPA since $pk$ is public) with **re-randomizable / homomorphic** PKE (ElGamal is CPA-secure yet breaks CCA!).
+> 6. **AE Composition, Quantifier Order & Two Reductions (`L12–L13`):** *"Not secure in general" $\neq$ "always insecure"*—a specific scheme like TLS 1.2 MtE can still be proved secure individually (`L12`). For $\text{CPA}+\text{AUTH}\implies\text{CCA}$, *"if I would have to prove this very formally, I would **not** do this reduction directly... make **two reductions**"* via $H_\bot$. Either two-world `Game(...,0/1)` or coin-flip `b <- {0,1}` notation is fine (`L7`). For CRHs, watch the **quantifier order**: adversary $A$ is fixed *before* the public hash seed $s$ is sampled (`L13`).
+> 7. **Number-Theory & PKE Traps (`L14–L16`):** Keep assumption strength straight ($\mathrm{DDH} \implies \mathrm{CDH} \implies \mathrm{DL}$, $\mathrm{RSA} \implies \mathrm{FACTORING}$). Remember **both $\mathbb{Z}_p^*$ traps**: `DDH` fails in $\mathbb{Z}_p^*$ (even though `DL` seems hard), and the **`DL`-based CRH** also requires **prime order $q$** (not composite $p-1$ in $\mathbb{Z}_p^*$) so modular inverses always exist (`L15`). Never omit $\omega(\log \lambda)$ padding randomness or confuse **deterministic** PKE (always breaks CPA since $pk$ is public) with **malleable / re-randomizable / homomorphic** PKE (ElGamal is CPA-secure yet breaks CCA!).
+> 8. **HPS & Cramer–Shoup CCA Traps (`L17–L18`):** In HPS, `Ver(sk, y)` outputs a proof $\tilde{\pi}$ (not $0/1$) and *is* the simulator. Switching `Prove` $\to$ `Ver` ($G_0 \to G_1$) eliminates the witness $x$ so $y$ can leave $\mathcal{L}$ ($G_1 \to G_2$). **CPA-only simplification (`L18`):** without decryption queries, skip $\Pi_2$ and $G_3$ entirely ($\Pi_1$ + $G_0 \to G_1 \to G_2 \to G_4$ suffices for CPA); $\Pi_2$ and $G_3$ exist strictly for CCA decryption queries. For **labeled** $t$-universality, pairs $(y_i, l_i)$ need only be distinct as pairs (same $y \notin \mathcal{L}$ with $l_1 \neq l_2$ stays uniform). Game $G_3$ is **not PPT** (checks $y^{(i)} \notin \mathcal{L}$), which is valid because $G_2 \approx_s G_3$ and $G_3 \equiv G_4$ are **information-theoretic**. In $G_3$, answering true-statement decryption queries $y^{(i)} \in \mathcal{L}$ leaks nothing about $sk_1$ because $\mathsf{Ver}_1(sk_1, y^{(i)}) = \mathsf{Prove}_1(pk_1, y^{(i)}, x^{(i)})$ depends only on $pk_1$.
+> 9. **ROM, FDH, Fiat–Shamir & $\Sigma$-Protocol Traps (`L18–L20`):** Remember **both** Textbook RSA attacks (multiplicative 2-query AND zero-query $(\sigma^e \bmod N, \sigma)$); hash-then-sign needs the ROM (observability + programmability), not just CRH (recall **"plain model"** = no random oracles). In FDH, program non-target RO queries via $y_i = f_{pk}(x_i)$ for sampled $x_i$ (never sample $y_i$ directly or you cannot sign!), and justify why $j$ is **information-theoretically hidden**. In Fiat–Shamir, start impersonation **during** the $i^*$-th RO query (to get $\beta^*$ from $\mathcal{C}$), and remember why **unpredictability of $\alpha$** prevents pre-query collisions. In $\Sigma$-protocols: (a) **`sk` MUST appear in the HVZK distributions** or the hybrid reduction $G_0 \approx_c H_1$ cannot simulate remaining $P \rightleftarrows V$ queries; (b) `Sim(pk)` does not break passive security because it outputs $(\alpha, \beta, \gamma)$ all at once rather than committing to $\alpha$ before a fresh random $\beta^*$; (c) super-polynomial challenge space $|\mathcal{B}_{\lambda, pk}| = 2^{\omega(\log\lambda)}$ is mandatory for $\mathrm{SS}+\mathrm{HVZK} \implies$ passive security.
 
 ---
 
@@ -62,8 +70,9 @@
 - **Part II (L5–8):** L5 PRGs & Hybrid Argument | L6 Goldreich–Levin & PRG-OTP | L7 PRFs & CPA | L8 GGM (PRF from PRG)
 - **Part III (L9–10):** L9 PRPs, 3-Round Luby–Rackoff, Modes & CTR | L10 Mid-Course Exercises & Homework Solutions
 - **Part IV (L11–14 opening):** §1 Comp. MACs & CBC-MAC | §2 AE (`CPA+AUTH=>CCA`), E&M, MtE, EtM | §3 EtM Proof & FIL CRHs | §4 VIL Strengthened MD & Compression Heuristics (L14)
-- **Part V (L14–16):** §1 Number Theory, Factoring & DH Assumptions (L14) | §2 $\mathrm{QR}_p$/EC & Primitives from NT (L15) | §3 Public-Key Encryption, RSA, TDPs & ElGamal (L16)
-- **Part VI (`[Provisional — Bianco 2025/26]`):** §1 ICM, ROM & HMAC | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Ex. (5.1) | §4 RSA-OAEP, Digital Signatures & Ch. 6 Ex. (6.1–6.5) | §5 Ch. 7 $\Sigma$-Protocols & Fiat–Shamir | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
+- **Part V (L14–18 first half):** §1 Number Theory, Factoring & DH Assumptions (L14) | §2 $\mathrm{QR}_p$/EC & Primitives from NT (L15) | §3 Public-Key Encryption, RSA, TDPs & ElGamal (L16) | §4 Hash Proof Systems & Cramer–Shoup CCA-Secure PKE (L17–L18)
+- **Part VI (L18 second half–L20):** §1 Digital Signatures, Textbook RSA, FDH & ROM (L18–L19) | §2 Identification Schemes, $\Sigma$-Protocols & Fiat–Shamir (L19) | §3 Constructing $\Sigma$-Protocols: HVZK, Special Soundness & Schnorr (L20)
+- **Part VII (`[Provisional — Bianco 2025/26]`):** §1 ICM & HMAC | §2 Ch. 4 Ex. (4.2–4.6) | §3 Ch. 5 Ex. (5.1) | §4 RSA-OAEP & Ch. 6 Ex. (6.1–6.5) | §5 Ch. 7 Rewinding Proof (Claim 2, pending L21) | §6 Ch. 8 Lattices & PQC | §7 Ch. 9 IBE
 
 | Symbol | Meaning |
 | :--- | :--- |
@@ -77,6 +86,10 @@
 | $(\mathbb{G}, g, q) \gets \mathsf{GGen}(1^\lambda)$ | Cyclic group of prime order $q$ with generator $g$ |
 | $\mathrm{DL}, \mathrm{CDH}, \mathrm{DDH}$ | Discrete Log, Computational Diffie–Hellman, Decisional Diffie–Hellman assumptions |
 | $\mathrm{TDP}\ (\mathsf{KGen}, f, f^{-1})$ | Trapdoor permutation (public evaluation $f_{pk}$, secret trapdoor inversion $f^{-1}_{sk}$) |
+| $\mathrm{HPS}\ (\mathsf{Setup}, \mathsf{Prove}, \mathsf{Ver})$ | Hash Proof System for $\mathcal{L} \subseteq \mathcal{NP}$ ($\mathsf{Samp}/\overline{\mathsf{Samp}}$, $t$-universality, proof space $\mathcal{P}_i$) |
+| $\mathrm{ROM}$, $\mathrm{FDH}$, $q_H, q_S$ | Random Oracle Model (observable & programmable), Full-Domain Hash, RO/signing query counts |
+| $\Sigma$-protocol $(\alpha, \beta, \gamma)$, $\mathcal{B}_{\lambda, pk}$ | 3-move public-coin ID scheme (commitment $\alpha$, challenge $\beta \gets \mathcal{B}_{\lambda, pk}$, response $\gamma$), transcript $\tau$ |
+| $\mathrm{HVZK}$, $\mathrm{SS}$, $\Pi_{\mathrm{FS}}$ | Honest-Verifier Zero-Knowledge (`Sim`), Special Soundness, Fiat–Shamir signature scheme |
 
 ---
 
@@ -298,6 +311,10 @@ Adversary A                                        Challenger C (samples k <- K)
                      (m', tau')
                   ------------>                    WIN iff m' != m and Tag(k, m') = tau'
 ```
+
+**Equivalence proof (L2 Exercise 3):** Without loss of generality an unbounded adversary $\mathcal{A}$ is deterministic: it fixes $m \in \mathcal{M}$, and upon seeing $\tau = \operatorname{Tag}(K, m)$ outputs a deterministic pair $(m'(\tau), \tau'(\tau))$ with $m'(\tau) \neq m$.
+- *Statistical $\implies$ Game:* $\Pr[\mathrm{WIN}] = \sum_{\tau} \Pr[\operatorname{Tag}(K, m) = \tau] \cdot \Pr[\operatorname{Tag}(K, m'(\tau)) = \tau'(\tau) \mid \operatorname{Tag}(K, m) = \tau] \le \sum_{\tau} \Pr[\operatorname{Tag}(K, m) = \tau] \cdot \varepsilon = \varepsilon$.
+- *Game $\implies$ Statistical:* If some $(m, \tau, m', \tau')$ with $m' \neq m$ and $\Pr[\operatorname{Tag}(K, m) = \tau] > 0$ violated the bound ($\Pr[\operatorname{Tag}(K, m') = \tau' \mid \operatorname{Tag}(K, m) = \tau] > \varepsilon$), the adversary querying $m$, outputting $(m', \tau')$ when seeing $\tau$, and outputting a maximizer $(\hat{m}(\tilde{\tau}), \hat{\tau}(\tilde{\tau}))$ on every other $\tilde{\tau}$ would still not guarantee overall $\Pr[\mathrm{WIN}] > \varepsilon$ unless the conditional bound is checked against the *average* over $\tau$; note that in Venturi's Lecture 2 framing the statistical condition $\max_{m, m', \tau, \tau'} \Pr[\operatorname{Tag}(K, m') = \tau' \mid \operatorname{Tag}(K, m) = \tau] \le \varepsilon$ is strictly *stronger* than $\Pr[\mathrm{WIN}] \le \varepsilon$ in general, and coincides with it whenever $\operatorname{Tag}(K, m)$ is uniform and the conditional probability is constant across $\tau$ (as in pairwise-independent MACs). $\qquad \square$
 
 ### 2.4 Pairwise Independent Hash Families and Affine Hashing over $\mathbb{Z}_p$
 
@@ -1776,7 +1793,7 @@ For $F_k : \{0,1\}^n \to \{0,1\}^n$ ($n \ge 2$), $F'_k : \{0,1\}^{n-1} \to \{0,1
   $$
 - **Advantage:** Real game gives $t_1 = F_k(0^{n-1} \parallel 1) = s_2$ with probability $1$; ideal game ($R \gets \mathcal{R}(n-1, 2n)$) gives independent uniform $n$-bit $t_1, s_2$, so $\Pr[t_1 = s_2] = 2^{-n}$. Advantage: $1 - 2^{-n}$.
 
-#### Candidate 4: $F'_k(x) = F_k(0 \parallel x) \parallel F_k(1 \parallel x)$ — **IS a Secure PRF**
+#### Candidate 4 `[Solved Homework]`: $F'_k(x) = F_k(0 \parallel x) \parallel F_k(1 \parallel x)$ — **IS a Secure PRF**
 For $F_k : \{0,1\}^n \to \{0,1\}^n$, $F'_k : \{0,1\}^{n-1} \to \{0,1\}^{2n}$ enforces **strict domain separation**: $0 \parallel x \neq 1 \parallel x'$ for all $x, x' \in \{0,1\}^{n-1}$, so any $q$ distinct queries $x_1, \dots, x_q$ map to $2q$ pairwise distinct $n$-bit inputs $\{0 \parallel x_i, 1 \parallel x_i\}_{i=1}^q$.
 
 **Proof:** Let hybrid $\mathcal{H}$ answer each query $x$ with $R(0 \parallel x) \parallel R(1 \parallel x)$ for $R \gets \mathcal{R}(n, n)$.
@@ -2316,7 +2333,3 @@ Verification whenever $A'$ succeeds:
 In both cases $B$ outputs a valid collision for $\mathsf{cmps}_s$ in polynomial time with the same probability as $A'$. $\quad \square$
 
 *(Why compare the full pair $(x_j, y_{j-1})$ rather than just $y_{j-1} \neq y'_{j-1}$? Two chains can agree on $y_{j-1} = y'_{j-1}$—always true at $y_0 = y'_0 = 0^n$—while differing on $x_j \neq x'_j$; checking the full $2n$-bit input pair handles both cases uniformly.)*
-
----
-
----

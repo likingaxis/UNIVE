@@ -6,7 +6,7 @@ https://github.com/dventuri83/dventuri83.github.io/tree/master/assets/pdf
 ## Preparazione all'esame 2026/27
 
 - [Metodo di studio](Assets/Cryptography_Study_Method_Charter.md) e [roadmap verso l'esame](Assets/Cryptography_Exam_Roadmap_Nov2026_Jan2027.md).
-- [Compendio unificato L1–L16 + coda provvisoria](<crittografia unico.md>) e i file divisi per limiti di contesto ChatGPT: [Compendio L1–L13](crittografia_L1_L13.md), [Compendio L14–L16](crittografia_L14_L16.md) e [Coda provvisoria post-L16](crittografia_post_L16.md) *(il precedente [Post-L13](crittografia_post_L13.md) resta conservato su disco come riferimento storico)*. I riferimenti per singola lezione raccolgono slide, trascrizioni e appunti già disponibili.
+- [Compendio unificato L1–L20 + coda provvisoria](<crittografia unico.md>) e i file divisi per limiti di contesto ChatGPT: [Compendio L1–L13](crittografia_L1_L13.md), [Compendio L14–L20](crittografia_L14_L20.md) e [Coda provvisoria post-L20](crittografia_post_L20.md) *(i precedenti [L14–L16](crittografia_L14_L16.md), [Post-L16](crittografia_post_L16.md) e [Post-L13](crittografia_post_L13.md) restano conservati su disco come riferimenti storici)*. I riferimenti per singola lezione raccolgono slide, trascrizioni e appunti già disponibili.
 
 - [CR UNICO](<CR UNICO.md>) raccoglie la sintesi personale, scritta a parole proprie, e gli schemi delle dimostrazioni da ricostruire.
 - [CR Exercises](<CR Exercises.md>) raccoglie esercizi risolti e controesempi scritti con lo stesso stile personale di sintesi.
@@ -135,3 +135,43 @@ Slide scaricate localmente il 4 dicembre 2026 e controllate visivamente su tutte
 - [Trascrizione della lezione 16](<Assets/TRANSCRIPTION/CR LESSON 16 Transcripted.md>).
 
 L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.
+
+## Materiale per lo studio — lezione 17
+
+Slide locali del 18 dicembre 2026 controllate visivamente su tutte le 11 pagine insieme alla trascrizione automatica e integrate nei compendi il 22 dicembre 2026. Contenuto effettivo: Hash Proof Systems (`HPS`) come prove non interattive *designated-verifier* (Cramer–Shoup 2002), completezza e $t$-universalità (con confronto rispetto a NIZK/zero-knowledge e soundness), estensione con etichette $\mathcal{L}' = \mathcal{L} \parallel \{0,1\}^*$, *membership indistinguishability* ed esempio $\mathcal{L}_{\mathrm{DDH}}$ / $\overline{\mathcal{L}}_{\mathrm{DDH}}$, costruzione generale di PKE `IND-CCA` da HPS 1-universale $\Pi_1$ e 2-universale etichettato $\Pi_2$, e definizione della sequenza di giochi $G_0 \dots G_4$.
+
+- [Slide ufficiali 2026/27 — lezione 17](Assets/SLIDES/crypto_lecture17_2627.pdf) (11 pagine, [fonte online](https://dventuri83.github.io/assets/pdf/crypto_lecture17_2627.pdf)).
+- [Trascrizione della lezione 17](<Assets/TRANSCRIPTION/CR LESSON 17 Transcripted.md>).
+
+L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.
+
+## Materiale per lo studio — lezione 18
+
+Slide locali del 18 dicembre 2026 controllate visivamente su tutte le 19 pagine insieme alla trascrizione automatica e integrate nei compendi il 22 dicembre 2026. Contenuto effettivo: completamento della prova `IND-CCA` per PKE da HPS ($G_0 \equiv G_1 \approx_c G_2 \approx_s G_3 \equiv G_4$, con esercizio sulla riduzione $G_1 \approx_c G_2$), istanziazione `DDH` di $\Pi_1$ (1-universale, matrice $2 \times 2$) e $\Pi_2$ (2-universale etichettato con CRH, matrice $4 \times 4$) che produce **Cramer–Shoup PKE**; introduzione alle **Digital Signatures** (`UF-CMA`), attacchi a Textbook RSA, **Full-Domain Hash (`FDH`)** da TDP e **Random Oracle Model (`ROM`)** (osservabilità, programmabilità e motivazione).
+
+- [Slide ufficiali 2026/27 — lezione 18](Assets/SLIDES/crypto_lecture18_2627.pdf) (19 pagine, [fonte online](https://dventuri83.github.io/assets/pdf/crypto_lecture18_2627.pdf)).
+- [Trascrizione della lezione 18](<Assets/TRANSCRIPTION/CR LESSON 18 Transcripted.md>).
+
+L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.
+
+## Materiale per lo studio — lezione 19
+
+Slide locali del 18 dicembre 2026 controllate visivamente su tutte le 14 pagine insieme alla trascrizione automatica e integrate nei compendi il 22 dicembre 2026. Contenuto effettivo: dimostrazione completa di sicurezza `UF-CMA` di `FDH` nel ROM da TDP (con perdita $1/q_H$ e nota asintotico vs. concreto), **Identification Schemes** e sicurezza passiva, **$\Sigma$-protocols** (3 round *public-coin* + imprevedibilità/non-degenerazione di $\alpha$), **trasformata di Fiat–Shamir (`FS`)** e prova completa di `UF-CMA` per $\Pi_{\mathrm{FS}}$ nel ROM.
+
+- [Slide ufficiali 2026/27 — lezione 19](Assets/SLIDES/crypto_lecture19_2627.pdf) (14 pagine, [fonte online](https://dventuri83.github.io/assets/pdf/crypto_lecture19_2627.pdf)).
+- [Trascrizione della lezione 19](<Assets/TRANSCRIPTION/CR LESSON 19 Transcripted.md>).
+
+L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.
+
+## Materiale per lo studio — lezione 20
+
+Slide locali del 18 dicembre 2026 controllate visivamente su tutte le 9 pagine insieme alla trascrizione automatica e integrate nei compendi il 22 dicembre 2026. Contenuto effettivo: costruzione di $\Sigma$-protocolli passivamente sicuri tramite **Honest-Verifier Zero-Knowledge (`HVZK`)** (includendo esplicitamente `sk` nelle distribuzioni) e **Special Soundness (`SS`)**, protocollo di **Schnorr** da `DL` con prove complete (completezza, `SS`, `HVZK` perfetto), e teorema $\mathrm{SS} + \mathrm{HVZK} \implies$ sicurezza passiva con passo 1 ($G_0 \approx_c G_1$ via ibridi e riduzione esplicita $G_0 \approx_c H_1$; passo 2 di *rewinding* rinviato alla lezione 21).
+
+- [Slide ufficiali 2026/27 — lezione 20](Assets/SLIDES/crypto_lecture20_2627.pdf) (9 pagine, [fonte online](https://dventuri83.github.io/assets/pdf/crypto_lecture20_2627.pdf)).
+- [Trascrizione della lezione 20](<Assets/TRANSCRIPTION/CR LESSON 20 Transcripted.md>).
+
+L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la comprensione nello studio.
+
+## Materiale per lo studio — lezione 21 *(in attesa di trascrizione)*
+
+- [Slide ufficiali 2026/27 — lezione 21](Assets/SLIDES/crypto_lecture21_2627.pdf) (15 pagine, scaricate il 18 dicembre 2026). Nessuna trascrizione locale ancora presente; integrazione nei compendi lasciata in sospeso su richiesta dello studente.
