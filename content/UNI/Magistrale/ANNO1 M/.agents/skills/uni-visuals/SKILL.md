@@ -8,15 +8,15 @@ description: >-
 
 In Codex usa [Study Kit per Codex](../../../.codex/study-kit/README.md) e `render_diagram` con Typst. Mostra il PNG nel punto della spiegazione a cui serve. Per esplorare parametri o passaggi usa Visualize quando disponibile. Le modalità TikZ e SVG del visualizzatore descritte sotto riguardano Antigravity.
 
-Scegli una relazione che il disegno deve rendere chiara. Se una formula o una frase è più leggibile, preferiscila salvo richiesta esplicita di figura. In chat usa `render_diagram` di `study-kit_mcp`:
-- **`format: "typst"` (prima scelta — ~80 ms, auto-layout senza coordinate manuali):** la libreria `study-diagrams.typ` è già importata automaticamente (`tone`: `"blue"`, `"teal"`, `"amber"`, `"rose"`, `"indigo"`):
+Scegli una relazione che il disegno deve rendere chiara. Se una formula o una frase è più leggibile, preferiscila salvo richiesta esplicita di figura. In chat usa `render_diagram` di `study-kit_mcp` passando `outputHtmlPath` nella cartella artefatti della conversazione (`<Artifact Directory Path>/diagram-<slug>.html`) e poi inserisci il tag `<agent-embed src="file:///..."></agent-embed>` restituito dal tool **esattamente nel punto del messaggio in cui serve** (anche tra due paragrafi):
+- **`format: "typst"` (prima scelta — ~150 ms, auto-layout senza coordinate manuali):** la libreria `study-diagrams.typ` è già importata automaticamente (`tone`: `"blue"`, `"teal"`, `"amber"`, `"rose"`, `"indigo"`):
   - **Riduzioni / protocolli (Crypto):** `#reduction(title:, actors: ((name:, tone:), ...), steps: ((phase: [...], steps: (...)), (from: 0, to: 1, label: [...], dashed: false), (at: 1, note: [...])), verdict: [...])`
   - **Timeline / esecuzioni (DS):** `#timeline(title:, procs: ($p_1$, $p_2$), events: ((id: "e1", proc: 0, t: 0.2, label: [...]), ...), msgs: ((from: "e1", to: "e2", label: [...]), ...), crashes: ((proc: 0, t: 0.8), ...))`
   - **Stack / layer (Network):** `#layers(title:, items: ((name: [...], desc: [...], tone: "blue"), ...), note: [...])`
   - **Grafici di funzioni:** `#func-plot(title:, x-label:, y-label:, x-max:, y-max:, x-ticks:, y-ticks:, curves: ((fn: x => ..., name: [...], tone: "teal", end-label: [...]), ...))`
 - **`format: "tikz"`:** quando serve un disegno libero complesso (topologie arbitrarie, alberi, grafi) con matematica LaTeX o macro `sk*`.
 - **`format: "svg"`:** fallback per grafica vettoriale diretta fuori da Typst/TikZ.
-Mostra il visualizzatore una volta sola ed evita di stampare anche il sorgente a meno che sia richiesto.
+Evita di stampare anche il sorgente in chat a meno che sia richiesto (è già ispezionabile dal pulsante `</>`).
 
 - Network → verifica lavagna o slide disponibili, topologia, direzione, livello logico e fisico, etichette e visibilità. Indica quali dettagli sono incerti.
 - DS → ordina eventi e messaggi, distingui processi e stato locale, verifica che le frecce rispettino la traccia.
