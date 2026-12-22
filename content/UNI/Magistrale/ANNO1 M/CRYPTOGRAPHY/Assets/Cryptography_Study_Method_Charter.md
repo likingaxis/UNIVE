@@ -125,6 +125,17 @@ Il materiale prodotto deve essere **autosufficiente per uno studente che sta imp
 
 ## 6. Ciclo operativo per ciascun argomento
 
+### Metodo da provare con M7 il 23 dicembre 2026
+
+Prima della lezione, il tutor consulta l’indice degli esercizi e verifica le tracce pertinenti sulle fonti originali (per M7, E09 ed E10). Usa le competenze richieste per scegliere cosa approfondire. Lascia inedite le simulazioni e non anticipare allo studente la strategia risolutiva.
+
+- Mantieni rigorose le definizioni. Per ogni costruzione chiarisci come funziona, quali proprietà garantisce e sotto quali ipotesi.
+- Segui le priorità della roadmap. Per le prove A parti dalla strategia e fai ricostruire i passaggi essenziali, indicando dove servono le ipotesi. Per B privilegia il tentativo autonomo. Per C bastano intuizione e risultato. Rinvia D.
+- Alterna teoria e pratica appena sono disponibili i prerequisiti. Lascia che lo studente scelga e motivi lo strumento da usare prima di offrire un suggerimento. Dopo un tentativo assistito, prevedi una verifica successiva senza aiuti.
+- Mantieni brevi gli appunti personali. Risolvi subito i dubbi che bloccano il ragionamento e annota quelli secondari per un eventuale ritorno.
+
+A fine sessione raccogli separatamente i minuti attivi di teoria, prove, scrittura degli appunti ed esercizi, evitando doppi conteggi. Distingui correttezza, aiuto ricevuto e autonomia. Confronta i risultati con M6 prima di estendere il metodo o rivedere le stime. Il tempo previsto è una finestra di lavoro, senza obbligo di completare M7.
+
 ### A. Understand
 
 Obiettivo: comprendere cosa stiamo studiando e perché esiste. Spiegazione accessibile, prerequisiti minimi, intuizione e notazione.

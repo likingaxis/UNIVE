@@ -5,7 +5,7 @@ https://github.com/dventuri83/dventuri83.github.io/tree/master/assets/pdf
 
 ## Preparazione all'esame 2026/27
 
-- [Metodo di studio](Assets/Cryptography_Study_Method_Charter.md) e [roadmap verso l'esame](Assets/Cryptography_Exam_Roadmap_Nov2026_Jan2027.md).
+- [Metodo di studio](Assets/Cryptography_Study_Method_Charter.md), [roadmap v2](Assets/Cryptography_Exam_Roadmap_v2.md) e [indice degli esercizi](Assets/Cryptography_Exam_Exercise_Index.md).
 - [Compendio unificato L1–L20 + coda provvisoria](<crittografia unico.md>) e i file divisi per limiti di contesto ChatGPT: [Compendio L1–L13](crittografia_L1_L13.md), [Compendio L14–L20](crittografia_L14_L20.md) e [Coda provvisoria post-L20](crittografia_post_L20.md) *(i precedenti [L14–L16](crittografia_L14_L16.md), [Post-L16](crittografia_post_L16.md) e [Post-L13](crittografia_post_L13.md) restano conservati su disco come riferimenti storici)*. I riferimenti per singola lezione raccolgono slide, trascrizioni e appunti già disponibili.
 
 - [CR UNICO](<CR UNICO.md>) raccoglie la sintesi personale, scritta a parole proprie, e gli schemi delle dimostrazioni da ricostruire.
@@ -175,3 +175,12 @@ L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la co
 ## Materiale per lo studio — lezione 21 *(in attesa di trascrizione)*
 
 - [Slide ufficiali 2026/27 — lezione 21](Assets/SLIDES/crypto_lecture21_2627.pdf) (15 pagine, scaricate il 18 dicembre 2026). Nessuna trascrizione locale ancora presente; integrazione nei compendi lasciata in sospeso su richiesta dello studente.
+
+Il [programma del docente](https://dventuri83.github.io/teaching/1_crypto/) consultato il 22 dicembre 2026 indica per L21 reticoli, SIS, LWE, PKE di Regev e Fujisaki–Okamoto. Il compendio si ferma a L20. Il completamento della prova tramite rewinding resta da localizzare nella registrazione.
+
+## Lezioni 22 e 23 — programma pubblicato
+
+- **L22, 21 dicembre** — Esercitazione. [PDF indicato dal docente](https://dventuri83.github.io/assets/pdf/crypto_lecture22_2627.pdf).
+- **L23, 22 dicembre** — Trapdoor per reticoli e applicazioni, zero knowledge per tutto NP. [PDF indicato dal docente](https://dventuri83.github.io/assets/pdf/crypto_lecture23_2627.pdf).
+
+Il 22 dicembre 2026 entrambi i link hanno restituito HTTP 404. Nessun PDF importato per L22–23. Restano da verificare le tracce di L22 e il dettaglio delle applicazioni di L23.

@@ -1,12 +1,12 @@
 # Cryptography — Exam Exercise Index
-**Versione 1.0 · 6 dicembre 2026 · Appello 12 gennaio 2027**
+**Versione 1.1 · 22 dicembre 2026 · Appello 12 gennaio 2027**
 
 ## Come usare l'indice
 Questo catalogo è un indice di lavoro, non una raccolta di soluzioni. Riferisce i quesiti al modulo della roadmap v2 e identifica le fonti da aprire durante la sessione. Le stime (S 15–25 min, M 25–45, L 45–75) sono tempi di primo tentativo, non tempi misurati; la correzione richiede ulteriore tempo.
-- **C**: contenuto confermato nel compendio L1–16 o nel PDF di giugno 2026.
+- **C** — contenuto confermato nel compendio L1–20 o nel PDF di giugno 2026.
 - **P**: testo riconoscibile da OCR parziale; verificare sempre il testo originale prima di somministrarlo, soprattutto formule e sottopunti.
 - **R**: classificazione precedente della roadmap, non confermata dalla lettura della scansione; non assegnare senza verifica.
-- **Blocked**: prerequisito non ancora affrontato o argomento post-L16 da confermare.
+- **Blocked** — manca un prerequisito o la conferma del tema. Lo stato P della scansione resta indipendente dalla copertura del corso.
 - In presenza di duplicati, mantenere un solo tentativo primario; cambiare variante solo per richiami o lacune. Non usare soluzioni prima del tentativo.
 
 ## A. Esercizi primari, selezionati per modulo
@@ -33,11 +33,14 @@ Questo catalogo è un indice di lavoro, non una raccolta di soluzioni. Riferisce
 | E19 | M11 | L16: attacco CCA a ElGamal tramite rerandomization | Attack | M | C, primario |
 | E20 | M11 | june2026_matteo_solutions.pdf Ex.3.1: ElGamal per due destinatari con randomness condivisa | CPA model/reduction | L | C, primario; soluzione da verificare |
 | E21 | M11 | 2023-07-05.png §3: anonymous PKE, ElGamal e RSA | Definition/prove/disprove | L | P, extra |
-| E22 | M12 | 2025-01-13.png §3: derandomizing signatures + RSA in ROM | Reduction/theory | L | P, gated post-L16 |
-| E23 | M12 | crypto_esami_09.png §3: derived signature con due firme e randomness | Prove/disprove | M | P, gated post-L16 |
-| E24 | M13 | crypto_esami_08.png: identification, special soundness/HVZK, deterministic prover | Proof/attack | L | P, gated post-L16 |
-| E25 | M13 | 2025-09-08.png: ROM PRF da DDH e prefix-MAC vs Merkle–Damgård | Reduction/attack | L | P, gated post-L16 |
-| E26 | M14 | crypto_esami_03.png §3: modified LWE distributions | Reduction | L | P, gated post-L16; OCR incompleto, non assegnare finché verificato |
+| E22 | M12 | 2025-01-13.png §3, derandomizing signatures e RSA in ROM | Reduction/theory | L | P, variante dopo FDH |
+| E23 | M12 | crypto_esami_09.png §3, derived signature con due firme e randomness | Prove/disprove | M | P, prima scelta dopo UF-CMA |
+| E24 | M13 | crypto_esami_08.png, identification, special soundness/HVZK, deterministic prover | Proof/attack | L | P, dopo L20. Verificare che la traccia sia completa |
+| E25 | M12 + M8/M10/M11 | 2025-09-08.png, ROM PRF da DDH e prefix-MAC vs Merkle–Damgård | Reduction/attack | L | P, ripasso misto facoltativo dopo ROM |
+| E26 | M14 | crypto_esami_03.png §3, modified LWE distributions | Reduction | L | P, LWE confermato in L21. OCR incompleto, verificare la traccia prima di assegnarla |
+| E27 | M12 | [L18, Parte V §4](<../crittografia unico.md>), esercizio sul passaggio da G₁ a G₂ nella prova IND-CCA da HPS | Reduction | M | C, dopo la sequenza dei giochi. Primo tentativo senza consultare lo svolgimento |
+
+**L22** è un’esercitazione nel [programma del docente](https://dventuri83.github.io/teaching/1_crypto/). Il 22 dicembre il PDF risultava inaccessibile. Prima di assegnare nuovi ID, verificare testi, prerequisiti e possibili duplicati.
 
 Non tutti i quesiti della tabella vanno svolti: per il calendario scegliere un primario per ciascuna famiglia, poi una variante solo se il primo evidenzia lacune. Gli esercizi C del compendio sono immediatamente utilizzabili. Un esercizio P richiede apertura e controllo visivo dell'originale.
 
