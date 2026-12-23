@@ -1978,3 +1978,50 @@ $$\boxed{P(m - 1) \Longrightarrow P(m)}$$
 
 Finally, because $m(\lambda) = \operatorname{poly}(\lambda)$, unrolling this induction across all levels incurs only a polynomial security loss: each additional level costs at most $q(\lambda)$ single-PRG hybrid transitions (via the Multiple-PRG Lemma), giving at most $m(\lambda) \cdot q(\lambda) = \operatorname{poly}(\lambda)$ single-PRG transitions overall.
 A polynomial number of hybrid transitions preserves computational indistinguishability, proving that the GGM construction is a secure PRF. $\blacksquare$
+#### PRPs
+we previously studied PRFs, they can only be used as functions that cant be reverted, but now we need secure functions (undistinguishable by a random one) but in the same time also reversable (we can see it later why we need them)
+
+so we introduce PRPs (they remain pseudorandom but are also bijective and efficient to invert)
+
+we have a set that got |P(n,n|=(2^n)!
+- it is the set of all the permutations P:{0,1}^n->{0,1}^n
+
+a PRP is a family of keyed functions such that given n=n(lambda) 
+\[ \mathcal{P}=\left\{ P_k:\{0,1\}^n\rightarrow\{0,1\}^n \right\}_{k\in\{0,1\}^{\lambda}}. \]
+
+where P is a pseudorandom permutation (PRP) if it satisfies three properties
+
+- 1) bijectivity for every key k in P{0,1}^lambda the function Pk is a permutation 
+	- \[ \forall x_1,x_2\in\{0,1\}^n: \quad x_1\neq x_2\implies P_k(x_1)\neq P_k(x_2). \]
+- 2) efficient computability and invertibility
+	- we can compute with a polynomial time Pk(x) and also Pk^-1(y)
+	- for every key and every input forallk,forall x: P^-1_k (P_k(x))=x
+- 3) Pseudorandomness
+	- for every PPT adversary A the following two games are computationally indistinguishable
+	- Game 0(real one)
+		- with a k<-Ulambda and a oracle \(\mathcal O(\cdot)=P_k(\cdot)\) 
+	- Game 1 (ideal one)
+		- we choose randomly from the every pseudorandom function P<-P(n,n)
+		- a oracle \(\mathcal O(\cdot)=P(\cdot)\)
+it is secure if the adversary have a negligible advantage
+	\[ \begin{aligned} \Big| &\Pr_{k\gets U_\lambda} [\mathcal A^{P_k(\cdot)}(1^\lambda)=1]\\ -&\Pr_{P\gets\mathcal P(n,n)} [\mathcal A^{P(\cdot)}(1^\lambda)=1] \Big| \leq \operatorname{negl}(\lambda). \end{aligned} \]
+
+we also have SPRP simply a family of PRP but with a strongest property
+infact the adversary have access also to the oracle of inversion output and it will still remain secure
+its the same like before but we have O2 that can be P_k^-1(.) in case of game 0 and O2=P^-1 in case of ideal world game 1
+
+and the probability have
+\[ \begin{aligned} \Big| &\Pr_{k\gets U_\lambda} [\mathcal A^{P_k,P_k^{-1}}(1^\lambda)=1]\\ -&\Pr_{P\gets\mathcal P(n,n)} [\mathcal A^{P,P^{-1}}(1^\lambda)=1] \Big| \leq\operatorname{negl}(\lambda). \end{aligned} \]
+
+we have that SPRP => PRP but not the contrary because a SPRP still secure if the adversary have not access to the second oracle
+
+
+>[!info] Proving security
+>if we want to prove the security of something we have to put that for all A in PPT, AdvA(lambda)<=negl(lambda)
+>\[ \forall \mathcal A\in\mathrm{PPT},\quad \operatorname{Adv}_{\mathcal A}(\lambda) \leq\operatorname{negl}(\lambda). \]
+>to do the disprove you should have an intuition of an hypotetical adversary that can be able to distinguish it so
+>\[ \exists\mathcal A\in\mathrm{PPT} \quad\text{such that}\quad \operatorname{Adv}_{\mathcal A}(\lambda) \text{ is non-negligible}. \]
+
+##### PRP/PRF Switching Lemma
+
+for what is needed coupling?
