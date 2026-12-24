@@ -1978,131 +1978,130 @@ $$\boxed{P(m - 1) \Longrightarrow P(m)}$$
 
 Finally, because $m(\lambda) = \operatorname{poly}(\lambda)$, unrolling this induction across all levels incurs only a polynomial security loss: each additional level costs at most $q(\lambda)$ single-PRG hybrid transitions (via the Multiple-PRG Lemma), giving at most $m(\lambda) \cdot q(\lambda) = \operatorname{poly}(\lambda)$ single-PRG transitions overall.
 A polynomial number of hybrid transitions preserves computational indistinguishability, proving that the GGM construction is a secure PRF. $\blacksquare$
-#### PRPs
-we previously studied PRFs, they can only be used as functions that cant be reverted, but now we need secure functions (undistinguishable by a random one) but in the same time also reversable (we can see it later why we need them)
 
-so we introduce PRPs (they remain pseudorandom but are also bijective and efficient to invert)
+## Pseudorandom Permutations (PRPs)
+We previously studied PRFs, which in general need not be bijective and therefore cannot always be inverted (even given the secret key $k$).
+In many constructions (such as block ciphers like AES and DES), we want keyed functions that remain computationally indistinguishable from truly random ones while also being **bijective and efficiently invertible** with the secret key.
+To capture this, we introduce **pseudorandom permutations (PRPs)**.
 
-we have a set that got |P(n,n|=(2^n)!
-- it is the set of all the permutations P:{0,1}^n->{0,1}^n
+Let $\mathcal{P}(n, n)$ be the set of all permutations (bijections) $P : \{0,1\}^n \to \{0,1\}^n$.
+Its cardinality is:
+$$\boxed{|\mathcal P(n, n)| = (2^n)!}$$
+Let $n = n(\lambda) = \operatorname{poly}(\lambda)$, and consider a family of keyed functions:
+$$\mathcal P = \left\{ P_k : \{0,1\}^n \longrightarrow \{0,1\}^n \right\}_{k \in \{0,1\}^\lambda}$$
+We say that $\mathcal{P}$ is a **pseudorandom permutation (PRP)** if it satisfies three properties:
+1. **Bijectivity:** for every key $k \in \{0,1\}^\lambda$, the function $P_k$ is a permutation (on the finite set $\{0,1\}^n$, injectivity implies bijectivity):
+$$\forall x_1, x_2 \in \{0,1\}^n : \quad x_1 \neq x_2 \implies P_k(x_1) \neq P_k(x_2)$$
+2. **Efficient computability and invertibility:** there exist deterministic polynomial-time algorithms computing both $P_k(x)$ and its inverse $P_k^{-1}(y)$ for every $k \in \{0,1\}^\lambda$ and every $x, y \in \{0,1\}^n$, satisfying:
+$$\forall k \in \{0,1\}^\lambda,\ \forall x \in \{0,1\}^n : \quad P_k^{-1}\big(P_k(x)\big) = x$$
+3. **Pseudorandomness:** for every PPT adversary $\mathcal{A}$, the following two games are computationally indistinguishable:
+   - **Game 0 (Real):** sample $k \gets U_\lambda$ and provide oracle access to $\mathcal{O}(\cdot) = P_k(\cdot)$.
+   - **Game 1 (Ideal):** sample a uniformly random permutation $P \gets \mathcal{P}(n, n)$ and provide oracle access to $\mathcal{O}(\cdot) = P(\cdot)$.
 
-a PRP is a family of keyed functions such that given n=n(lambda) 
-\[ \mathcal{P}=\left\{ P_k:\{0,1\}^n\rightarrow\{0,1\}^n \right\}_{k\in\{0,1\}^{\lambda}}. \]
+   Explicitly, every PPT adversary $\mathcal{A}$ must have negligible distinguishing advantage:
+$$\boxed{\left|\Pr_{k \gets U_\lambda}\big[\mathcal A^{P_k(\cdot)}(1^\lambda) = 1\big] - \Pr_{P \gets \mathcal P(n, n)}\big[\mathcal A^{P(\cdot)}(1^\lambda) = 1\big]\right| \le \operatorname{negl}(\lambda)}$$
 
-where P is a pseudorandom permutation (PRP) if it satisfies three properties
+### Strong Pseudorandom Permutations (SPRPs)
+A **Strong Pseudorandom Permutation (SPRP)** strengthens the PRP definition by giving the adversary oracle access to **both** the forward permutation and its inverse:
+- **Game 0 (Real):** $\mathcal{O}_1 = P_k(\cdot)$ and $\mathcal{O}_2 = P_k^{-1}(\cdot)$.
+- **Game 1 (Ideal):** $\mathcal{O}_1 = P(\cdot)$ and $\mathcal{O}_2 = P^{-1}(\cdot)$.
 
-- 1) bijectivity for every key k in P{0,1}^lambda the function Pk is a permutation 
-	- \[ \forall x_1,x_2\in\{0,1\}^n: \quad x_1\neq x_2\implies P_k(x_1)\neq P_k(x_2). \]
-- 2) efficient computability and invertibility
-	- we can compute with a polynomial time Pk(x) and also Pk^-1(y)
-	- for every key and every input forallk,forall x: P^-1_k (P_k(x))=x
-- 3) Pseudorandomness
-	- for every PPT adversary A the following two games are computationally indistinguishable
-	- Game 0(real one)
-		- with a k<-Ulambda and a oracle \(\mathcal O(\cdot)=P_k(\cdot)\) 
-	- Game 1 (ideal one)
-		- we choose randomly from the every pseudorandom function P<-P(n,n)
-		- a oracle \(\mathcal O(\cdot)=P(\cdot)\)
-it is secure if the adversary have a negligible advantage
-	\[ \begin{aligned} \Big| &\Pr_{k\gets U_\lambda} [\mathcal A^{P_k(\cdot)}(1^\lambda)=1]\\ -&\Pr_{P\gets\mathcal P(n,n)} [\mathcal A^{P(\cdot)}(1^\lambda)=1] \Big| \leq \operatorname{negl}(\lambda). \end{aligned} \]
+$\mathcal{P}$ is a secure **SPRP** if, for every PPT adversary $\mathcal{A}$:
+$$\boxed{\left|\Pr_{k \gets U_\lambda}\big[\mathcal A^{P_k, P_k^{-1}}(1^\lambda) = 1\big] - \Pr_{P \gets \mathcal P(n, n)}\big[\mathcal A^{P, P^{-1}}(1^\lambda) = 1\big]\right| \le \operatorname{negl}(\lambda)}$$
+Notice that $\text{SPRP} \implies \text{PRP}$ (any PRP adversary is a special case of an SPRP adversary that ignores the inverse oracle $\mathcal{O}_2$), whereas the converse does not hold in general ($\text{PRP} \nRightarrow \text{SPRP}$).
 
-we also have SPRP simply a family of PRP but with a strongest property
-infact the adversary have access also to the oracle of inversion output and it will still remain secure
-its the same like before but we have O2 that can be P_k^-1(.) in case of game 0 and O2=P^-1 in case of ideal world game 1
+> [!info] Proving vs. disproving computational security
+> - **To prove security**, we must show that *every* PPT adversary has negligible advantage:
+> $$\forall \mathcal A \in \mathrm{PPT}, \quad \operatorname{Adv}_{\mathcal A}(\lambda) \le \operatorname{negl}(\lambda)$$
+> - **To disprove security**, it suffices to construct a *single* PPT adversary with non-negligible advantage:
+> $$\exists \mathcal A \in \mathrm{PPT} \quad \text{such that} \quad \operatorname{Adv}_{\mathcal A}(\lambda) \text{ is non-negligible}$$
 
-and the probability have
-\[ \begin{aligned} \Big| &\Pr_{k\gets U_\lambda} [\mathcal A^{P_k,P_k^{-1}}(1^\lambda)=1]\\ -&\Pr_{P\gets\mathcal P(n,n)} [\mathcal A^{P,P^{-1}}(1^\lambda)=1] \Big| \leq\operatorname{negl}(\lambda). \end{aligned} \]
+### PRP/PRF Switching Lemma
+We now prove that an ideal random function $R \gets \mathcal{R}(m, m)$ and an ideal random permutation $P \gets \mathcal{P}(m, m)$ have negligible statistical distance against any adversary making polynomially many queries.
 
-we have that SPRP => PRP but not the contrary because a SPRP still secure if the adversary have not access to the second oracle
+**Lemma statement.**
+Let $m = m(\lambda)$ be the block length, and sample:
+$$R \gets \mathcal R(m, m), \qquad P \gets \mathcal P(m, m)$$
+For every adversary $\mathcal{A}$—even a **computationally unbounded** one—that makes at most $q = q(\lambda)$ queries to its oracle:
+$$\boxed{\operatorname{SD}\!\left(\mathcal A^{R(\cdot)}(1^\lambda),\ \mathcal A^{P(\cdot)}(1^\lambda)\right) \le \binom{q}{2} \cdot 2^{-m}}$$
+In particular, whenever $q(\lambda) = \operatorname{poly}(\lambda)$ and $2^{-m} = \operatorname{negl}(\lambda)$, the two oracles are statistically indistinguishable ($R \approx_s P$).
 
+**Proof.**
+Without loss of generality, assume $\mathcal{A}$ makes at most $q$ **distinct** queries:
+$$z_1, z_2, \dots, z_q \in \{0,1\}^m$$
+(since both $R$ and $P$ are deterministic, repeating an earlier query adds no new information—$\mathcal{A}$ can simply record previous answers).
 
->[!info] Proving security
->if we want to prove the security of something we have to put that for all A in PPT, AdvA(lambda)<=negl(lambda)
->\[ \forall \mathcal A\in\mathrm{PPT},\quad \operatorname{Adv}_{\mathcal A}(\lambda) \leq\operatorname{negl}(\lambda). \]
->to do the disprove you should have an intuition of an hypotetical adversary that can be able to distinguish it so
->\[ \exists\mathcal A\in\mathrm{PPT} \quad\text{such that}\quad \operatorname{Adv}_{\mathcal A}(\lambda) \text{ is non-negligible}. \]
+We implement both ideal oracles via **lazy sampling** and pair their executions using a **coupling**:
+- Both worlds share the same uniform draw $w_i \gets U_m$ on each fresh query $z_i$ as long as no output repeats.
+- Because a permutation is bijective and cannot output the same value twice, $P$ must exclude $\{w_1, \dots, w_{i-1}\}$: if $w_i$ collides with a previously sampled output, $R$ keeps $w_i$ while $P$ resamples uniformly from $\{0,1\}^m \setminus \{w_1, \dots, w_{i-1}\}$.
 
-##### PRP/PRF Switching Lemma
-we want to demonstrate that a PRF have a negligible SD to a PRP
+![[CR_UNICO_prp_prf_switching.svg|640]]
 
-Let m=m(lambda) the block length
+> [!example] Coupling trace: identical answers until the first collision
+> In this $m = 3$ trace, both oracles return identical answers on the first three queries and diverge only on $z_4$, when the shared sample $011$ repeats $w_2$:
+>
+> | Query | Shared draw $w_i \gets U_3$ | Random function $R$ | Random permutation $P$ |
+> | --- | --- | --- | --- |
+> | $z_1$ | $101$ | $101$ | $101$ |
+> | $z_2$ | $011$ | $011$ | $011$ |
+> | $z_3$ | $110$ | $110$ | $110$ |
+> | $z_4$ | $011$ | $011$ | Resample from unused, e.g. $000$ |
 
-\[ R\gets\mathcal R(m,m) \qquad P\gets\mathcal P(m,m) \]
+Define the **collision event** in the random-function world:
+$$\mathrm{COL} := \left\{\exists\, 1 \le i < j \le q : R(z_i) = R(z_j)\right\}$$
+Under the coupling, $\mathcal{A}^R$ and $\mathcal{A}^P$ receive identical transcripts whenever $\mathrm{COL}$ does not occur, so their outputs can differ only if $\mathrm{COL}$ occurs:
+$$\begin{aligned} \operatorname{SD}\big(\mathcal A^R, \mathcal A^P\big) &\le \Pr\big[\mathcal A^R \neq \mathcal A^P\big] \\ &\le \Pr[\mathrm{COL}] \end{aligned}$$
 
-one is a totally random function and one is a permutation
+To bound $\Pr[\mathrm{COL}]$, let $\mathrm{COL}_i$ be the event that the $i$-th output $w_i \gets U_m$ collides with one of the previous $i - 1$ outputs $\{w_1, \dots, w_{i-1}\}$.
+Since $\{w_1, \dots, w_{i-1}\}$ contains at most $i - 1$ distinct values:
+$$\Pr[\mathrm{COL}_i] \le \frac{i - 1}{2^m}$$
+Applying the union bound over all $q$ queries (using the identity $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$ with $n = q - 1$, which counts all unordered pairs among $q$ queries):
+$$\begin{aligned} \Pr[\mathrm{COL}] &= \Pr\!\left[\bigcup_{i=1}^{q} \mathrm{COL}_i\right] \\ &\le \sum_{i=1}^{q} \Pr[\mathrm{COL}_i] \\ &\le \sum_{i=1}^{q} \frac{i - 1}{2^m} \\ &= \frac{1}{2^m} \sum_{i=1}^{q} (i - 1) \\ &= \frac{q(q - 1)}{2} \cdot 2^{-m} \\ &= \binom{q}{2} \cdot 2^{-m} \end{aligned}$$
+Therefore:
+$$\boxed{\operatorname{SD}\big(\mathcal A^R, \mathcal A^P\big) \le \Pr[\mathrm{COL}] \le \binom{q}{2} \cdot 2^{-m} \le q^2 \cdot 2^{-m}}$$
+When $q(\lambda) = \operatorname{poly}(\lambda)$ and $2^{-m} = \operatorname{negl}(\lambda)$, their product is negligible, proving:
+$$\boxed{R \approx_s P} \qquad \square$$
 
-we demonstrate it for all adversary A even the computationally unbounded (they can make at most q(lambda) distinct queries but q(lambda) is polynomial
-\[ \boxed{ \operatorname{SD}\left( \mathcal A^{R(\cdot)}(1^\lambda), \mathcal A^{P(\cdot)}(1^\lambda) \right) \leq \binom q2\cdot 2^{-m} } \]
+**Corollary: every secure PRP is also a secure PRF.**
+Suppose $\mathcal{P}$ is a secure PRP with block length $m$ large enough that $2^{-m} = \operatorname{negl}(\lambda)$.
+Combining PRP security with the Switching Lemma ($P \approx_s R \implies P \approx_c R$):
+$$\underbrace{P_k \approx_c P}_{\text{PRP security}} \qquad \text{and} \qquad \underbrace{P \approx_s R}_{\text{Switching Lemma}}$$
+By transitivity of computational indistinguishability:
+$$\boxed{P_k \approx_c R}$$
+Hence every secure PRP with sufficiently large block length is also a secure PRF. $\square$
 
-remember that the adversary can have internal computational power unbounded but can be bounded on the queries it can do
+### Luby–Rackoff: Constructing a Secure PRP from a Secure PRF
+By the Switching Lemma, a secure PRF already looks indistinguishable from a random permutation when the block length is large enough; however, it still lacks the two structural properties of a PRP:
+- **Bijectivity**,
+- **Efficient invertibility** (using the secret key).
 
-if q=poly(lambda) and 2^-m=negl(lambda) the two experiments are statistically indistinguishable
+To add invertibility without requiring the underlying function to be invertible, we use **Feistel networks**.
+First, ignore keys and let:
+$$F : \{0,1\}^n \longrightarrow \{0,1\}^n$$
+be **any** function (not necessarily invertible—it could even be a constant function).
+We build a permutation on doubled block length:
+$$\psi_F : \{0,1\}^{2n} \longrightarrow \{0,1\}^{2n}$$
+by splitting the $2n$-bit input into two $n$-bit halves $(x, y) \in \{0,1\}^n \times \{0,1\}^n$ and defining the **one-round Feistel function** as:
+$$\boxed{\psi_F(x, y) = \big(y,\ x \oplus F(y)\big)}$$
+Writing the output pair as $(x', y')$:
+$$\begin{cases} x' = y \\ y' = x \oplus F(y) \end{cases}$$
 
-to do this proof we demonstrate that R and P are similar for most istances and they differ only for some (but the total is negligible)
+![[CR_UNICO_feistel_one_round.svg|540]]
 
-we start with a generic adversary A that make at most q query and dont repeat them (because if the queries get to you a deterministic answer the adversary can just save the answers without asking them more)
-\[ z_1,z_2,\ldots,z_q\in\{0,1\}^m. \]
+**Invertibility and bijectivity.**
+Define the candidate inverse $\psi_F^{-1} : \{0,1\}^{2n} \to \{0,1\}^{2n}$ by:
+$$\boxed{\psi_F^{-1}(x', y') = \big(y' \oplus F(x'),\ x'\big)}$$
+Crucially, computing $\psi_F^{-1}$ only evaluates $F$ in the **forward** direction (it never needs $F^{-1}$).
+Composing $\psi_F^{-1}$ with $\psi_F$ recovers $(x, y)$ via XOR cancellation:
+$$\begin{aligned} \psi_F^{-1}\big(\psi_F(x, y)\big) &= \psi_F^{-1}\big(y,\ x \oplus F(y)\big) \\ &= \big((x \oplus F(y)) \oplus F(y),\ y\big) \\ &= (x, y) \end{aligned}$$
+Because $\psi_F$ is invertible on the finite set $\{0,1\}^{2n}$, it is bijective—hence a permutation—for every function $F$. $\square$
 
-we as always do lazy sampling so every query generate the answer but we dont sample them previously
+**Multi-round Feistel networks.**
+One round is not pseudorandom (its left output half $x' = y$ directly exposes the right input half), so we compose $r$ rounds using independent keyed functions from a secure PRF family $\mathcal{F} = \{F_k\}_{k \in \{0,1\}^\lambda}$ with independent keys:
+$$k_1, k_2, \dots, k_r \gets U_\lambda$$
+The **$r$-round Feistel network** is defined by function composition (applying the rightmost round $\psi_{F_{k_1}}$ first and feeding its output into each subsequent round to the left):
+$$\boxed{\Psi_{k_1, \dots, k_r} = \psi_{F_{k_r}} \circ \cdots \circ \psi_{F_{k_1}}}$$
+Since any composition of bijections is a bijection, $\Psi_{k_1, \dots, k_r}$ remains a permutation and is efficiently invertible by applying the inverse rounds in reverse order ($\psi_{F_{k_1}}^{-1} \circ \cdots \circ \psi_{F_{k_r}}^{-1}$).
 
-(make an svg of this table and add the fact that the permutation sample wi from the set but exclude the previous one because a permutation doesnt contain the same extraction more times)
- |Random function \(R\)|Random permutation \(P\)|
-|---|---|
-|Receive \(z_i\)|Receive \(z_i\)|
-|\(w_i\gets U_m\)|\(w_i\gets\{0,1\}^m\setminus\{w_1,\ldots,w_{i-1}\}\) uniformly|
-|Return \(w_i\)|Return \(w_i\)|
-
-for this experiments we made the coupling
-- is a technique where you share the same probability sampling always if you are on the ideal or the real world
-- only if their executions agree they sample the same wi<-Um but if the permutation already sampled it before it samples uniformly from the unused outputs
-
->[!example] in this example they are identical but in the fourth query they are different cause of the same resampling of wi
->|Query|Sampled value|Random function|Random permutation|
-> |---|---|---|---|
-> |\(z_1\)|\(101\)|\(101\)|\(101\)|
-> |\(z_2\)|\(011\)|\(011\)|\(011\)|
-> |\(z_3\)|\(110\)|\(110\)|\(110\)|
-> |\(z_4\)|\(011\)|\(011\)|Resample, e.g. \(000\)|
-
-this event can be called Collision event
-
-\[ \mathrm{COL}:= \left\{ \exists\,i<j:\ R(z_i)=R(z_j) \right\}. \]
-
-this coupling tool gives to us a useful thing so we have that
-\[ \begin{aligned} \operatorname{SD}(\mathcal A^R,\mathcal A^P) &\leq \Pr[\mathcal A^R\neq\mathcal A^P]\\ &\leq \Pr[\mathrm{COL}]. \end{aligned} \]
-
-now we want to estimate this Col probability
-let COLi be the event of the i-th output that coincides with one of the previous outputs (i-1)
-
-\[ \Pr[\mathrm{COL}_i]\leq\frac{i-1}{2^m}. \]
-
-we apply the union bound for every query from 1 to q
-
-\[ \begin{aligned} \Pr[\mathrm{COL}] &=\Pr\left[\bigcup_{i=1}^{q}\mathrm{COL}_i\right]\\ &\leq\sum_{i=1}^{q}\Pr[\mathrm{COL}_i]\\ &\leq\sum_{i=1}^{q}\frac{i-1}{2^m}\\ &=\frac{1}{2^m}\sum_{i=1}^{q}(i-1)\\ &=\frac{q(q-1)}{2}\cdot 2^{-m}\\ &=\binom q2\cdot 2^{-m}. \end{aligned} \]
-
-(if we have the sum of k=1 to k of k is equal to n(n+1)/2  in this case we have n=q-1 so we just need to to the same sum but with (q-1) that is equal to the binomial coefficient and is a set of q queries chosen 2 by 2)
-
-so we have that
-\[ \boxed{ \operatorname{SD}(\mathcal A^R,\mathcal A^P) \leq\Pr[\mathrm{COL}] \leq\binom q2\cdot 2^{-m} \leq q^2\cdot 2^{-m} } \]
-
-because q is polynomial and 2^-m is negligible their product is negligible therefore
-
-\[ R\approx_s P. \]
-
-\(\square\)
-
-Suppose \(\mathcal P\) is a secure PRP. We know that
-
-\[ \underbrace{P_k\approx_c P}_{\text{PRP security}} \qquad \underbrace{P\approx_s R}_{\text{Switching Lemma}}. \]
-
-By transitivity,
-
-\[ \boxed{P_k\approx_c R} \]
-
-Therefore, every secure PRP with a sufficiently large block length is also a secure PRF.
-
-
-##### Luby-Rackoff Constructing a secure PRP starting from a secure PRF
-
-having something completely invertible gives to you the bijective property and a composition of bijection is always bijective and remains a permutation (where the composition is the function into another function the right one inside the left one)
-
+#### Luby–Rackoff Theorem: 3 Rounds (PRP) vs. 4 Rounds (SPRP)
+Assuming $\mathcal{F}$ is a secure PRF family, $3$ independent Feistel rounds yield a secure **PRP**, and $4$ independent Feistel rounds yield a secure **SPRP**.

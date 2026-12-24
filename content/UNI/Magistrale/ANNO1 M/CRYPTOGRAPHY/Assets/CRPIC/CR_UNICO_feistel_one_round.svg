@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 355" role="img" aria-labelledby="feistel-title feistel-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="feistel-title">One-Round Feistel Permutation psi_F</title>
+  <desc id="feistel-desc">Schematic of a one-round Feistel network psi_F mapping a 2n-bit input split into two n-bit halves (x, y) to output (x', y') = (y, x XOR F(y)). The right half y passes through round function F to produce F(y), which is XORed with the left half x. The two halves then swap so x' = y on the left and y' = x XOR F(y) on the right. Inversion psi_F^(-1)(x', y') = (y' XOR F(x'), x') only evaluates F forward.</desc>
+  <defs>
+    <marker id="fe-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#4338ca"/>
+    </marker>
+    <marker id="fe-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="578" height="353" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Top Input Halves -->
+  <rect x="44" y="22" width="184" height="44" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="136" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan> ∈ {0, 1}<tspan baseline-shift="super" font-size="10.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></text>
+
+  <rect x="352" y="22" width="184" height="44" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="444" y="49" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan> ∈ {0, 1}<tspan baseline-shift="super" font-size="10.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></text>
+
+  <!-- Left Vertical Wire: x -> XOR -->
+  <path d="M136 66 V109" fill="none" stroke="#4338ca" stroke-width="2.4" marker-end="url(#fe-indigo)"/>
+
+  <!-- Right Vertical Wire: y -> junction -> swap corner -->
+  <path d="M444 66 V174" fill="none" stroke="#2a9d8f" stroke-width="2.4"/>
+  <circle cx="444" cy="134" r="5" fill="#2a9d8f"/>
+
+  <!-- Horizontal Branch: y -> F -> XOR -->
+  <path d="M444 134 H344" fill="none" stroke="#2a9d8f" stroke-width="2.4" marker-end="url(#fe-teal)"/>
+
+  <!-- Round Function F Box -->
+  <rect x="244" y="110" width="92" height="48" rx="10" fill="#2a9d8f" stroke="#115e59" stroke-width="1.6"/>
+  <text x="290" y="142" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</text>
+
+  <!-- Arrow F -> XOR -->
+  <path d="M244 134 H164" fill="none" stroke="#2a9d8f" stroke-width="2.4" marker-end="url(#fe-teal)"/>
+  <text x="202" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>)</text>
+
+  <!-- XOR Circle -->
+  <circle cx="136" cy="134" r="20" fill="#ffffff" stroke="#4338ca" stroke-width="2.4"/>
+  <text x="136" y="142" text-anchor="middle" font-size="24" font-weight="700" fill="#312e81">⊕</text>
+
+  <!-- Post-XOR Wire down to swap corner -->
+  <path d="M136 154 V174" fill="none" stroke="#4338ca" stroke-width="2.4"/>
+
+  <!-- Crossing / Swap Wires -->
+  <!-- Left (x XOR F(y)) -> Bottom Right -->
+  <path d="M136 174 L444 218 V238" fill="none" stroke="#4338ca" stroke-width="2.4" marker-end="url(#fe-indigo)"/>
+  <!-- Right (y) -> Bottom Left (with small white halo break over crossing) -->
+  <path d="M444 174 L136 218 V238" fill="none" stroke="#fcfbf8" stroke-width="6.5"/>
+  <path d="M444 174 L136 218 V238" fill="none" stroke="#2a9d8f" stroke-width="2.4" marker-end="url(#fe-teal)"/>
+
+  <!-- Bottom Output Halves -->
+  <rect x="44" y="246" width="184" height="44" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="136" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′ = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan></text>
+
+  <rect x="352" y="246" width="184" height="44" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="444" y="274" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>′ = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan> ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>)</text>
+
+  <!-- Footer Strip: Inverse does not invert F -->
+  <rect x="32" y="306" width="516" height="32" rx="9" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.2"/>
+  <text x="290" y="327" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312e81">Inverse:  ψ<tspan baseline-shift="sub" font-size="9" font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="super" font-size="9">−1</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>′) = (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>′ ⊕ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′), <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">x</tspan>′)  —  works for ANY <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>!</text>
+</svg>
