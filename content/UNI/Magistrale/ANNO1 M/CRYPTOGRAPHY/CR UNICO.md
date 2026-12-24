@@ -2023,5 +2023,86 @@ we have that SPRP => PRP but not the contrary because a SPRP still secure if the
 >\[ \exists\mathcal A\in\mathrm{PPT} \quad\text{such that}\quad \operatorname{Adv}_{\mathcal A}(\lambda) \text{ is non-negligible}. \]
 
 ##### PRP/PRF Switching Lemma
+we want to demonstrate that a PRF have a negligible SD to a PRP
 
-for what is needed coupling?
+Let m=m(lambda) the block length
+
+\[ R\gets\mathcal R(m,m) \qquad P\gets\mathcal P(m,m) \]
+
+one is a totally random function and one is a permutation
+
+we demonstrate it for all adversary A even the computationally unbounded (they can make at most q(lambda) distinct queries but q(lambda) is polynomial
+\[ \boxed{ \operatorname{SD}\left( \mathcal A^{R(\cdot)}(1^\lambda), \mathcal A^{P(\cdot)}(1^\lambda) \right) \leq \binom q2\cdot 2^{-m} } \]
+
+remember that the adversary can have internal computational power unbounded but can be bounded on the queries it can do
+
+if q=poly(lambda) and 2^-m=negl(lambda) the two experiments are statistically indistinguishable
+
+to do this proof we demonstrate that R and P are similar for most istances and they differ only for some (but the total is negligible)
+
+we start with a generic adversary A that make at most q query and dont repeat them (because if the queries get to you a deterministic answer the adversary can just save the answers without asking them more)
+\[ z_1,z_2,\ldots,z_q\in\{0,1\}^m. \]
+
+we as always do lazy sampling so every query generate the answer but we dont sample them previously
+
+(make an svg of this table and add the fact that the permutation sample wi from the set but exclude the previous one because a permutation doesnt contain the same extraction more times)
+ |Random function \(R\)|Random permutation \(P\)|
+|---|---|
+|Receive \(z_i\)|Receive \(z_i\)|
+|\(w_i\gets U_m\)|\(w_i\gets\{0,1\}^m\setminus\{w_1,\ldots,w_{i-1}\}\) uniformly|
+|Return \(w_i\)|Return \(w_i\)|
+
+for this experiments we made the coupling
+- is a technique where you share the same probability sampling always if you are on the ideal or the real world
+- only if their executions agree they sample the same wi<-Um but if the permutation already sampled it before it samples uniformly from the unused outputs
+
+>[!example] in this example they are identical but in the fourth query they are different cause of the same resampling of wi
+>|Query|Sampled value|Random function|Random permutation|
+> |---|---|---|---|
+> |\(z_1\)|\(101\)|\(101\)|\(101\)|
+> |\(z_2\)|\(011\)|\(011\)|\(011\)|
+> |\(z_3\)|\(110\)|\(110\)|\(110\)|
+> |\(z_4\)|\(011\)|\(011\)|Resample, e.g. \(000\)|
+
+this event can be called Collision event
+
+\[ \mathrm{COL}:= \left\{ \exists\,i<j:\ R(z_i)=R(z_j) \right\}. \]
+
+this coupling tool gives to us a useful thing so we have that
+\[ \begin{aligned} \operatorname{SD}(\mathcal A^R,\mathcal A^P) &\leq \Pr[\mathcal A^R\neq\mathcal A^P]\\ &\leq \Pr[\mathrm{COL}]. \end{aligned} \]
+
+now we want to estimate this Col probability
+let COLi be the event of the i-th output that coincides with one of the previous outputs (i-1)
+
+\[ \Pr[\mathrm{COL}_i]\leq\frac{i-1}{2^m}. \]
+
+we apply the union bound for every query from 1 to q
+
+\[ \begin{aligned} \Pr[\mathrm{COL}] &=\Pr\left[\bigcup_{i=1}^{q}\mathrm{COL}_i\right]\\ &\leq\sum_{i=1}^{q}\Pr[\mathrm{COL}_i]\\ &\leq\sum_{i=1}^{q}\frac{i-1}{2^m}\\ &=\frac{1}{2^m}\sum_{i=1}^{q}(i-1)\\ &=\frac{q(q-1)}{2}\cdot 2^{-m}\\ &=\binom q2\cdot 2^{-m}. \end{aligned} \]
+
+(if we have the sum of k=1 to k of k is equal to n(n+1)/2  in this case we have n=q-1 so we just need to to the same sum but with (q-1) that is equal to the binomial coefficient and is a set of q queries chosen 2 by 2)
+
+so we have that
+\[ \boxed{ \operatorname{SD}(\mathcal A^R,\mathcal A^P) \leq\Pr[\mathrm{COL}] \leq\binom q2\cdot 2^{-m} \leq q^2\cdot 2^{-m} } \]
+
+because q is polynomial and 2^-m is negligible their product is negligible therefore
+
+\[ R\approx_s P. \]
+
+\(\square\)
+
+Suppose \(\mathcal P\) is a secure PRP. We know that
+
+\[ \underbrace{P_k\approx_c P}_{\text{PRP security}} \qquad \underbrace{P\approx_s R}_{\text{Switching Lemma}}. \]
+
+By transitivity,
+
+\[ \boxed{P_k\approx_c R} \]
+
+Therefore, every secure PRP with a sufficiently large block length is also a secure PRF.
+
+
+##### Luby-Rackoff Constructing a secure PRP starting from a secure PRF
+
+having something completely invertible gives to you the bijective property and a composition of bijection is always bijective and remains a permutation (where the composition is the function into another function the right one inside the left one)
+
