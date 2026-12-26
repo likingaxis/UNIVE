@@ -2105,6 +2105,13 @@ Since any composition of bijections is a bijection, $\Psi_{k_1, \dots, k_r}$ rem
 
 #### Luby–Rackoff Theorem: 3 Rounds (PRP) vs. 4 Rounds (SPRP)
 Assuming $\mathcal{F}$ is a secure PRF family, $3$ independent Feistel rounds yield a secure **PRP**, and $4$ independent Feistel rounds yield a secure **SPRP**.
+We start first with the three round proof trying to estabilish that
+\[ \Psi_{k_1,k_2,k_3}\approx_c P, \]
+where P is a random perumtation over {0,1}^2n
+
+
+
+
 
 qui la query è data da un oracolo con singola e doppia composizione
 
