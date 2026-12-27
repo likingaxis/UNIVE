@@ -2103,18 +2103,139 @@ The **$r$-round Feistel network** is defined by function composition (applying t
 $$\boxed{\Psi_{k_1, \dots, k_r} = \psi_{F_{k_r}} \circ \cdots \circ \psi_{F_{k_1}}}$$
 Since any composition of bijections is a bijection, $\Psi_{k_1, \dots, k_r}$ remains a permutation and is efficiently invertible by applying the inverse rounds in reverse order ($\psi_{F_{k_1}}^{-1} \circ \cdots \circ \psi_{F_{k_r}}^{-1}$).
 
-#### Luby–Rackoff Theorem: 3 Rounds (PRP) vs. 4 Rounds (SPRP)
-Assuming $\mathcal{F}$ is a secure PRF family, $3$ independent Feistel rounds yield a secure **PRP**, and $4$ independent Feistel rounds yield a secure **SPRP**.
-We start first with the three round proof trying to estabilish that
-\[ \Psi_{k_1,k_2,k_3}\approx_c P, \]
-where P is a random perumtation over {0,1}^2n
+### Luby–Rackoff Theorem: 3 Rounds (PRP) vs. 4 Rounds (SPRP)
+Assuming $\mathcal{F}$ is a secure PRF family (with $2^{-n} = \operatorname{negl}(\lambda)$), $3$ independent Feistel rounds yield a secure **PRP**, and $4$ independent Feistel rounds yield a secure **SPRP**.
 
+We prove the **3-round PRP theorem**, showing that:
+$$\boxed{\Psi_{k_1, k_2, k_3} \approx_c P}$$
+where $P \gets \mathcal{P}(2n, 2n)$ is a uniformly random permutation over $\{0,1\}^{2n}$.
+To structure the proof, define four oracle systems:
+- **$T$:** the real $3$-round Feistel network with independently keyed PRFs ($\Psi_{k_1, k_2, k_3} = \psi_{F_{k_3}} \circ \psi_{F_{k_2}} \circ \psi_{F_{k_1}}$).
+- **$S$:** a $3$-round Feistel network with three independent uniformly random functions $F'', F, F' \gets \mathcal{R}(n, n)$ ($\psi_{F'} \circ \psi_F \circ \psi_{F''}$).
+- **$R$:** a uniformly random function $R \gets \mathcal{R}(2n, 2n)$.
+- **$P$:** a uniformly random permutation $P \gets \mathcal{P}(2n, 2n)$.
 
+We establish the chain:
+$$\boxed{T \approx_c S \approx_s R \approx_s P}$$
+so that transitivity yields $T \approx_c P$.
 
+![[CR_UNICO_luby_rackoff_chain.svg|640]]
 
+Before proving the $3$-round step $S \approx_s R$, we first prove an intermediate lemma for a **2-round** ideal Feistel system $S_2 = \psi_{F'} \circ \psi_F$ (distinct from the $3$-round system $S = S_2 \circ \psi_{F''}$) under an extra $y$-uniqueness condition.
 
-qui la query è data da un oracolo con singola e doppia composizione
+#### Lemma: Two-Round Feistel under $y$-Uniqueness ($S_2 \approx_s R$)
+Given $q$ queries $(x_1, y_1), \dots, (x_q, y_q) \in \{0,1\}^n \times \{0,1\}^n$, we say the queries are **$y$-unique** if all right halves are pairwise distinct:
+$$\forall i \neq j : \quad y_i \neq y_j$$
+(Notice that this is stronger than merely asking for distinct pairs $(x_i, y_i) \neq (x_j, y_j)$.)
 
+Sample two independent uniformly random functions $F, F' \gets \mathcal{R}(n, n)$, and compare two oracle systems over $\{0,1\}^{2n}$:
+- **System $S_2$ (Two-round ideal Feistel):**
+$$\begin{aligned} S_2(x, y) &= \psi_{F'}\big(\psi_F(x, y)\big) \\ &= \Big(x \oplus F(y),\ y \oplus F'\big(x \oplus F(y)\big)\Big) \end{aligned}$$
+  For the $i$-th query $(x_i, y_i)$, write the $2n$-bit output as $(u_i, v_i) \in \{0,1\}^n \times \{0,1\}^n$:
+  - $u_i = x_i \oplus F(y_i)$ is the output of the **first** round (which becomes the input to $F'$ in the second round),
+  - $v_i = y_i \oplus F'(u_i) = y_i \oplus F'(x_i \oplus F(y_i))$ is the output of the **second** round.
+- **System $R$ (Random function):** $R \gets \mathcal{R}(2n, 2n)$.
 
+**Lemma statement.**
+For every (even computationally unbounded) adversary $\mathcal{A}$ making at most $q = q(\lambda)$ adaptive **$y$-unique** queries:
+$$\boxed{\operatorname{SD}\!\left(\mathcal A^{S_2},\ \mathcal A^R\right) \le \binom{q}{2} \cdot 2^{-n}}$$
+In particular, when $q(\lambda) = \operatorname{poly}(\lambda)$ and $2^{-n} = \operatorname{negl}(\lambda)$, we obtain $S_2 \approx_s R$.
 
-two different hybrids differ by a single query answer the ith one
+**Proof.**
+Define $q + 1$ hybrid experiments $H_0, H_1, \dots, H_q$ fixed at the start of the game: in hybrid $H_i$, the challenger answers the **first $i$ queries** using the two-round Feistel oracle $S_2$ and the **remaining $q - i$ queries** using the random function $R$.
+Thus $H_0 \equiv \mathcal{A}^R$ and $H_q \equiv \mathcal{A}^{S_2}$.
+
+![[CR_UNICO_feistel_two_round_hybrids.svg|640]]
+
+Adjacent hybrids $H_{i-1}$ and $H_i$ behave identically on every query except the $i$-th query $(x_i, y_i)$:
+- **In $H_i$ (uses $S_2$ on query $i$):** the answer is $\big(x_i \oplus F(y_i),\ y_i \oplus F'(x_i \oplus F(y_i))\big)$.
+  Because the queries are **$y$-unique**, $y_i$ has never been queried before, so $F(y_i)$ is a fresh uniform $n$-bit value independent of all previous answers; we can replace $F(y_i)$ with a fresh uniform $r \gets U_n$.
+- **In $H_{i-1}$ (uses $R$ on query $i$):** since $y$-uniqueness implies $(x_i, y_i)$ is distinct from all earlier queries, $R(x_i, y_i)$ is a fresh uniform $2n$-bit string, which can be written equivalently as $(x_i \oplus r,\ y_i \oplus r')$ for independent uniform $r, r' \gets U_n$.
+
+Comparing the $i$-th output $(u_i, v_i)$ in both hybrids (with $u_i = x_i \oplus r$):
+$$\begin{aligned} H_{i-1} &: \quad (x_i \oplus r,\ y_i \oplus r') \\ H_i &: \quad \big(x_i \oplus r,\ y_i \oplus F'(x_i \oplus r)\big) \end{aligned}$$
+Define the bad event that the first-round output $u_i$ collides with an earlier first-round output $u_j$:
+$$\mathrm{BAD}_i := \left\{\exists j < i : u_i = u_j\right\}$$
+- **If $\overline{\mathrm{BAD}_i}$ occurs:** $u_i$ was never previously fed into $F'$, so $F'(u_i)$ is a fresh independent uniform string in $U_n$ just like $r'$; hence $H_{i-1}$ and $H_i$ produce **identical** distributions.
+- **If $\mathrm{BAD}_i$ occurs ($u_i = u_j$ for some $j < i$):** in $H_i$, $F'(u_i) = F'(u_j)$ is reused and cancels under XOR, forcing $v_i \oplus v_j = y_i \oplus y_j \neq 0^n$ (in particular $v_i \neq v_j$ deterministically), whereas in $H_{i-1}$ the fresh uniform $r'$ imposes no such constraint on $v_i = y_i \oplus r'$.
+
+Because $r \gets U_n$ is fresh and independent of the previous $i - 1$ values $u_1, \dots, u_{i-1}$, for each fixed $j < i$ we have $\Pr[u_i = u_j] = \Pr[x_i \oplus r = u_j] = 2^{-n}$.
+By coupling and the union bound:
+$$\operatorname{SD}(H_{i-1}, H_i) \le \Pr[\mathrm{BAD}_i] \le \sum_{j=1}^{i-1} \frac{1}{2^n} = \frac{i - 1}{2^n}$$
+Applying the triangle inequality across all $q$ hybrid transitions:
+$$\begin{aligned} \operatorname{SD}\big(\mathcal A^R, \mathcal A^{S_2}\big) &= \operatorname{SD}(H_0, H_q) \\ &\le \sum_{i=1}^{q} \operatorname{SD}(H_{i-1}, H_i) \\ &\le \sum_{i=1}^{q} \frac{i - 1}{2^n} \\ &= \frac{1}{2^n} \sum_{i=1}^{q} (i - 1) \\ &= \frac{q(q - 1)}{2} \cdot 2^{-n} \\ &= \binom{q}{2} \cdot 2^{-n} \\ &\le q^2 \cdot 2^{-n} \end{aligned}$$
+Since $q(\lambda) = \operatorname{poly}(\lambda)$ and $2^{-n} = \operatorname{negl}(\lambda)$:
+$$\boxed{S_2 \approx_s R} \qquad \square$$
+
+#### Step 2: Three-Round Random Feistel ($S \approx_s R$)
+The PRP security game does **not** force the adversary's queries to be $y$-unique.
+To remove that restriction, we prepend a **preliminary Feistel round** $\psi_{F''}$ before the two-round system $S_2 = \psi_{F'} \circ \psi_F$, obtaining $S = \psi_{F'} \circ \psi_F \circ \psi_{F''}$ with three independent random functions $F'', F, F' \gets \mathcal{R}(n, n)$.
+
+Let $\mathcal{A}$ be any (even unbounded) adversary making at most $q = \operatorname{poly}(\lambda)$ distinct queries $(x_1, y_1), \dots, (x_q, y_q)$ (with $(x_i, y_i) \neq (x_j, y_j)$ for all $i \neq j$, since both $S$ and $R$ are deterministic).
+The preliminary round transforms each query $(x_i, y_i)$ into:
+$$(x_i'', y_i'') = \big(y_i,\ x_i \oplus F''(y_i)\big)$$
+Define the event that the outputs of this preliminary round are $y$-unique:
+$$\mathrm{UNIQUE} := \left\{\forall i \neq j : y_i'' \neq y_j''\right\}$$
+Fix any pair of distinct queries $i < j$ (so $(x_i, y_i) \neq (x_j, y_j)$).
+There are two cases:
+1. **$y_i = y_j$:** then necessarily $x_i \neq x_j$.
+   Since $F''$ is deterministic, $F''(y_i) = F''(y_j)$, so $y_i'' = x_i \oplus F''(y_i) \neq x_j \oplus F''(y_j) = y_j''$, giving $\Pr[y_i'' = y_j''] = 0$.
+2. **$y_i \neq y_j$:** the collision condition $y_i'' = y_j''$ is equivalent to:
+$$F''(y_i) \oplus F''(y_j) = x_i \oplus x_j$$
+   Because $y_i \neq y_j$ and $F'' \gets \mathcal{R}(n, n)$ is uniformly random, $F''(y_i)$ and $F''(y_j)$ are independent uniform $n$-bit strings, so their XOR $F''(y_i) \oplus F''(y_j)$ is uniform over $\{0,1\}^n$ and equals the fixed string $x_i \oplus x_j$ with exact probability $2^{-n}$.
+
+Combining both cases:
+$$\Pr[y_i'' = y_j''] = \begin{cases} 0 & \text{if } y_i = y_j \\ 2^{-n} & \text{if } y_i \neq y_j \end{cases}$$
+so $\Pr[y_i'' = y_j''] \le 2^{-n}$ in every case.
+Applying the union bound over all $\binom{q}{2}$ pairs $1 \le i < j \le q$:
+$$\Pr[\neg \mathrm{UNIQUE}] = \Pr\big[\exists\, 1 \le i < j \le q : y_i'' = y_j''\big] \le \sum_{1 \le i < j \le q} \Pr[y_i'' = y_j''] \le \binom{q}{2} \cdot 2^{-n}$$
+
+Conditioned on $\mathrm{UNIQUE}$, the inputs $(x_i'', y_i'')$ entering the last two rounds $S_2 = \psi_{F'} \circ \psi_F$ are $y$-unique, so the Two-Round Lemma applies (even for adaptive adversaries, yielding the same bound):
+$$\begin{aligned} \operatorname{SD}\big(\mathcal A^S, \mathcal A^R\big) &\le \underbrace{\Pr[\neg \mathrm{UNIQUE}]}_{\text{Preliminary round}} + \underbrace{\binom{q}{2} \cdot 2^{-n}}_{\text{Two-round lemma}} \\ &\le 2\binom{q}{2} \cdot 2^{-n} \\ &\le 2q^2 \cdot 2^{-n} \\ &= \operatorname{negl}(\lambda) \end{aligned}$$
+Therefore:
+$$\boxed{S \approx_s R} \qquad \square$$
+
+#### Step 1: Replacing PRFs with Random Functions ($T \approx_c S$)
+We now show that replacing the three keyed PRFs in $T$ with three independent random functions in $S$ is computationally indistinguishable:
+$$\underbrace{\psi_{F_{k_3}} \circ \psi_{F_{k_2}} \circ \psi_{F_{k_1}}}_{T} \approx_c \underbrace{\psi_{F'} \circ \psi_F \circ \psi_{F''}}_{S}$$
+Assuming $\mathcal{F} = \{F_k\}$ is a secure PRF family ($F_k \approx_c R$), define four hybrid systems $T_0, T_1, T_2, T_3$ that replace one round function at a time:
+
+| Hybrid | First round | Second round | Third round |
+| --- | --- | --- | --- |
+| $T_0 \equiv T$ | $F_{k_1}$ | $F_{k_2}$ | $F_{k_3}$ |
+| $T_1$ | $F''$ | $F_{k_2}$ | $F_{k_3}$ |
+| $T_2$ | $F''$ | $F$ | $F_{k_3}$ |
+| $T_3 \equiv S$ | $F''$ | $F$ | $F'$ |
+
+We prove $T_0 \approx_c T_1 \approx_c T_2 \approx_c T_3$ by contradiction, using a PPT PRF reduction $\mathcal{B}^{\mathcal{O}}$ for each adjacent pair (where $\mathcal{C}$ provides $\mathcal{O} = F_k$ in the real world or $\mathcal{O} = R$ in the random world):
+- **$T_0 \approx_c T_1$:** assume a PPT adversary $\mathcal{A}$ distinguishes $T_0$ from $T_1$ with non-negligible advantage.
+  $\mathcal{B}$ samples $k_2, k_3 \gets U_\lambda$ itself and places its challenge oracle $\mathcal{O}$ in Round $1$.
+  On each query $(x, y)$ from $\mathcal{A}$, $\mathcal{B}$ computes $\psi_{F_{k_3}} \circ \psi_{F_{k_2}} \circ \psi_{\mathcal{O}}(x, y)$:
+$$\begin{aligned} u &= x \oplus \mathcal O(y) && \text{(Round 1)} \\ v &= y \oplus F_{k_2}(u) && \text{(Round 2)} \\ w &= u \oplus F_{k_3}(v) && \text{(Round 3)} \end{aligned}$$
+  and returns $(v, w)$ to $\mathcal{A}$, finally forwarding $\mathcal{A}$'s guess bit $b'$ to $\mathcal{C}$.
+  When $\mathcal{O} = F_k$, $\mathcal{B}$ simulates $T_0$ identically; when $\mathcal{O} = F''$, $\mathcal{B}$ simulates $T_1$ identically.
+  Since $\mathcal{B}$ is PPT and inherits $\mathcal{A}$'s non-negligible advantage, this contradicts PRF security of $\mathcal{F}$; hence $T_0 \approx_c T_1$.
+- **$T_1 \approx_c T_2$:** $\mathcal{B}$ simulates Round $1$'s random function $F''$ via **lazy sampling** (maintaining a lookup table for queried $y$ values), places its oracle $\mathcal{O}$ in Round $2$ (querying $\mathcal{O}(u)$), and samples $k_3 \gets U_\lambda$ for Round $3$:
+$$\begin{aligned} u &= x \oplus F''(y) \\ v &= y \oplus \mathcal O(u) \\ w &= u \oplus F_{k_3}(v) \end{aligned}$$
+  By the same contradiction against PRF security, $T_1 \approx_c T_2$.
+- **$T_2 \approx_c T_3$:** $\mathcal{B}$ simulates both $F''$ (Round $1$) and $F$ (Round $2$) via two independent lazy-sampling tables, and places its oracle $\mathcal{O}$ in Round $3$:
+$$\begin{aligned} u &= x \oplus F''(y) \\ v &= y \oplus F(u) \\ w &= u \oplus \mathcal O(v) \end{aligned}$$
+  By the same contradiction against PRF security, $T_2 \approx_c T_3$.
+
+Applying the triangle inequality for every PPT adversary $\mathcal{A}$:
+$$\begin{aligned} \Big|\Pr\big[\mathcal A^{T_0} = 1\big] - \Pr\big[\mathcal A^{T_3} = 1\big]\Big| &\le \sum_{i=1}^{3} \Big|\Pr\big[\mathcal A^{T_{i-1}} = 1\big] - \Pr\big[\mathcal A^{T_i} = 1\big]\Big| \\ &\le \operatorname{negl}_1(\lambda) + \operatorname{negl}_2(\lambda) + \operatorname{negl}_3(\lambda) \\ &= \operatorname{negl}(\lambda) \end{aligned}$$
+Therefore:
+$$\boxed{T \approx_c S} \qquad \square$$
+
+#### Step 3: Random Function to Random Permutation ($R \approx_s P$)
+Applying the **PRP/PRF Switching Lemma** directly to $R \gets \mathcal{R}(2n, 2n)$ and $P \gets \mathcal{P}(2n, 2n)$ over $2n$-bit blocks:
+$$\begin{aligned} \operatorname{SD}\big(\mathcal A^R, \mathcal A^P\big) &\le \binom{q}{2} \cdot 2^{-2n} \\ &\le q^2 \cdot 2^{-2n} \\ &= \operatorname{negl}(\lambda) \end{aligned}$$
+
+Combining Steps 1, 2, and 3 (since $\approx_s \implies \approx_c$):
+$$\boxed{T \approx_c S \approx_s R \approx_s P}$$
+By transitivity of computational indistinguishability:
+$$\boxed{T \approx_c P} \qquad \blacksquare$$
+
+> [!attention] 4-round SPRP proof
+> The $4$-round **SPRP** proof is marked as **priority D** and can be revisited later.
+

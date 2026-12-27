@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" role="img" aria-labelledby="lr-chain-title lr-chain-desc" font-family="'Segoe UI', Arial, sans-serif">
+  <title id="lr-chain-title">Three-Round Luby-Rackoff Proof Roadmap</title>
+  <desc id="lr-chain-desc">Four-system hybrid chain proving that 3-round Feistel T with keyed PRFs F_{k_1}, F_{k_2}, F_{k_3} is computationally indistinguishable from a random 2n-bit permutation P. Step 1 shows T computationally indistinguishable from S (3 random functions) via 3 PRF hybrids. Step 2 shows S statistically indistinguishable from R (random 2n-bit function) via preliminary round y-uniqueness plus the Two-Round Feistel Lemma. Step 3 shows R statistically indistinguishable from P via the PRP/PRF Switching Lemma.</desc>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="678" height="248" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="340" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="#312e81">3-ROUND LUBY–RACKOFF PROOF ROADMAP  (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan> ≈<tspan baseline-shift="sub" font-size="9.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan> <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>)</text>
+
+  <!-- Four System Boxes -->
+  <!-- T -->
+  <rect x="20" y="52" width="136" height="84" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.8"/>
+  <text x="88" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#312e81"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan>  (Real)</text>
+  <text x="88" y="96" text-anchor="middle" font-size="12" fill="#4338ca">3-round Feistel</text>
+  <text x="88" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#312e81">PRFs <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="7">1</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="7">2</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan><tspan baseline-shift="sub" font-size="7">3</tspan></text>
+
+  <!-- Bridge 1 -->
+  <text x="179" y="99" text-anchor="middle" font-size="19" font-weight="700" fill="#4338ca">≈<tspan baseline-shift="sub" font-size="11" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan></text>
+
+  <!-- S -->
+  <rect x="202" y="52" width="136" height="84" rx="10" fill="#fdf3dc" stroke="#c98a0b" stroke-width="1.8"/>
+  <text x="270" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#92600a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan>  (Hybrid)</text>
+  <text x="270" y="96" text-anchor="middle" font-size="12" fill="#92600a">3-round Feistel</text>
+  <text x="270" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92600a">Random <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>″, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan>′</text>
+
+  <!-- Bridge 2 -->
+  <text x="361" y="99" text-anchor="middle" font-size="19" font-weight="700" fill="#92600a">≈<tspan baseline-shift="sub" font-size="11" font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan></text>
+
+  <!-- R -->
+  <rect x="384" y="52" width="128" height="84" rx="10" fill="#f5f3ef" stroke="#57534e" stroke-width="1.6"/>
+  <text x="448" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan></text>
+  <text x="448" y="96" text-anchor="middle" font-size="12" fill="#57534e">Random function</text>
+  <text x="448" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1f1d1a"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan>(2<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan>, 2<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan>)</text>
+
+  <!-- Bridge 3 -->
+  <text x="533" y="99" text-anchor="middle" font-size="19" font-weight="700" fill="#2a9d8f">≈<tspan baseline-shift="sub" font-size="11" font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan></text>
+
+  <!-- P -->
+  <rect x="554" y="52" width="106" height="84" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.8"/>
+  <text x="607" y="75" text-anchor="middle" font-size="16" font-weight="700" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan> (Ideal)</text>
+  <text x="607" y="96" text-anchor="middle" font-size="11.5" fill="#1f6f66">Random perm.</text>
+  <text x="607" y="114" text-anchor="middle" font-size="11.5" font-weight="600" fill="#115e59"><tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan>(2<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan>, 2<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan>)</text>
+
+  <!-- Step Cards Beneath Bridges -->
+  <!-- Step 1 -->
+  <rect x="20" y="156" width="202" height="72" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.4"/>
+  <text x="121" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">Step 1:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan> ≈<tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan> <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan></text>
+  <text x="121" y="197" text-anchor="middle" font-size="11.5" fill="#57534e">3 PRF hybrids (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="8">0</tspan>→<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="8">1</tspan>→<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="8">2</tspan>→<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan><tspan baseline-shift="sub" font-size="8">3</tspan>)</text>
+  <text x="121" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#4338ca">PRF security + lazy sampling</text>
+
+  <!-- Step 2 -->
+  <rect x="234" y="156" width="226" height="72" rx="9" fill="#ffffff" stroke="#e7d3a3" stroke-width="1.4"/>
+  <text x="347" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#92600a">Step 2:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">S</tspan> ≈<tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan> <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan></text>
+  <text x="347" y="197" text-anchor="middle" font-size="11" fill="#57534e">Round 1 (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">y</tspan>-unique) + 2-Round Lemma</text>
+  <text x="347" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#92600a">SD ≤ 2·C(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">q</tspan>, 2)·2<tspan baseline-shift="super" font-size="8">−<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></tspan></text>
+
+  <!-- Step 3 -->
+  <rect x="472" y="156" width="188" height="72" rx="9" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.4"/>
+  <text x="566" y="177" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">Step 3:  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">R</tspan> ≈<tspan baseline-shift="sub" font-size="8.5" font-family="Georgia, 'Times New Roman', serif" font-style="italic">s</tspan> <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">P</tspan></text>
+  <text x="566" y="197" text-anchor="middle" font-size="11.5" fill="#57534e">PRP/PRF Switching Lemma</text>
+  <text x="566" y="215" text-anchor="middle" font-size="11" font-weight="600" fill="#115e59">SD ≤ C(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">q</tspan>, 2)·2<tspan baseline-shift="super" font-size="8">−2<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan></tspan></text>
+</svg>
