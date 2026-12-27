@@ -2239,140 +2239,166 @@ $$\boxed{T \approx_c P} \qquad \blacksquare$$
 > [!attention] 4-round SPRP proof
 > The $4$-round **SPRP** proof is marked as **priority D** and can be revisited later.
 
-### Modes of Operation
-modes of operation are specification on how to form an encryption scheme solving two main problems that are related for example to the PRPs
-they are defined as Fk:{0,1}^n->{0,1}^n
-but have this problems:
-- Fixed input length messages (n bits)
-- determinism, applying a permutation to a message does not ensure CPA security (giving more messages dont reveal information about them we only see the ciphertext)
+## Modes of Operation (Domain Extension)
 
-we extend the domain dividing the message in block of the same length n
+**Modes of operation** (also called **domain extension** schemes) specify how to build a symmetric-key encryption scheme from a fixed-length primitive such as a PRP or PRF:
+$$F_k : \{0,1\}^n \to \{0,1\}^n$$
+Using a block primitive directly has two fundamental limitations:
+- **Fixed input length:** $F_k$ only accepts single $n$-bit blocks.
+- **Determinism:** applying a deterministic permutation directly to a plaintext cannot be CPA-secure, because identical messages (or messages queried to the encryption oracle) always produce identical ciphertexts, leaking plaintext equality.
 
-m= m1||...|m2||...||mt
+To extend the domain to arbitrarily long messages, we split the plaintext into $t$ blocks of equal length $n$:
+$$m = m_1 \parallel m_2 \parallel \cdots \parallel m_t, \qquad m_i \in \{0,1\}^n, \quad t = \operatorname{poly}(\lambda)$$
+An encryption scheme supporting arbitrary polynomial block lengths $t$ is called **variable input length (VIL)**.
+In the **VIL-CPA** security game, the adversary may query encryption oracle messages of different lengths, whereas the two challenge messages $m_0^*, m_1^*$ must have the **same length** ($t^*$ blocks):
+$$|m_0^*| = |m_1^*| = t^* \cdot n$$
+Without this restriction, an adversary could trivially distinguish the two challenge plaintexts just by inspecting the ciphertext length.
 
-where mi in {0,1}^n t=poly(lambda)
+Below we review five classical modes of operation.
 
-this construction is called VIL variable input length
+### 1. Electronic Codebook (ECB)
 
-in the CPA security scheme the adversary sends different length of messages but in the challenge queries have to send the same t* length because sending two different length messages can reveal something like plaintext length
+In **ECB** mode, Alice splits the message into $n$-bit blocks and encrypts each block independently using a PRP $F_k : \{0,1\}^n \to \{0,1\}^n$.
+For every $i \in \{1, \ldots, t\}$:
+$$\boxed{c_i = F_k(m_i)}$$
+Alice outputs $c = (c_1, \ldots, c_t)$.
 
-now we will see modes of operation schemes they are 5
+Because $F_k$ is a PRP, Bob decrypts each block using the inverse permutation $F_k^{-1}$:
+$$\boxed{m_i = F_k^{-1}(c_i)}$$
+Correctness follows immediately from invertibility:
+$$F_k^{-1}(c_i) = F_k^{-1}(F_k(m_i)) = m_i$$
 
-- 1) ***ECB Electronic Codebook***
-it divides messages block and encrypt each of them using a PRP
-ci=Fl(mi) for every i in {1,...,t}
-then it returns c=(c1,...,ct)
-to prove decryption we use PRP inverse functions
+**Security flaw:** because ECB is deterministic and processes every block independently, equal plaintext blocks always map to equal ciphertext blocks ($m_i = m_j \implies c_i = c_j$), and encrypting the same message twice produces the exact same ciphertext.
+Consequently, ECB is **not CPA-secure** (and should never be used in practice), even though both encryption and decryption are fully parallelizable.
 
-\[ \boxed{m_i=F_k^{-1}(c_i)} \]
+### 2. Cipher Block Chaining (CBC)
 
-the correctness is that F^-1k (Fk(mi))=mi
+In **CBC** mode, the encryption of each block is chained to the previous ciphertext block so that identical plaintext blocks no longer map to identical ciphertext blocks.
 
-the security problem of this is that an adversary can see (because of the deterministic of the functions) the same outputs as the same messages
+![[CR_UNICO_ecb_vs_cbc.svg|660]]
 
-- 2) ***CBC Cipher Block Chaining***
+Alice first samples a uniform random string $r \gets U_n$ and sets $c_0 = r$.
+This value $c_0 = r$ is called the **initialization vector (IV)**: it is sent publicly as part of the ciphertext, whereas the key $k$ remains secret.
+For every $i \in \{1, \ldots, t\}$, Alice computes:
+$$\boxed{c_i = F_k(m_i \oplus c_{i-1})}$$
+and returns the ciphertext:
+$$c = (c_0, c_1, \ldots, c_t)$$
 
-we make the encryption of the next block depending on the previous one
-(improve this pic thanks)
-![[Pasted image 20261227192355.png]]
+Because $m_i$ is fed inside $F_k$, CBC requires $F_k$ to be a secure **PRP** (so $F_k^{-1}$ exists).
+To decrypt, Bob computes for every $i \in \{1, \ldots, t\}$:
+$$\boxed{m_i = c_{i-1} \oplus F_k^{-1}(c_i)}$$
+Correctness holds for every block $i$:
+$$\begin{aligned}
+c_{i-1} \oplus F_k^{-1}(c_i) &= c_{i-1} \oplus F_k^{-1}\big(F_k(m_i \oplus c_{i-1})\big) \\
+&= c_{i-1} \oplus m_i \oplus c_{i-1} \\
+&= m_i
+\end{aligned}$$
 
-we start by a random string r<- Un and we set up c0=r
+**Parallelism:**
+- **Encryption is sequential**, because computing $c_i$ requires the previous ciphertext block $c_{i-1}$.
+- **Decryption is parallelizable**, because once Bob receives $(c_0, c_1, \ldots, c_t)$, every block $c_{i-1} \oplus F_k^{-1}(c_i)$ can be evaluated independently.
 
-this random value is called IV initialization vector
+**Security intuition:**
+First, because $F$ is a secure **PRP**, we replace $F_k$ with a truly random permutation $P \gets \mathcal{P}(n)$.
+Next, by the **PRP/PRF switching lemma**, we replace $P$ with a truly random function $R \gets \mathcal{R}(n, n)$ at a negligible statistical cost for polynomially many blocks, giving:
+$$c_i = R(m_i \oplus c_{i-1})$$
+By **lazy sampling**, every time $R$ is queried on a fresh input $m_i \oplus c_{i-1}$, it returns a new independent uniform string in $\{0,1\}^n$.
+Over polynomially many blocks, the probability of an input collision $m_i \oplus c_{i-1} = m_j \oplus c_{j-1}$ is negligible, so all ciphertext blocks look uniformly random.
+Crucially, a fresh random IV $c_0 = r \gets U_n$ must be sampled *independently for each encryption* (and *after* the message is chosen), so that an adversary cannot adaptively choose a plaintext block $m_1$ based on a predictable IV to force an input collision.
 
-for every i in 1,..,t ci=Fk(mi xor ci-1)
+### 3. Cipher Feedback (CFB)
 
-ci=Fk(mi xor ci-1)
+In **CFB** mode, Alice again samples a random public IV $c_0 = r \gets U_n$, and for every $i \in \{1, \ldots, t\}$ computes:
+$$\boxed{c_i = F_k(c_{i-1}) \oplus m_i}$$
+returning $c = (c_0, c_1, \ldots, c_t)$.
 
-then we return c=(c0,...,ct) ecc...
+![[CR_UNICO_cfb_mode.svg|640]]
 
-we have that IV is public but the key k is not
+Conceptually, CFB resembles CBC, except that the message block $m_i$ is XORed *outside* $F_k$ rather than inside it.
+Because $m_i$ is never fed into $F_k$, Bob does **not** need the inverse $F_k^{-1}$ to decrypt, so a secure **PRF** $F_k : \{0,1\}^n \to \{0,1\}^n$ suffices (no PRP is required).
+To decrypt block $i$, Bob evaluates $F_k(c_{i-1})$ and XORs it with $c_i$:
+$$F_k(c_{i-1}) \oplus c_i = F_k(c_{i-1}) \oplus \big(F_k(c_{i-1}) \oplus m_i\big) = m_i$$
 
-Bob to decrypt do:
-mi=ci-1 xor Fk^-1 (ci)
+**Security intuition:**
+Since $F$ is a secure PRF, we directly replace $F_k$ with a truly random function $R \gets \mathcal{R}(n, n)$:
+$$c_i = R(c_{i-1}) \oplus m_i$$
+As long as no ciphertext block $c_{i-1}$ repeats across polynomial queries (collision probability is negligible), each value $R(c_{i-1})$ acts as an independent uniform one-time pad masking $m_i$.
 
-\[ \begin{aligned} c_{i-1}\oplus F_k^{-1}(c_i) &=c_{i-1}\oplus F_k^{-1}(F_k(m_i\oplus c_{i-1}))\\ &=c_{i-1}\oplus m_i\oplus c_{i-1}\\ &=m_i. \end{aligned} \]
+**Parallelism:**
+- **Encryption is sequential**, because $c_{i-1}$ is needed as input to $F_k$ to produce $c_i$.
+- **Decryption is parallelizable**, because Bob already has $(c_0, c_1, \ldots, c_t)$ and can evaluate $F_k(c_{i-1}) \oplus c_i$ for all blocks simultaneously.
 
-we can now start talking about sequential and parallelizable encryption and decryption
-in this case we have parallelizable decryption and a sequential encryption
+### 4. Output Feedback (OFB)
 
-CBC security basically substitute Fk with permutations because F is a secure PRF
-and then for the PRF/PRP switching lemma we switch to a random function R
+In **OFB** mode, instead of feeding the ciphertext block $c_{i-1}$ back into $F_k$, Alice feeds back only the previous output of $F_k$ to build a message-independent keystream of pads $q_1, \ldots, q_t$.
+She samples $r \gets U_n$, sets $q_0 = c_0 = r$, and for every $i \in \{1, \ldots, t\}$ computes:
+$$\boxed{\begin{aligned}
+q_i &= F_k(q_{i-1}) \\
+c_i &= q_i \oplus m_i
+\end{aligned}}$$
+returning $c = (c_0, c_1, \ldots, c_t)$.
 
-so we have ci=R(mi xor ci-1)
-for the lazy sampling technique we have that every new mi xor ci-1 sample a new fresh random string, the probability of collision is negligible for polynomial block so we have negligible 
+![[CR_UNICO_ofb_mode.svg|640]]
 
-for every message we sample IV we do this order because we dont want a plaintext that is based on what we sampled before
+The pads form a sequential chain starting from $q_0 = r$:
+$$q_0 \xrightarrow{F_k} q_1 \xrightarrow{F_k} q_2 \xrightarrow{F_k} \cdots \xrightarrow{F_k} q_t$$
+Again, only a secure **PRF** is needed (no $F_k^{-1}$).
+To decrypt, Bob reconstructs $q_1, \ldots, q_t$ starting from $q_0 = c_0$ and XORs each pad with $c_i$:
+$$q_i \oplus c_i = q_i \oplus (q_i \oplus m_i) = m_i$$
 
-- 3) ***CFB Cipher Feedback***
-the CRB is defined as ci=Fk(ci-1) xor mi
+**Parallelism and precomputation:**
+- Because each pad satisfies $q_i = F_k(q_{i-1})$, generating the keystream chain is **sequential**, so neither full encryption nor full decryption is parallelizable.
+- However, because the pads $q_1, \ldots, q_t$ depend **only** on $(k, r)$ and not on the plaintext or ciphertext, both Alice and Bob can **precompute** the keystream offline before the message arrives; once $q_1, \ldots, q_t$ are ready, the final blockwise XORs ($q_i \oplus m_i$ or $q_i \oplus c_i$) can be performed immediately in parallel.
 
-so basically is like CFB but with the message xored out the Fk function
-the key is indipendent by the message mi so we can use PRF instead of PRP
-so we dont need anymore an inverse function to decrypt them
-bob just do mi=Fk(ci-1) xor (Fk(ci-1) xor mi)
-to prove security of it we just substitute Fk with a truly random function R
-ci=R(ci-1) xor mi
+**Security intuition:**
+Replacing $F_k$ with a truly random function $R \gets \mathcal{R}(n, n)$ turns $q_1, \ldots, q_t$ into a uniformly random pad stream (a stream cipher / one-time pad), provided that no input $q_i$ collides with an earlier pad across queries—an event whose probability is negligible for polynomially many blocks.
 
-encryption is not parallelizable but decryption is
-(also improve it)
-![[Pasted image 20261227194916.png]]
+### 5. Counter Mode (CTR)
 
-- ***4) OFB Output Feedback***
-in OFB we have instead of giving in input to fk the message xor the previous Fk we put only the previous Fk and we create ciphertext base on them
+**CTR** mode eliminates the sequential chain of OFB by evaluating a secure **PRF** $F_k : \{0,1\}^n \to \{0,1\}^n$ on a random initial counter $r \gets U_n$ incremented modulo $2^n$:
+$$\begin{aligned}
+q_1 &= F_k(r), \\
+q_2 &= F_k(r + 1), \\
+q_3 &= F_k(r + 2), \\
+&\;\;\vdots \\
+q_t &= F_k(r + t - 1)
+\end{aligned}$$
+where every addition $r + j$ is taken modulo $2^n$.
 
-\[ \boxed{ \begin{aligned} q_i&=F_k(q_{i-1})\\ c_i&=q_i\oplus m_i \end{aligned} } \]
-decryption is parallelizable
-but B need to precompute all the qs to decrypt
-\[ q_0\xrightarrow{F_k}q_1\xrightarrow{F_k}q_2\xrightarrow{F_k}\cdots\xrightarrow{F_k}q_t. \]
-qi xor ci=qi xor (qi xor mi)
-the encryption is parallelizable but you need to precompute all the qs
-![[Pasted image 20261227195738.png]]
+![[CR_UNICO_ofb_vs_ctr.svg|660]]
 
-the security intuition of this is that after replacing Fk with truly random functions we have like a random pad unfiformly random with q that is like a string
-so also here we take a look at collision probability
+> [!example] Concrete example (modulo-$2^n$ wrap-around for $n = 4$, $r = 13$)
+> With $n = 4$ (so addition is modulo $2^4 = 16$) and starting counter $r = 13 = 1101_2$, the counter wraps back to $0$ after $15$:
+> | Block | Counter | Decimal | Binary |
+> | --- | --- | --- | --- |
+> | $1$ | $r$ | $13$ | `1101` |
+> | $2$ | $r+1$ | $14$ | `1110` |
+> | $3$ | $r+2$ | $15$ | `1111` |
+> | $4$ | $r+3$ | $0$ | `0000` |
+> | $5$ | $r+4$ | $1$ | `0001` |
 
-- 5) ***CTR Counter Mode***
-the counter mode works incrementing the random counter using modulo 2^n 
+To encrypt $m = (m_1, \ldots, m_t)$, Alice samples $r \gets U_n$, sets $c_0 = r$, and for every $i \in \{1, \ldots, t\}$ computes:
+$$\boxed{c_i = F_k(r + i - 1) \oplus m_i}$$
+where addition is modulo $2^n$, and returns $c = (c_0, c_1, \ldots, c_t)$.
 
-\[ \begin{aligned} q_1&=F_k(r),\\ q_2&=F_k(r+1),\\ q_3&=F_k(r+2),\\ &\vdots\\ q_t&=F_k(r+t-1). \end{aligned} \]
-![[Pasted image 20261227201042.png]]
+Only a secure **PRF** is required (no $F_k^{-1}$).
+To decrypt block $i$, Bob computes:
+$$\operatorname{Dec}(k, c)_i = F_k(r + i - 1) \oplus c_i = F_k(r + i - 1) \oplus \big(F_k(r + i - 1) \oplus m_i\big) = m_i$$
 
->[!example] a little example:
->|Block|Counter|Decimal|Binary|
-> |---|---|---|---|
-> |1|\(r\)|13|1101|
-> |2|\(r+1\)|14|1110|
-> |3|\(r+2\)|15|1111|
-> |4|\(r+3\)|0|0000|
-> |5|\(r+4\)|1|0001|
+**Key properties of CTR mode:**
+- **Fully parallelizable:** both encryption and decryption are completely parallelizable because every counter $r + i - 1$ is known directly from $r$ and $i$.
+- **Precomputation:** once $r$ is chosen, the entire keystream $q_1, \ldots, q_t$ can be precomputed before the message arrives.
+- **Random access:** Bob can decrypt any single block $i$ directly without processing earlier blocks (for example, to decrypt only block $749$, he evaluates $F_k(r + 748) \oplus c_{749}$).
+- **Length bound ($t \le 2^n$):** we must keep $t \le 2^n$, because if $t > 2^n$ the modulo-$2^n$ counter wraps around and repeats an earlier counter $r + j$, reusing the same pad $F_k(r + j)$.
+  Thus a single message can have at most $n \cdot 2^n$ bits before wrap-around (and in the asymptotic CPA security model, $t = \operatorname{poly}(\lambda) \ll 2^n$).
 
-for the encryption we do this: 
-it uses a secure PRF Fk:{0,1}^n->{0,1}^n
-For every \(i\in\{1,\ldots,t\}\), she computes
-
-\[ \boxed{c_i=F_k(r+i-1)\oplus m_i} \]
-where addition is modulo 2^n
-
-and then we return c=(c0,c1,...,ct)
-
-Bob to decrypt calculate Deck(c)i=Fk(r+i-1) xor ci= Fk(r+i-1) xor Fk(r+i-1) xor mi=mi
-
-encryption and decryption are both parallelizable
-once the initial counter is setted we can precompute the keystream
-Bob can calculate only his value hypotizing random access
-
-(if bob needs block 749 it can decrypt only it adding 749)
-
-an important thing is that t should be <2^n because the timer restart and we then obtain the same Fk(r+j)
-so we can encrypt a message that has length n cdot 2^n
-
->[!info]- sbers table:
-
-|Mode|CPA-secure¹|Requires inverse|Parallel encryption|Parallel decryption|Precomputation|
-|---|---|---|---|---|---|
-|ECB|❌|Yes|✅|✅|—|
-|CBC|✅|Yes|❌|✅|❌|
-|CFB|✅|No|❌|✅|❌|
-|OFB|✅|No|❌|❌|✅|
-|CTR|✅|No|✅|✅|✅|
+> [!info]- Modes of Operation — Summary Table
+> | Mode | CPA-secure¹ | Requires inverse | Parallel encryption | Parallel decryption | Precomputation |
+> | --- | --- | --- | --- | --- | --- |
+> | **ECB** | ❌ | Yes (PRP) | ✅ | ✅ | — |
+> | **CBC** | ✅ | Yes (PRP) | ❌ | ✅ | ❌ |
+> | **CFB** | ✅ | No (PRF) | ❌ | ✅ | ❌ |
+> | **OFB** | ✅ | No (PRF) | ❌ | ❌ | ✅ |
+> | **CTR** | ✅ | No (PRF) | ✅ | ✅ | ✅ |
+>
+> ¹ Assuming a fresh uniform random IV $r \gets U_n$ per encryption and an underlying secure PRP (for CBC) or secure PRF (for CFB, OFB, CTR).

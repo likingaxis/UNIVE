@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330"
+     role="img" aria-labelledby="cfb-title cfb-desc"
+     font-family="'Segoe UI', Arial, sans-serif">
+  <title id="cfb-title">CFB Mode Encryption</title>
+  <desc id="cfb-desc">Cipher Feedback encryption: a random IV c0 is passed through PRF F_k and XORed with m1 to produce c1; c1 then feeds the next F_k evaluation to mask m2 into c2.</desc>
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#57534e"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2a9d8f"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="758" height="328" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="40" font-size="16" font-weight="700" fill="#1f1d1a">CFB Encryption</text>
+  <text x="155" y="40" font-size="15" font-weight="500" fill="#57534e">· Ciphertext feeds the next block (PRF only, no inverse)</text>
+
+  <!-- IV Pill -->
+  <rect x="36" y="72" width="114" height="44" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.5"/>
+  <text x="93" y="100" text-anchor="middle" font-size="16" font-weight="600" fill="#115e59">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan font-size="11.5" baseline-shift="sub">0</tspan> = <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan>
+  </text>
+  <text x="93" y="134" text-anchor="middle" font-size="12" fill="#1f6f66">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">r</tspan> ← <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">U</tspan><tspan font-size="9.5" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">n</tspan> (public IV)
+  </text>
+
+  <!-- IV -> F_k 1 -->
+  <line x1="150" y1="94" x2="216" y2="94" stroke="#2a9d8f" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- ==================== BLOCK 1 (cx = 272) ==================== -->
+  <rect x="224" y="72" width="96" height="44" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="272" y="100" text-anchor="middle" font-size="18" font-weight="600" fill="#312e81">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan font-size="12.5" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>
+  </text>
+
+  <line x1="272" y1="116" x2="272" y2="165" stroke="#57534e" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="286" y="148" font-size="14.5" fill="#312e81">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan font-size="10.5" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan font-size="10.5" baseline-shift="sub">0</tspan>)
+  </text>
+
+  <!-- m_1 -> XOR 1 -->
+  <rect x="116" y="168" width="76" height="42" rx="9" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.4"/>
+  <text x="154" y="195" text-anchor="middle" font-size="16" fill="#1f1d1a">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="11.5" baseline-shift="sub">1</tspan>
+  </text>
+  <line x1="192" y1="189" x2="248" y2="189" stroke="#57534e" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- XOR 1 -->
+  <circle cx="272" cy="189" r="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <line x1="264" y1="189" x2="280" y2="189" stroke="#312e81" stroke-width="1.8"/>
+  <line x1="272" y1="181" x2="272" y2="197" stroke="#312e81" stroke-width="1.8"/>
+
+  <line x1="272" y1="205" x2="272" y2="256" stroke="#57534e" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <rect x="224" y="262" width="96" height="42" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.5"/>
+  <text x="272" y="289" text-anchor="middle" font-size="16" font-weight="600" fill="#115e59">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan font-size="11.5" baseline-shift="sub">1</tspan>
+  </text>
+
+  <!-- Feedback wire c_1 -> F_k 2 -->
+  <circle cx="272" cy="233" r="4.5" fill="#2a9d8f"/>
+  <path d="M 272 233 H 424 V 94 H 560" fill="none" stroke="#2a9d8f" stroke-width="2" stroke-linejoin="round" marker-end="url(#arr-teal)"/>
+  <text x="404" y="168" text-anchor="end" font-size="15.5" font-weight="600" fill="#115e59">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan font-size="11" baseline-shift="sub">1</tspan>
+  </text>
+
+  <!-- ==================== BLOCK 2 (cx = 616) ==================== -->
+  <rect x="568" y="72" width="96" height="44" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="616" y="100" text-anchor="middle" font-size="18" font-weight="600" fill="#312e81">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan font-size="12.5" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>
+  </text>
+
+  <line x1="616" y1="116" x2="616" y2="165" stroke="#57534e" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <text x="630" y="148" font-size="14.5" fill="#312e81">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">F</tspan><tspan font-size="10.5" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">k</tspan>(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan font-size="10.5" baseline-shift="sub">1</tspan>)
+  </text>
+
+  <!-- m_2 -> XOR 2 -->
+  <rect x="460" y="168" width="76" height="42" rx="9" fill="#f5f3ef" stroke="#d6d0c4" stroke-width="1.4"/>
+  <text x="498" y="195" text-anchor="middle" font-size="16" fill="#1f1d1a">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="11.5" baseline-shift="sub">2</tspan>
+  </text>
+  <line x1="536" y1="189" x2="592" y2="189" stroke="#57534e" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- XOR 2 -->
+  <circle cx="616" cy="189" r="16" fill="#ffffff" stroke="#4338ca" stroke-width="2"/>
+  <line x1="608" y1="189" x2="624" y2="189" stroke="#312e81" stroke-width="1.8"/>
+  <line x1="616" y1="181" x2="616" y2="197" stroke="#312e81" stroke-width="1.8"/>
+
+  <line x1="616" y1="205" x2="616" y2="256" stroke="#57534e" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <rect x="568" y="262" width="96" height="42" rx="9" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.5"/>
+  <text x="616" y="289" text-anchor="middle" font-size="16" font-weight="600" fill="#115e59">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">c</tspan><tspan font-size="11.5" baseline-shift="sub">2</tspan>
+  </text>
+</svg>
