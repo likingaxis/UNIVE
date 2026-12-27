@@ -2239,3 +2239,140 @@ $$\boxed{T \approx_c P} \qquad \blacksquare$$
 > [!attention] 4-round SPRP proof
 > The $4$-round **SPRP** proof is marked as **priority D** and can be revisited later.
 
+### Modes of Operation
+modes of operation are specification on how to form an encryption scheme solving two main problems that are related for example to the PRPs
+they are defined as Fk:{0,1}^n->{0,1}^n
+but have this problems:
+- Fixed input length messages (n bits)
+- determinism, applying a permutation to a message does not ensure CPA security (giving more messages dont reveal information about them we only see the ciphertext)
+
+we extend the domain dividing the message in block of the same length n
+
+m= m1||...|m2||...||mt
+
+where mi in {0,1}^n t=poly(lambda)
+
+this construction is called VIL variable input length
+
+in the CPA security scheme the adversary sends different length of messages but in the challenge queries have to send the same t* length because sending two different length messages can reveal something like plaintext length
+
+now we will see modes of operation schemes they are 5
+
+- 1) ***ECB Electronic Codebook***
+it divides messages block and encrypt each of them using a PRP
+ci=Fl(mi) for every i in {1,...,t}
+then it returns c=(c1,...,ct)
+to prove decryption we use PRP inverse functions
+
+\[ \boxed{m_i=F_k^{-1}(c_i)} \]
+
+the correctness is that F^-1k (Fk(mi))=mi
+
+the security problem of this is that an adversary can see (because of the deterministic of the functions) the same outputs as the same messages
+
+- 2) ***CBC Cipher Block Chaining***
+
+we make the encryption of the next block depending on the previous one
+(improve this pic thanks)
+![[Pasted image 20261227192355.png]]
+
+we start by a random string r<- Un and we set up c0=r
+
+this random value is called IV initialization vector
+
+for every i in 1,..,t ci=Fk(mi xor ci-1)
+
+ci=Fk(mi xor ci-1)
+
+then we return c=(c0,...,ct) ecc...
+
+we have that IV is public but the key k is not
+
+Bob to decrypt do:
+mi=ci-1 xor Fk^-1 (ci)
+
+\[ \begin{aligned} c_{i-1}\oplus F_k^{-1}(c_i) &=c_{i-1}\oplus F_k^{-1}(F_k(m_i\oplus c_{i-1}))\\ &=c_{i-1}\oplus m_i\oplus c_{i-1}\\ &=m_i. \end{aligned} \]
+
+we can now start talking about sequential and parallelizable encryption and decryption
+in this case we have parallelizable decryption and a sequential encryption
+
+CBC security basically substitute Fk with permutations because F is a secure PRF
+and then for the PRF/PRP switching lemma we switch to a random function R
+
+so we have ci=R(mi xor ci-1)
+for the lazy sampling technique we have that every new mi xor ci-1 sample a new fresh random string, the probability of collision is negligible for polynomial block so we have negligible 
+
+for every message we sample IV we do this order because we dont want a plaintext that is based on what we sampled before
+
+- 3) ***CFB Cipher Feedback***
+the CRB is defined as ci=Fk(ci-1) xor mi
+
+so basically is like CFB but with the message xored out the Fk function
+the key is indipendent by the message mi so we can use PRF instead of PRP
+so we dont need anymore an inverse function to decrypt them
+bob just do mi=Fk(ci-1) xor (Fk(ci-1) xor mi)
+to prove security of it we just substitute Fk with a truly random function R
+ci=R(ci-1) xor mi
+
+encryption is not parallelizable but decryption is
+(also improve it)
+![[Pasted image 20261227194916.png]]
+
+- ***4) OFB Output Feedback***
+in OFB we have instead of giving in input to fk the message xor the previous Fk we put only the previous Fk and we create ciphertext base on them
+
+\[ \boxed{ \begin{aligned} q_i&=F_k(q_{i-1})\\ c_i&=q_i\oplus m_i \end{aligned} } \]
+decryption is parallelizable
+but B need to precompute all the qs to decrypt
+\[ q_0\xrightarrow{F_k}q_1\xrightarrow{F_k}q_2\xrightarrow{F_k}\cdots\xrightarrow{F_k}q_t. \]
+qi xor ci=qi xor (qi xor mi)
+the encryption is parallelizable but you need to precompute all the qs
+![[Pasted image 20261227195738.png]]
+
+the security intuition of this is that after replacing Fk with truly random functions we have like a random pad unfiformly random with q that is like a string
+so also here we take a look at collision probability
+
+- 5) ***CTR Counter Mode***
+the counter mode works incrementing the random counter using modulo 2^n 
+
+\[ \begin{aligned} q_1&=F_k(r),\\ q_2&=F_k(r+1),\\ q_3&=F_k(r+2),\\ &\vdots\\ q_t&=F_k(r+t-1). \end{aligned} \]
+![[Pasted image 20261227201042.png]]
+
+>[!example] a little example:
+>|Block|Counter|Decimal|Binary|
+> |---|---|---|---|
+> |1|\(r\)|13|1101|
+> |2|\(r+1\)|14|1110|
+> |3|\(r+2\)|15|1111|
+> |4|\(r+3\)|0|0000|
+> |5|\(r+4\)|1|0001|
+
+for the encryption we do this: 
+it uses a secure PRF Fk:{0,1}^n->{0,1}^n
+For every \(i\in\{1,\ldots,t\}\), she computes
+
+\[ \boxed{c_i=F_k(r+i-1)\oplus m_i} \]
+where addition is modulo 2^n
+
+and then we return c=(c0,c1,...,ct)
+
+Bob to decrypt calculate Deck(c)i=Fk(r+i-1) xor ci= Fk(r+i-1) xor Fk(r+i-1) xor mi=mi
+
+encryption and decryption are both parallelizable
+once the initial counter is setted we can precompute the keystream
+Bob can calculate only his value hypotizing random access
+
+(if bob needs block 749 it can decrypt only it adding 749)
+
+an important thing is that t should be <2^n because the timer restart and we then obtain the same Fk(r+j)
+so we can encrypt a message that has length n cdot 2^n
+
+>[!info]- sbers table:
+
+|Mode|CPA-secure¹|Requires inverse|Parallel encryption|Parallel decryption|Precomputation|
+|---|---|---|---|---|---|
+|ECB|❌|Yes|✅|✅|—|
+|CBC|✅|Yes|❌|✅|❌|
+|CFB|✅|No|❌|✅|❌|
+|OFB|✅|No|❌|❌|✅|
+|CTR|✅|No|✅|✅|✅|

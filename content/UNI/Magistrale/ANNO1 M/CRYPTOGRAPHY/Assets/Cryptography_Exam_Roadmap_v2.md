@@ -1,4 +1,4 @@
-# Cryptography — Exam Roadmap v2
+ # Cryptography — Exam Roadmap v2
 **6 dicembre 2026 · Copertura aggiornata il 22 dicembre · Sapienza, Prof. Daniele Venturi · Appello 12 gennaio 2027**
 
 ## 1. Obiettivo e vincoli
