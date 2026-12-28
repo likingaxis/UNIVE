@@ -2369,8 +2369,9 @@ where every addition $r + j$ is taken modulo $2^n$.
 
 > [!example] Concrete example (modulo-$2^n$ wrap-around for $n = 4$, $r = 13$)
 > With $n = 4$ (so addition is modulo $2^4 = 16$) and starting counter $r = 13 = 1101_2$, the counter wraps back to $0$ after $15$:
+>
 > | Block | Counter | Decimal | Binary |
-> | --- | --- | --- | --- |
+> | :---: | :---: | :---: | :---: |
 > | $1$ | $r$ | $13$ | `1101` |
 > | $2$ | $r+1$ | $14$ | `1110` |
 > | $3$ | $r+2$ | $15$ | `1111` |
@@ -2393,8 +2394,9 @@ $$\operatorname{Dec}(k, c)_i = F_k(r + i - 1) \oplus c_i = F_k(r + i - 1) \oplus
   Thus a single message can have at most $n \cdot 2^n$ bits before wrap-around (and in the asymptotic CPA security model, $t = \operatorname{poly}(\lambda) \ll 2^n$).
 
 > [!info]- Modes of Operation — Summary Table
-> | Mode | CPA-secure¹ | Requires inverse | Parallel encryption | Parallel decryption | Precomputation |
-> | --- | --- | --- | --- | --- | --- |
+>
+> | Mode | CPA-secure¹ | Needs $F_k^{-1}$ | Parallel Enc | Parallel Dec | Precompute |
+> | :--- | :---: | :---: | :---: | :---: | :---: |
 > | **ECB** | ❌ | Yes (PRP) | ✅ | ✅ | — |
 > | **CBC** | ✅ | Yes (PRP) | ❌ | ✅ | ❌ |
 > | **CFB** | ✅ | No (PRF) | ❌ | ✅ | ❌ |
@@ -2402,3 +2404,127 @@ $$\operatorname{Dec}(k, c)_i = F_k(r + i - 1) \oplus c_i = F_k(r + i - 1) \oplus
 > | **CTR** | ✅ | No (PRF) | ✅ | ✅ | ✅ |
 >
 > ¹ Assuming a fresh uniform random IV $r \gets U_n$ per encryption and an underlying secure PRP (for CBC) or secure PRF (for CFB, OFB, CTR).
+
+### CPA Security of CTR Mode
+
+**Theorem (VIL-CPA Security of CTR Mode).**
+Let $\mathcal{F} = \{F_k : \{0,1\}^n \to \{0,1\}^n\}_{k \in \{0,1\}^\lambda}$ be a secure PRF family with block length $n = n(\lambda)$ such that $2^{-n} = \operatorname{negl}(\lambda)$.
+Then **CTR mode** with fresh uniform initial counters $r \gets U_n$ is a **VIL-CPA-secure** encryption scheme: for every PPT adversary $\mathcal{A}$,
+$$G_0 := \mathsf{Game}^{\mathrm{CPA}}_{\mathrm{CTR},\mathcal{A}}(\lambda, 0) \approx_c \mathsf{Game}^{\mathrm{CPA}}_{\mathrm{CTR},\mathcal{A}}(\lambda, 1) =: G_1$$
+Here $\lambda$ is the security parameter, from which the block length $n(\lambda)$ and polynomial query/message lengths $t(\lambda)$ are parameterized.
+
+**Proof.**
+To prove $G_0 \approx_c G_1$, we introduce three intermediate hybrids $H_0, H_2, H_1$ forming the chain:
+$$\boxed{G_0 \approx_c H_0 \approx_s H_2 \approx_s H_1 \approx_c G_1}$$
+
+#### Hybrid Definitions
+
+- **Real game $G_b$ ($b \in \{0,1\}$):**
+  The challenger $\mathcal{C}$ samples $k \gets U_\lambda$.
+  The adversary $\mathcal{A}$ may issue adaptive encryption queries for variable-length messages $m = (m_1, \ldots, m_t)$ with $t = \operatorname{poly}(\lambda)$.
+  For each query, $\mathcal{C}$ samples a fresh uniform counter $r \gets U_n$ and returns:
+  $$c_0 = r, \qquad c_1 = F_k(r) \oplus m_1, \qquad \ldots, \qquad c_t = F_k(r + t - 1) \oplus m_t$$
+  where all additions are modulo $2^n$.
+  For the challenge query, $\mathcal{A}$ submits two messages of the **same** block length $t^*$:
+  $$\begin{aligned}
+  m_0^* &= (m_{0,1}^*, \ldots, m_{0,t^*}^*), \\
+  m_1^* &= (m_{1,1}^*, \ldots, m_{1,t^*}^*).
+  \end{aligned}$$
+  The challenger samples $r^* \gets U_n$ and encrypts $m_b^*$ using $c_0^* = r^*$ and $c_i^* = F_k(r^* + i - 1) \oplus m_{b,i}^*$.
+  Afterward, $\mathcal{A}$ may continue making adaptive encryption queries and finally outputs a guess $b' \in \{0,1\}$.
+- **Ideal-function hybrid $H_b$ ($b \in \{0,1\}$):**
+  Identical to $G_b$, except that $F_k$ is replaced by a single truly random function $R \gets \mathcal{R}(n, n)$ (implemented via lazy sampling).
+  Ordinary encryption queries receive $c_i = R(r + i - 1) \oplus m_i$, and the challenge query receives $c_i^* = R(r^* + i - 1) \oplus m_{b,i}^*$.
+  Because the **same** function $R$ answers both the ordinary queries and the challenge query, counter collisions between them can trigger an **overlap** (analyzed in Step 2).
+- **Random-challenge hybrid $H_2$:**
+  Identical to $H_0$ and $H_1$ on all ordinary encryption queries (using $R \gets \mathcal{R}(n, n)$), except that on the challenge query it ignores $(m_0^*, m_1^*)$ and outputs a completely uniform random ciphertext:
+  $$c^* = (c_0^*, c_1^*, \ldots, c_{t^*}^*) \gets U_{n(t^*+1)}$$
+  Notice that $H_2$ does not depend on the bit $b$ at all.
+
+#### Step 1: $G_b \approx_c H_b$ (PRF Security)
+
+Fix $b \in \{0,1\}$ in advance (before the game begins).
+We want to show $G_b \approx_c H_b$ assuming $\mathcal{F}$ is a secure PRF ($F_k \approx_c R$).
+
+Suppose for contradiction that there exists a PPT adversary $\mathcal{A}$ with non-negligible distinguishing advantage:
+$$\big|\Pr[G_b = 1] - \Pr[H_b = 1]\big| = \varepsilon(\lambda)$$
+We construct a PPT reduction $\mathcal{B}^{\mathcal{O}}(1^\lambda)$ against the PRF challenger $\mathcal{C}$, whose oracle is either $\mathcal{O} = F_k$ ($k \gets U_\lambda$) or $\mathcal{O} = R$ ($R \gets \mathcal{R}(n, n)$):
+1. $\mathcal{B}$ fixes $b \in \{0,1\}$ before starting $\mathcal{A}$ and runs $\mathcal{A}$ internally.
+2. Whenever $\mathcal{A}$ makes an encryption query $m = (m_1, \ldots, m_t)$, $\mathcal{B}$ samples a fresh $r \gets U_n$, sets $c_0 = r$, queries $\mathcal{O}(r + i - 1 \bmod 2^n)$ for every $i \in \{1, \ldots, t\}$, sets $c_i = m_i \oplus \mathcal{O}(r + i - 1)$, and returns $c = (c_0, c_1, \ldots, c_t)$.
+3. When $\mathcal{A}$ submits the challenge pair $(m_0^*, m_1^*)$ of length $t^*$, $\mathcal{B}$ samples $r^* \gets U_n$, sets $c_0^* = r^*$, computes for every $i \in \{1, \ldots, t^*\}$:
+   $$c_i^* = m_{b,i}^* \oplus \mathcal{O}(r^* + i - 1)$$
+   and returns $c^* = (c_0^*, c_1^*, \ldots, c_{t^*}^*)$.
+4. When $\mathcal{A}$ outputs its guess $b' \in \{0,1\}$, $\mathcal{B}$ forwards the same bit $b'$ to $\mathcal{C}$.
+
+![[CR_UNICO_ctr_cpa_reduction.svg|660]]
+
+By construction, $\mathcal{B}$ simulates $G_b$ perfectly when $\mathcal{O} = F_k$, and simulates $H_b$ perfectly when $\mathcal{O} = R$:
+$$\Pr\big[\mathcal{B}^{F_k}(1^\lambda) = 1\big] = \Pr[G_b = 1], \qquad \Pr\big[\mathcal{B}^{R}(1^\lambda) = 1\big] = \Pr[H_b = 1]$$
+Therefore, $\mathcal{B}$'s advantage in the PRF game is:
+$$\boxed{\operatorname{Adv}^{\mathrm{PRF}}_{\mathcal{F},\mathcal{B}}(\lambda) = \big|\Pr\big[\mathcal{B}^{F_k}(1^\lambda) = 1\big] - \Pr\big[\mathcal{B}^{R}(1^\lambda) = 1\big]\big| = \varepsilon(\lambda)}$$
+Because $\mathcal{A}$ is PPT (making polynomially many queries of polynomial block length), $\mathcal{B}$ performs only polynomially many counter draws, oracle calls, and XORs, so $\mathcal{B}$ is also PPT.
+Since $\varepsilon(\lambda)$ is non-negligible, $\mathcal{B}$ breaks the PRF security of $\mathcal{F}$, a contradiction.
+Hence $G_b \approx_c H_b$ for each $b \in \{0,1\}$ (the same reduction works for either choice of $b$ fixed beforehand).
+
+#### Step 2: $H_b \approx_s H_2$ (Overlap Analysis)
+
+Now consider an adversary $\mathcal{A}$ that may be **computationally unbounded**, restricted only to making at most $q = \operatorname{poly}(\lambda)$ ordinary encryption queries of polynomial block lengths $t_1, \ldots, t_q$ and a challenge query of block length $t^*$.
+Define the common polynomial upper bound:
+$$Q(\lambda) := \max\{q, t^*, t_1, \ldots, t_q\} = \operatorname{poly}(\lambda)$$
+For each ordinary encryption query $i \in \{1, \ldots, q\}$ with initial counter $r_i \gets U_n$ and block length $t_i$, let $S_i$ be its set of counter inputs (modulo $2^n$):
+$$S_i := \{r_i, r_i + 1, \ldots, r_i + t_i - 1\}$$
+Similarly, for the challenge query with initial counter $r^* \gets U_n$ and block length $t^*$, define:
+$$S^* := \{r^*, r^* + 1, \ldots, r^* + t^* - 1\}$$
+Define the bad event $\mathrm{OVERLAP}$ as the event that at least one ordinary encryption query shares a counter input with the challenge query:
+$$\boxed{\mathrm{OVERLAP} := \big\{\exists i \in \{1, \ldots, q\} : S_i \cap S^* \neq \emptyset\big\}}$$
+
+> [!example] Why different starting counters can still collide
+> Even when $r_i \neq r^*$, incrementing counters modulo $2^n$ can cause two queries to land on the exact same input to $R(\cdot)$ at different block positions.
+> For instance, if ordinary query $i$ starts at $r_i = 10$ (length $6$) and the challenge starts at $r^* = 14$, then **block $5$ of query $i$** ($r_i + 4 = 14$) and **block $1$ of the challenge** ($r^* = 14$) feed the exact same input $14$ into $R$.
+> Both blocks therefore reuse the same pad $R(14)$:
+> $$c_{i,5} = R(14) \oplus m_{i,5}, \qquad c_1^* = R(14) \oplus m_{b,1}^*$$
+> XORing the two ciphertext blocks cancels $R(14)$ and yields $c_{i,5} \oplus c_1^* = m_{i,5} \oplus m_{b,1}^*$, immediately exposing $m_{b,1}^*$ (just like one-time pad key reuse).
+
+![[CR_UNICO_ctr_overlap_window.svg|660]]
+
+**Coupling argument:**
+Couple $H_b$ and $H_2$ so that both experiments share the exact same internal randomness for $\mathcal{A}$, the same initial counters $(r_1, \ldots, r_q, r^*)$, and the same lazy-sampled evaluations of $R$ on all ordinary encryption queries.
+Since $t^* \le Q < 2^n$ (for sufficiently large $\lambda$), all $t^*$ counters inside $S^*$ are mutually distinct.
+Whenever $\overline{\mathrm{OVERLAP}}$ occurs, none of the challenge inputs $r^*, r^* + 1, \ldots, r^* + t^* - 1$ is ever queried in any ordinary encryption query, so lazy sampling draws fresh independent uniform pads:
+$$R(r^*), R(r^* + 1), \ldots, R(r^* + t^* - 1) \sim U_{n \cdot t^*}$$
+XORing $m_{b,j}^*$ with an independent uniform pad produces an independent uniform block $c_j^* \sim U_n$ (together with $c_0^* = r^* \sim U_n$), making the joint view of $\mathcal{A}$ in $H_b$ identical to its view in $H_2$.
+By the coupling lemma:
+$$\boxed{\operatorname{SD}(H_b, H_2) \le \Pr[\mathrm{OVERLAP}]}$$
+
+**Bounding $\Pr[\mathrm{OVERLAP}]$:**
+Since $t_i \le Q$ and $t^* \le Q$, enlarging every counter set to the full length-$Q$ window can only increase the chance of intersection:
+$$\tilde{S}_i := \{r_i, r_i + 1, \ldots, r_i + Q - 1\}, \qquad \tilde{S}^* := \{r^*, r^* + 1, \ldots, r^* + Q - 1\}$$
+Let $\mathrm{OVERLAP}_i := \{\tilde{S}_i \cap \tilde{S}^* \neq \emptyset\}$.
+Two consecutive windows of length $Q$ modulo $2^n$ intersect if and only if $r_i$ starts within $Q - 1$ steps before or after $r^*$:
+$$\mathrm{OVERLAP}_i \iff r_i \in \{r^* - (Q - 1), \ldots, r^* + (Q - 1)\} \pmod{2^n}$$
+Counting the bad starting values around $r^*$:
+$$\underbrace{(Q - 1)}_{\text{before } r^*} + \underbrace{1}_{r^*} + \underbrace{(Q - 1)}_{\text{after } r^*} = 2Q - 1$$
+Assuming $2Q \le 2^n$ (equivalently $Q \le 2^{n-1}$, i.e., each window spans at most half the counter space, which holds for all sufficiently large $\lambda$ since $Q = \operatorname{poly}(\lambda)$ and $2^{-n} = \operatorname{negl}(\lambda)$), these $2Q - 1$ residues modulo $2^n$ are distinct and strictly fewer than $2^n$.
+Whether query $i$ occurs before the challenge (so $r^*$ is sampled uniformly given $r_i$) or after the challenge (so $r_i$ is sampled uniformly given $r^*$), the freshly sampled uniform counter lands in the $2Q - 1$ bad positions with probability:
+$$\boxed{\Pr[\mathrm{OVERLAP}_i] \le \frac{2Q - 1}{2^n}}$$
+Applying the union bound over all $q$ ordinary encryption queries (and using $q \le Q$ and $2Q - 1 < 2Q$):
+$$\Pr[\mathrm{OVERLAP}] \le \sum_{i=1}^{q} \Pr[\mathrm{OVERLAP}_i] \le \frac{q(2Q - 1)}{2^n} \le \frac{2Q^2}{2^n}$$
+Because $Q(\lambda) = \operatorname{poly}(\lambda)$ and $2^{-n} = \operatorname{negl}(\lambda)$, the bound $\frac{2Q^2}{2^n}$ is negligible:
+$$\boxed{\operatorname{SD}(H_b, H_2) \le \Pr[\mathrm{OVERLAP}] \le \frac{2Q^2}{2^n} = \operatorname{negl}(\lambda)}$$
+Therefore:
+$$\boxed{H_b \approx_s H_2}$$
+
+#### Putting Everything Together
+
+Combining Step 1 (for $b = 0$ and $b = 1$) and Step 2 (noting that $|\Pr[H_b = 1] - \Pr[H_2 = 1]| \le \operatorname{SD}(H_b, H_2)$) via the triangle inequality:
+$$\begin{aligned}
+\big|\Pr[G_0 = 1] - \Pr[G_1 = 1]\big| &\le \big|\Pr[G_0 = 1] - \Pr[H_0 = 1]\big| \\
+&\quad + \big|\Pr[H_0 = 1] - \Pr[H_2 = 1]\big| \\
+&\quad + \big|\Pr[H_2 = 1] - \Pr[H_1 = 1]\big| \\
+&\quad + \big|\Pr[H_1 = 1] - \Pr[G_1 = 1]\big| \\
+&\le \operatorname{negl}_1(\lambda) + \frac{2Q^2}{2^n} + \frac{2Q^2}{2^n} + \operatorname{negl}_2(\lambda) \\
+&= \operatorname{negl}(\lambda)
+\end{aligned}$$
+Hence:
+$$\boxed{G_0 \approx_c G_1} \qquad \blacksquare$$
+Therefore, **CTR mode is VIL-CPA-secure** under the PRF security assumption.
