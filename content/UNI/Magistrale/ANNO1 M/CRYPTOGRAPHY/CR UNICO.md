@@ -2580,3 +2580,18 @@ UF-CMA doesnt prevent replay attacks: the adversary can send 10 times the same m
 >\[ \Pr[\text{success}]=\frac{r}{2^\lambda}. \]
 
 
+the previous described is the weakest
+
+##### The stronger
+the stronger is defined like the weakiest but in the query update of the challenger for a query mi
+\[ \tau_i\gets\mathrm{Tag}(K,m_i) \]
+\[ Q\gets Q\cup\{(m_i,\tau_i)\}. \]
+
+and so changes also the winning condition
+\[ \boxed{ \mathrm{Vrfy}(K,m^*,\tau^*)=1 \quad\land\quad (m^*,\tau^*)\notin Q } \]
+
+and we also know that Strong UF-CMA=> Weak UF-CMA
+(this implication works if the first is true)
+
+determinism doesnt mean bijective function
+
