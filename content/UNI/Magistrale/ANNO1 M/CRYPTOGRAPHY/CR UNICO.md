@@ -2528,3 +2528,55 @@ $$\begin{aligned}
 Hence:
 $$\boxed{G_0 \approx_c G_1} \qquad \blacksquare$$
 Therefore, **CTR mode is VIL-CPA-secure** under the PRF security assumption.
+### UF-CMA Security
+we previously studied that in cryptography there are three properties:
+- confidentiality: only authorized ones can read the message
+- integrity: the message sent has not been modified
+- authenticity: the message originates from someone possessing the secret key
+
+in the previous topic we already studied MAC that is able to guarantee integrity and authenticity in an informatic-theoretical setting
+
+Alice and Bob share a secret key K in K
+alice send a message m in M and compute the tag tao<-Tag(K,m) and send (m,tao) to bob
+Bob receives (m',tao') they are ' because maybe they can be changed and do the verify function \[ \mathrm{Vrfy}(K,m',\tau') \in \{0,1\} \] that for example is computing the same Tag function with and compare it to tao'
+the correctness require that a real tag is accepted with probability that is 1
+\[ \Pr[\mathrm{Vrfy}(K,m,\mathrm{Tag}(K,m))=1]=1 \]
+
+for every \(K\in\mathcal K\) and \(m\in\mathcal M\).
+
+this is the MAC but we want to define it in a more realistical way
+the UF-CMA security stands for unforgeability under chosen-message attack
+
+it permit to us to have a security with an existential unforgeability because it can try only atleast a single fresh message
+
+let pi=(Tag,Vrfy) a MAC scheme with key space K message space M and tag space Tao all parametrized by the security parameter lambda
+
+we define a security game where the adversary A PPT wins against a challenger C if
+1. **Validity:** \(\mathrm{Vrfy}(K,m^*,\tau^*)=1\).
+2. **Freshness:** \(m^*\notin Q\), where \(Q\) is the set of previously queried messages.
+
+\(\mathsf{Game}^{\mathrm{ufcma}}_{\Pi,\mathcal A}(\lambda)\)
+
+the challenger samples a secret key K<-dollar K and Q<- empty set
+
+the adversary A has oracle access to Tag(K,.)
+
+it makes polynomially q queries choosing a message mi in M and receiving the query oracle answer tag computed by C
+then we pass to a phase that consist in the forgery attempt
+
+the adversary outputs (m*,tao*) in M x Tao
+
+with a winning condition(the game output 1) that is only if
+\[ \underbrace{\mathrm{Vrfy}(K,m^*,\tau^*)=1}_{\text{Validity}} \quad\land\quad \underbrace{m^*\notin Q}_{\text{Freshness}}. \]
+
+so a MAC scheme is UF-CMA secure if fore very adversary A PPT there exist a negligible function negl such that
+\[ \boxed{ \Pr\left[ \mathsf{Game}^{\mathrm{ufcma}}_{\Pi,\mathcal A}(\lambda)=1 \right] \leq \mathrm{negl}(\lambda) } \]
+
+we dont need to eliminate random guessing because for the entire tag the probability is 1/2^lambda the adversary should randomly guess not only a bit but the entire string
+
+UF-CMA doesnt prevent replay attacks: the adversary can send 10 times the same message for example to send 100$
+
+>[!attention] having a scheme that admit more tags for a single message increase the proability of guessing of the adversary infact 
+>\[ \Pr[\text{success}]=\frac{r}{2^\lambda}. \]
+
+
