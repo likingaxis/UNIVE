@@ -2528,70 +2528,155 @@ $$\begin{aligned}
 Hence:
 $$\boxed{G_0 \approx_c G_1} \qquad \blacksquare$$
 Therefore, **CTR mode is VIL-CPA-secure** under the PRF security assumption.
-### UF-CMA Security
-we previously studied that in cryptography there are three properties:
-- confidentiality: only authorized ones can read the message
-- integrity: the message sent has not been modified
-- authenticity: the message originates from someone possessing the secret key
 
-in the previous topic we already studied MAC that is able to guarantee integrity and authenticity in an informatic-theoretical setting
+## Computational MACs and UF-CMA Security
 
-Alice and Bob share a secret key K in K
-alice send a message m in M and compute the tag tao<-Tag(K,m) and send (m,tao) to bob
-Bob receives (m',tao') they are ' because maybe they can be changed and do the verify function \[ \mathrm{Vrfy}(K,m',\tau') \in \{0,1\} \] that for example is computing the same Tag function with and compare it to tao'
-the correctness require that a real tag is accepted with probability that is 1
-\[ \Pr[\mathrm{Vrfy}(K,m,\mathrm{Tag}(K,m))=1]=1 \]
+Recall the three core security goals in cryptography:
+- **Confidentiality:** only authorized parties can read the message.
+- **Integrity:** the received message has not been altered in transit.
+- **Authenticity:** the message genuinely originates from a party holding the secret key.
 
-for every \(K\in\mathcal K\) and \(m\in\mathcal M\).
+Earlier we studied **Message Authentication Codes (MACs)** in the information-theoretic setting to guarantee integrity and authenticity.
+Alice and Bob share a secret key $K \in \mathcal{K}$.
+To authenticate a message $m \in \mathcal{M}$, Alice computes a tag $\tau \gets \operatorname{Tag}(K, m)$ and sends $(m, \tau)$ to Bob.
+Bob receives $(m', \tau')$ (primed because an adversary may have modified them on the channel) and runs the verification algorithm:
+$$\operatorname{Vrfy}(K, m', \tau') \in \{0,1\}$$
+(for example, recomputing $\operatorname{Tag}(K, m')$ and checking whether it equals $\tau'$).
+**Correctness** requires that every honestly generated tag is always accepted:
+$$\Pr\big[\operatorname{Vrfy}(K, m, \operatorname{Tag}(K, m)) = 1\big] = 1 \qquad \forall K \in \mathcal{K}, \; \forall m \in \mathcal{M}$$
 
-this is the MAC but we want to define it in a more realistical way
-the UF-CMA security stands for unforgeability under chosen-message attack
+### Weak UF-CMA Security
 
-it permit to us to have a security with an existential unforgeability because it can try only atleast a single fresh message
+To model realistic active attackers in the computational setting, we define **UF-CMA** (**existential unforgeability under chosen-message attack**).
+"Existential" means that the adversary wins as soon as it can forge a valid tag for **even a single fresh message** $m^* \notin Q$ of its own choice.
 
-let pi=(Tag,Vrfy) a MAC scheme with key space K message space M and tag space Tao all parametrized by the security parameter lambda
+Let $\Pi = (\operatorname{Tag}, \operatorname{Vrfy})$ be a MAC scheme with key space $\mathcal{K}$, message space $\mathcal{M}$, and tag space $\mathcal{T}$ parameterized by the security parameter $\lambda$.
+Consider the security game $\mathsf{Game}^{\mathrm{ufcma}}_{\Pi,\mathcal{A}}(\lambda)$ between a PPT adversary $\mathcal{A}$ and a challenger $\mathcal{C}$:
+1. $\mathcal{C}$ samples a secret key $K \gets \mathcal{K}$ and initializes the query set $Q \gets \emptyset$.
+2. $\mathcal{A}$ gets oracle access to $\operatorname{Tag}(K, \cdot)$ and makes $q = \operatorname{poly}(\lambda)$ adaptive queries: on each query $m_i \in \mathcal{M}$, $\mathcal{C}$ returns $\tau_i \gets \operatorname{Tag}(K, m_i)$ and updates $Q \gets Q \cup \{m_i\}$.
+3. In the forgery phase, $\mathcal{A}$ outputs a pair $(m^*, \tau^*) \in \mathcal{M} \times \mathcal{T}$.
+4. The game outputs $1$ ($\mathcal{A}$ wins) if and only if both conditions hold:
+$$\underbrace{\operatorname{Vrfy}(K, m^*, \tau^*) = 1}_{\text{Validity}} \quad\land\quad \underbrace{m^* \notin Q}_{\text{Freshness}}$$
 
-we define a security game where the adversary A PPT wins against a challenger C if
-1. **Validity:** \(\mathrm{Vrfy}(K,m^*,\tau^*)=1\).
-2. **Freshness:** \(m^*\notin Q\), where \(Q\) is the set of previously queried messages.
+![[CR_UNICO_ufcma_game.svg|640]]
 
-\(\mathsf{Game}^{\mathrm{ufcma}}_{\Pi,\mathcal A}(\lambda)\)
+**Definition (Weak UF-CMA Security).**
+A MAC scheme $\Pi = (\operatorname{Tag}, \operatorname{Vrfy})$ is **UF-CMA secure** if for every PPT adversary $\mathcal{A}$ there exists a negligible function $\operatorname{negl}(\cdot)$ such that:
+$$\boxed{\Pr\Big[\mathsf{Game}^{\mathrm{ufcma}}_{\Pi,\mathcal{A}}(\lambda) = 1\Big] \le \operatorname{negl}(\lambda)}$$
 
-the challenger samples a secret key K<-dollar K and Q<- empty set
+**Two key remarks:**
+- **No $\frac{1}{2}$ guessing baseline:** unlike CPA or PRF indistinguishability games (where guessing a single bit succeeds with probability $1/2$), forging a tag requires guessing an entire valid tag string in $\mathcal{T}$ (e.g., probability $1/2^\lambda$ for a unique $\lambda$-bit tag), which is already negligible.
+- **No protection against replay attacks:** UF-CMA does *not* stop an adversary from resending a previously observed valid pair $(m, \tau)$—for example, replaying *"transfer \$100"* ten times—because $m$ was already authenticated. Replay prevention must be handled at the application layer (e.g., with sequence numbers or nonces).
 
-the adversary A has oracle access to Tag(K,.)
+> [!attention] Multiple valid tags increase the guessing probability
+> If a scheme admits $r$ distinct valid tags for a single message out of a tag space of size $2^\lambda$, a random guess succeeds with probability:
+> $$\Pr[\text{success}] = \frac{r}{2^\lambda}$$
+> Thus, allowing too many valid tags per message degrades unforgeability.
 
-it makes polynomially q queries choosing a message mi in M and receiving the query oracle answer tag computed by C
-then we pass to a phase that consist in the forgery attempt
+### Strong UF-CMA Security
 
-the adversary outputs (m*,tao*) in M x Tao
+The previous definition is called **Weak UF-CMA** because freshness only forbids reusing a queried *message* $m^*$.
+In **Strong UF-CMA**, the challenger records message–tag *pairs* on every query:
+$$\tau_i \gets \operatorname{Tag}(K, m_i), \qquad Q_{\mathrm{pairs}} \gets Q_{\mathrm{pairs}} \cup \{(m_i, \tau_i)\}$$
+and the adversary wins if and only if it produces a valid **fresh pair** (even for a previously queried message $m^* = m_i$, as long as $\tau^* \neq \tau_i$):
+$$\boxed{\operatorname{Vrfy}(K, m^*, \tau^*) = 1 \quad\land\quad (m^*, \tau^*) \notin Q_{\mathrm{pairs}}}$$
 
-with a winning condition(the game output 1) that is only if
-\[ \underbrace{\mathrm{Vrfy}(K,m^*,\tau^*)=1}_{\text{Validity}} \quad\land\quad \underbrace{m^*\notin Q}_{\text{Freshness}}. \]
+Every weak forgery ($m^* \notin Q_{\mathrm{messages}}$) automatically satisfies $(m^*, \tau^*) \notin Q_{\mathrm{pairs}}$, so any adversary winning the weak game also wins the strong game ($\Pr[\text{win weak}] \le \Pr[\text{win strong}]$).
+Therefore:
+$$\boxed{\text{Strong UF-CMA} \implies \text{Weak UF-CMA}}$$
 
-so a MAC scheme is UF-CMA secure if fore very adversary A PPT there exist a negligible function negl such that
-\[ \boxed{ \Pr\left[ \mathsf{Game}^{\mathrm{ufcma}}_{\Pi,\mathcal A}(\lambda)=1 \right] \leq \mathrm{negl}(\lambda) } \]
+#### Deterministic MACs with Canonical Verification
 
-we dont need to eliminate random guessing because for the entire tag the probability is 1/2^lambda the adversary should randomly guess not only a bit but the entire string
+Note that a deterministic $\operatorname{Tag}(K, \cdot)$ need **not** be bijective (different messages may map to the same tag); determinism only ensures that each fixed $(K, m)$ has a single tag output.
+Suppose $\Pi$ is a **deterministic MAC** with **canonical verification**:
+$$\operatorname{Vrfy}(K, m, \tau) = 1 \iff \tau = \operatorname{Tag}(K, m)$$
+Then for every fixed key $K$ and message $m$, there exists **exactly one** valid tag.
+In this case, both notions coincide:
+$$\boxed{\text{Weak UF-CMA} \iff \text{Strong UF-CMA}}$$
 
-UF-CMA doesnt prevent replay attacks: the adversary can send 10 times the same message for example to send 100$
+**Proof ($\text{Weak} \implies \text{Strong}$).**
+We already know $\text{Strong} \implies \text{Weak}$.
+For the reverse direction, we show that every winning forgery in the Strong UF-CMA game is also a winning forgery in the Weak UF-CMA game.
+Suppose an adversary outputs $(m^*, \tau^*)$ winning the Strong UF-CMA game:
+$$(m^*, \tau^*) \notin Q_{\mathrm{pairs}} \qquad\text{and}\qquad \operatorname{Vrfy}(K, m^*, \tau^*) = 1$$
+We want to show that $m^* \notin Q_{\mathrm{messages}}$.
+Assume for contradiction that $m^* \in Q_{\mathrm{messages}}$; then there was a previous query $m_i = m^*$ for which the challenger returned:
+$$\tau_i = \operatorname{Tag}(K, m_i)$$
+Because $\operatorname{Tag}$ is deterministic and verification is canonical, validity of $(m^*, \tau^*)$ forces:
+$$\tau^* = \operatorname{Tag}(K, m^*) = \operatorname{Tag}(K, m_i) = \tau_i$$
+Consequently:
+$$(m^*, \tau^*) = (m_i, \tau_i) \in Q_{\mathrm{pairs}}$$
+which contradicts $(m^*, \tau^*) \notin Q_{\mathrm{pairs}}$.
+Thus $m^* \notin Q_{\mathrm{messages}}$, so every strong forgery is already a weak forgery. $\square$
 
->[!attention] having a scheme that admit more tags for a single message increase the proability of guessing of the adversary infact 
->\[ \Pr[\text{success}]=\frac{r}{2^\lambda}. \]
+### Constructing MACs from PRFs
 
+Ideally, we would authenticate messages using a truly random function $R : \{0,1\}^n \to \{0,1\}^n$ via $\tau = R(m)$: every fresh message $m^* \notin Q$ would have a completely independent random tag that no adversary could predict, while previously queried messages remain deterministic.
+Because storing a truly random function takes exponential space, we replace $R$ with a **secure PRF**.
 
-the previous described is the weakest
+#### Construction
 
-##### The stronger
-the stronger is defined like the weakiest but in the query update of the challenger for a query mi
-\[ \tau_i\gets\mathrm{Tag}(K,m_i) \]
-\[ Q\gets Q\cup\{(m_i,\tau_i)\}. \]
+Let $\mathcal{F} = \{F_K : \{0,1\}^n \to \{0,1\}^n\}_{K \in \{0,1\}^\lambda}$ be a secure PRF family with $n = n(\lambda)$ such that $2^{-n} = \operatorname{negl}(\lambda)$.
+Define the fixed-input-length MAC scheme $\Pi = (\operatorname{Tag}, \operatorname{Vrfy})$ with:
+- **Key space:** $\mathcal{K} = \{0,1\}^\lambda$ (key sampled as $K \gets U_\lambda$)
+- **Message space:** $\mathcal{M} = \{0,1\}^n$
+- **Tag space:** $\mathcal{T} = \{0,1\}^n$
 
-and so changes also the winning condition
-\[ \boxed{ \mathrm{Vrfy}(K,m^*,\tau^*)=1 \quad\land\quad (m^*,\tau^*)\notin Q } \]
+Tag generation and canonical verification are defined by:
+$$\boxed{\operatorname{Tag}(K, m) = F_K(m)}$$
+$$\operatorname{Vrfy}(K, m, \tau) = \begin{cases} 1 & \text{if } F_K(m) = \tau, \\ 0 & \text{otherwise.} \end{cases}$$
 
-and we also know that Strong UF-CMA=> Weak UF-CMA
-(this implication works if the first is true)
+#### Theorem: PRF-MAC is UF-CMA Secure
 
-determinism doesnt mean bijective function
+**Theorem.**
+If $\mathcal{F} = \{F_K : \{0,1\}^n \to \{0,1\}^n\}_{K \in \{0,1\}^\lambda}$ is a secure PRF family with $2^{-n} = \operatorname{negl}(\lambda)$, then $\Pi = (\operatorname{Tag}, \operatorname{Vrfy})$ with $\operatorname{Tag}(K, m) = F_K(m)$ is **UF-CMA secure** (and hence also **Strong UF-CMA secure**).
 
+**Proof.**
+Fix any PPT adversary $\mathcal{A}$, and define two games:
+- **Real game $G(\lambda) := \mathsf{Game}^{\mathrm{ufcma}}_{\Pi,\mathcal{A}}(\lambda)$:** the challenger answers tag queries with $F_K(\cdot)$ and accepts $(m^*, \tau^*)$ iff $m^* \notin Q \land F_K(m^*) = \tau^*$.
+- **Hybrid game $H(\lambda)$:** identical to $G(\lambda)$, except that $F_K(\cdot)$ is replaced by a truly random function $R \gets \mathcal{R}(n, n)$, so the challenger accepts $(m^*, \tau^*)$ iff $m^* \notin Q \land R(m^*) = \tau^*$.
+
+We prove the theorem in two steps:
+1. Bound the forgery probability in the ideal game: $\Pr[H(\lambda) = 1] \le 2^{-n} = \operatorname{negl}(\lambda)$ (even for a computationally unbounded adversary).
+2. Show computational indistinguishability of the two games: $G(\lambda) \approx_c H(\lambda)$ by reduction to PRF security.
+
+**Step 1: Forgery probability in the hybrid game $H(\lambda)$.**
+Consider any adversary $\mathcal{A}$ (even computationally unbounded) interacting with $R \gets \mathcal{R}(n, n)$ in $H(\lambda)$.
+Since winning requires $m^* \notin Q$, the challenger has never revealed $R(m^*)$ during the query phase.
+Because $R$ is a truly random function, the value $R(m^*)$ is uniformly distributed over $\{0,1\}^n$ and completely independent of all previous oracle answers $\{R(m_i)\}_{m_i \in Q}$.
+Even if $\mathcal{A}$ queried every other message in $\{0,1\}^n \setminus \{m^*\}$, its best strategy is a blind guess of $R(m^*)$, so:
+$$\boxed{\Pr[H(\lambda) = 1] \le 2^{-n} = \operatorname{negl}(\lambda)}$$
+
+**Step 2: Indistinguishability $G(\lambda) \approx_c H(\lambda)$ via PRF reduction.**
+- **Hypothesis:** $\mathcal{F}$ is a secure PRF family, so for every PPT distinguisher $\mathcal{B}$, $\big|\Pr[\mathcal{B}^{F_K}(1^\lambda) = 1] - \Pr[\mathcal{B}^{R}(1^\lambda) = 1]\big| \le \operatorname{negl}(\lambda)$.
+- **Thesis:** $G(\lambda) \approx_c H(\lambda)$.
+
+Suppose for contradiction that there exists a PPT UF-CMA adversary $\mathcal{A}$ whose winning probabilities in $G(\lambda)$ and $H(\lambda)$ differ by a non-negligible amount:
+$$\big|\Pr[G(\lambda) = 1] - \Pr[H(\lambda) = 1]\big| = \varepsilon(\lambda)$$
+We construct a PPT reduction $\mathcal{B}^{\mathcal{O}}(1^\lambda)$ against the PRF challenger $\mathcal{C}$, whose oracle is:
+$$\mathcal{O}(\cdot) = \begin{cases} F_K(\cdot) & \text{in the Real world } (K \gets U_\lambda), \\ R(\cdot) & \text{in the Random world } (R \gets \mathcal{R}(n, n)). \end{cases}$$
+$\mathcal{B}$ runs $\mathcal{A}$ internally as follows:
+1. Initialize $Q \gets \emptyset$ and start $\mathcal{A}(1^\lambda)$.
+2. Whenever $\mathcal{A}$ adaptively queries a message $m_i \in \{0,1\}^n$, $\mathcal{B}$ sends $m_i$ to $\mathcal{O}$, receives $\tau_i = \mathcal{O}(m_i)$, updates $Q \gets Q \cup \{m_i\}$, and returns $\tau_i$ to $\mathcal{A}$.
+3. When $\mathcal{A}$ outputs its forgery $(m^*, \tau^*)$, $\mathcal{B}$ queries $\mathcal{O}(m^*)$ once to verify the tag and outputs:
+$$\mathcal{B}^{\mathcal{O}}(1^\lambda) = \begin{cases} 1 & \text{if } m^* \notin Q \land \mathcal{O}(m^*) = \tau^*, \\ 0 & \text{otherwise.} \end{cases}$$
+
+![[CR_UNICO_prf_mac_reduction.svg|660]]
+
+By construction, $\mathcal{B}$ simulates the tagging oracle and winning check perfectly in both worlds:
+- When $\mathcal{O} = F_K$, $\mathcal{A}$'s view and $\mathcal{B}$'s output match $G(\lambda)$ exactly, so $\Pr[\mathcal{B}^{F_K}(1^\lambda) = 1] = \Pr[G(\lambda) = 1]$.
+- When $\mathcal{O} = R$, $\mathcal{A}$'s view and $\mathcal{B}$'s output match $H(\lambda)$ exactly, so $\Pr[\mathcal{B}^{R}(1^\lambda) = 1] = \Pr[H(\lambda) = 1]$.
+
+Therefore, $\mathcal{B}$'s advantage in the PRF game is:
+$$\boxed{\operatorname{Adv}^{\mathrm{PRF}}_{\mathcal{F},\mathcal{B}}(\lambda) = \big|\Pr[\mathcal{B}^{F_K}(1^\lambda) = 1] - \Pr[\mathcal{B}^{R}(1^\lambda) = 1]\big| = \big|\Pr[G(\lambda) = 1] - \Pr[H(\lambda) = 1]\big| = \varepsilon(\lambda)}$$
+Moreover, $\mathcal{B}$ is **PPT** because $\mathcal{A}$ is PPT and $\mathcal{B}$ performs at most $q(\lambda) + 1 = \operatorname{poly}(\lambda)$ oracle queries (the $q(\lambda)$ adaptive tag queries plus $1$ verification query for $m^*$).
+Since $\varepsilon(\lambda)$ is non-negligible, $\mathcal{B}$ breaks the PRF security of $\mathcal{F}$, a contradiction.
+Hence:
+$$\boxed{G(\lambda) \approx_c H(\lambda)}$$
+
+**Conclusion.**
+Combining Step 1 ($\Pr[H(\lambda) = 1] \le 2^{-n}$) and Step 2 ($\big|\Pr[G(\lambda) = 1] - \Pr[H(\lambda) = 1]\big| \le \operatorname{negl}_1(\lambda)$):
+$$\Pr[G(\lambda) = 1] \le \Pr[H(\lambda) = 1] + \big|\Pr[G(\lambda) = 1] - \Pr[H(\lambda) = 1]\big| \le 2^{-n} + \operatorname{negl}_1(\lambda) = \operatorname{negl}(\lambda)$$
+Since the sum of two negligible functions is negligible:
+$$\boxed{\operatorname{Tag}(K, m) = F_K(m) \text{ is UF-CMA secure}}$$
+Because this construction is deterministic with canonical verification (every $(K, m)$ has a unique valid tag), it is also **Strong UF-CMA secure**. $\blacksquare$

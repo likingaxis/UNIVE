@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 365"
+     role="img" aria-labelledby="ufcma-title ufcma-desc"
+     font-family="'Segoe UI', Arial, sans-serif">
+  <title id="ufcma-title">UF-CMA Security Game (Weak vs Strong)</title>
+  <desc id="ufcma-desc">The UF-CMA security game between a PPT adversary A and challenger C: C samples secret key K and initializes query set Q, answers adaptive tagging queries m_i with tau_i = Tag(K, m_i), and checks A's forgery (m*, tau*) for validity and freshness under Weak or Strong UF-CMA.</desc>
+  <defs>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#e05a6d"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4338ca"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="758" height="363" rx="14" fill="#fcfbf8" stroke="#e7e2d9" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-size="15.5" font-weight="700" fill="#1f1d1a">UF-CMA Security Game</text>
+  <text x="215" y="34" font-size="14.5" font-weight="500" fill="#57534e">· Existential unforgeability under chosen-message attack</text>
+
+  <!-- Actor 1: Adversary A (cx = 136) -->
+  <rect x="52" y="54" width="168" height="50" rx="10" fill="#fbecee" stroke="#e05a6d" stroke-width="1.6"/>
+  <text x="136" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#9f1239">
+    Adversary <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">A</tspan>
+  </text>
+  <text x="136" y="94" text-anchor="middle" font-size="11.5" fill="#9f1239">(PPT, oracle access)</text>
+
+  <!-- Actor 2: Challenger C (cx = 604) -->
+  <rect x="500" y="54" width="208" height="50" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="604" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#312e81">
+    Challenger <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">C</tspan>
+  </text>
+  <text x="604" y="94" text-anchor="middle" font-size="11.5" fill="#4338ca">
+    sample key <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">K</tspan>,  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Q</tspan> ← ∅
+  </text>
+
+  <!-- Lifelines -->
+  <line x1="136" y1="104" x2="136" y2="278" stroke="#e05a6d" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="604" y1="104" x2="604" y2="278" stroke="#4338ca" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Phase 1 Box: Adaptive Tagging Queries -->
+  <rect x="40" y="118" width="680" height="82" rx="10" fill="#ffffff" stroke="#e7e2d9" stroke-width="1.2"/>
+  <text x="54" y="136" font-size="11.5" font-weight="700" fill="#57534e">1. ADAPTIVE TAGGING QUERIES (q = poly(λ) times)</text>
+
+  <!-- A -> C: m_i -->
+  <line x1="146" y1="158" x2="592" y2="158" stroke="#e05a6d" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <text x="370" y="150" text-anchor="middle" font-size="13.5" fill="#1f1d1a">
+    query message <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="10" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> ∈ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">M</tspan>
+  </text>
+
+  <!-- C -> A: tau_i -->
+  <line x1="594" y1="186" x2="148" y2="186" stroke="#4338ca" stroke-width="2" marker-end="url(#arr-indigo)"/>
+  <text x="370" y="179" text-anchor="middle" font-size="13.5" fill="#312e81">
+    <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">τ</tspan><tspan font-size="10" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan> ← Tag(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">K</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="10" baseline-shift="sub" font-family="Georgia, 'Times New Roman', serif" font-style="italic">i</tspan>)  (record in <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Q</tspan>)
+  </text>
+
+  <!-- Phase 2 Box: Forgery Attempt -->
+  <rect x="40" y="212" width="680" height="58" rx="10" fill="#fdf3dc" stroke="#e6c373" stroke-width="1.3"/>
+  <text x="54" y="230" font-size="11.5" font-weight="700" fill="#92600a">2. FORGERY ATTEMPT</text>
+
+  <!-- A -> C: (m*, tau*) -->
+  <line x1="146" y1="252" x2="592" y2="252" stroke="#e05a6d" stroke-width="2" marker-end="url(#arr-rose)"/>
+  <text x="370" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">
+    forgery (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="10" baseline-shift="super">*</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">τ</tspan><tspan font-size="10" baseline-shift="super">*</tspan>) ∈ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">M</tspan> × <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">T</tspan>
+  </text>
+
+  <!-- Bottom Comparison: Weak vs Strong Winning Condition -->
+  <rect x="40" y="286" width="330" height="60" rx="10" fill="#e6f4f1" stroke="#2a9d8f" stroke-width="1.4"/>
+  <text x="205" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#115e59">Weak UF-CMA (fresh message)</text>
+  <text x="205" y="331" text-anchor="middle" font-size="13" fill="#115e59">
+    Vrfy(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">K</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="9.5" baseline-shift="super">*</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">τ</tspan><tspan font-size="9.5" baseline-shift="super">*</tspan>) = 1  ∧  <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="9.5" baseline-shift="super">*</tspan> ∉ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Q</tspan>
+  </text>
+
+  <rect x="390" y="286" width="330" height="60" rx="10" fill="#eef0fb" stroke="#4338ca" stroke-width="1.4"/>
+  <text x="555" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#312e81">Strong UF-CMA (fresh pair)</text>
+  <text x="555" y="331" text-anchor="middle" font-size="13" fill="#312e81">
+    Vrfy(<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">K</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="9.5" baseline-shift="super">*</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">τ</tspan><tspan font-size="9.5" baseline-shift="super">*</tspan>) = 1  ∧  (<tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">m</tspan><tspan font-size="9.5" baseline-shift="super">*</tspan>, <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">τ</tspan><tspan font-size="9.5" baseline-shift="super">*</tspan>) ∉ <tspan font-family="Georgia, 'Times New Roman', serif" font-style="italic">Q</tspan>
+  </text>
+</svg>
