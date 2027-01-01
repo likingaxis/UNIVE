@@ -176,11 +176,11 @@ L'importazione e l'integrazione nei compendi non attestano l'avanzamento o la co
 
 - [Slide ufficiali 2026/27 — lezione 21](Assets/SLIDES/crypto_lecture21_2627.pdf) (15 pagine, scaricate il 18 dicembre 2026). Nessuna trascrizione locale ancora presente; integrazione nei compendi lasciata in sospeso su richiesta dello studente.
 
-Il [programma del docente](https://dventuri83.github.io/teaching/1_crypto/) consultato il 22 dicembre 2026 indica per L21 reticoli, SIS, LWE, PKE di Regev e Fujisaki–Okamoto. Il compendio si ferma a L20. Il completamento della prova tramite rewinding resta da localizzare nella registrazione.
+Il [programma del docente](https://dventuri83.github.io/teaching/1_crypto/) consultato il 22 dicembre 2026 indica per L21 reticoli, SIS, LWE, PKE di Regev e Fujisaki–Okamoto. Il compendio si ferma a L20. Per il seguito della prova sulla sicurezza passiva iniziata in L20, vedere L23.
 
 ## Lezioni 22 e 23 — programma pubblicato
 
-- **L22, 21 dicembre** — Esercitazione. [PDF indicato dal docente](https://dventuri83.github.io/assets/pdf/crypto_lecture22_2627.pdf).
-- **L23, 22 dicembre** — Trapdoor per reticoli e applicazioni, zero knowledge per tutto NP. [PDF indicato dal docente](https://dventuri83.github.io/assets/pdf/crypto_lecture23_2627.pdf).
+- **L22, 21 dicembre 2026** — Esercitazione. [PDF locale, 10 pagine](Assets/SLIDES/crypto_lecture22_2627.pdf) · [Fonte ufficiale](https://dventuri83.github.io/assets/pdf/crypto_lecture22_2627.pdf).
+- **L23, 22 dicembre 2026** — Dimostrazione che special soundness e HVZK implicano la sicurezza passiva degli schemi di identificazione, seguita da altri esercizi. [PDF locale, 13 pagine](Assets/SLIDES/crypto_lecture23_2627.pdf) · [Fonte ufficiale](https://dventuri83.github.io/assets/pdf/crypto_lecture23_2627.pdf).
 
-Il 22 dicembre 2026 entrambi i link hanno restituito HTTP 404. Nessun PDF importato per L22–23. Restano da verificare le tracce di L22 e il dettaglio delle applicazioni di L23.
+Il 22 dicembre 2026 entrambi i link restituivano HTTP 404. I due PDF del 2026/27 sono stati scaricati e verificati il 1° gennaio 2027. Il [programma aggiornato del docente](https://dventuri83.github.io/teaching/1_crypto/) sostituisce la precedente descrizione di L23 su trapdoor e zero knowledge per NP. Per L21–23 mancano le trascrizioni locali e resta da verificare la disponibilità delle registrazioni.

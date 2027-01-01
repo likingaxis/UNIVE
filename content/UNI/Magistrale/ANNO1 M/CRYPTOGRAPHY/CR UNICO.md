@@ -2680,3 +2680,178 @@ $$\Pr[G(\lambda) = 1] \le \Pr[H(\lambda) = 1] + \big|\Pr[G(\lambda) = 1] - \Pr[H
 Since the sum of two negligible functions is negligible:
 $$\boxed{\operatorname{Tag}(K, m) = F_K(m) \text{ is UF-CMA secure}}$$
 Because this construction is deterministic with canonical verification (every $(K, m)$ has a unique valid tag), it is also **Strong UF-CMA secure**. $\blacksquare$
+
+### Authenticating Long Messages (Hash-then-PRF)
+
+So far we authenticated single-block messages of length $n$.
+Now suppose we want to authenticate a **long** fixed-input-length (FIL) message of length $N > n$, split into $d$ blocks of $n$ bits each:
+$$m = m_1 \parallel m_2 \parallel \cdots \parallel m_d, \qquad N = n \cdot d, \quad d \in \mathbb{N}, \quad m_i \in \{0,1\}^n \;\; \forall i \in [d]$$
+Given a secure PRF $F_K : \{0,1\}^n \to \{0,1\}^n$, the clean and secure **Hash-then-PRF** paradigm works in two steps:
+1. **Compress** the $N$-bit message into an $n$-bit digest using a keyed hash function $h_s$.
+2. **Authenticate** the resulting $n$-bit digest using the secure PRF $F_K$.
+
+#### Almost Universal Hash Families ($\varepsilon$-AU)
+
+Let $\mathcal{H} = \{h_s : \{0,1\}^N \to \{0,1\}^n\}_{s \in \mathcal{S}}$ be a family of keyed hash functions.
+We say $\mathcal{H}$ is **$\varepsilon$-almost universal ($\varepsilon$-AU)** if for every pair of distinct inputs $x \neq x'$ in $\{0,1\}^N$:
+$$\boxed{\forall x, x' \in \{0,1\}^N, \quad x \neq x' : \quad \Pr_{s \gets \mathcal{S}}\big[h_s(x) = h_s(x')\big] \le \varepsilon}$$
+
+Sampling $K \gets U_\lambda$ and $s \gets \mathcal{S}$ independently and sharing $(K, s)$ between Alice and Bob defines the composed function family $\mathcal{F}(\mathcal{H}) = \{F_K(h_s(\cdot))\}_{K,s}$ and the resulting MAC:
+$$\boxed{\operatorname{Tag}((K, s), m) = F_K(h_s(m))}$$
+
+Why do we need a keyed family instead of a single fixed compression function?
+Because $h_s : \{0,1\}^N \to \{0,1\}^n$ is a **shrinking function** ($N > n$): by the pigeonhole principle, $h_s$ can never be injective, so for every fixed seed $s$ collisions necessarily exist:
+$$m \neq m' \quad\land\quad h_s(m) = h_s(m')$$
+Almost universality ensures that for any fixed distinct pair $(x, x')$, a random hidden seed $s \gets \mathcal{S}$ causes them to collide only with small probability $\le \varepsilon$.
+
+> [!attention] Almost universal vs. perfectly universal
+> A hash family $\mathcal{H} = \{h_s : \mathcal{X} \to \mathcal{Y}\}_{s \in \mathcal{S}}$ is **perfectly universal** (or simply **universal**) if for all distinct $x \neq x'$:
+> $$\boxed{\Pr_{s \gets \mathcal{S}}\big[h_s(x) = h_s(x')\big] \le \frac{1}{|\mathcal{Y}|}}$$
+> An **$\varepsilon$-almost universal** family relaxes the threshold from $1/|\mathcal{Y}|$ to a larger (but still negligible) bound $\varepsilon = \operatorname{negl}(\lambda)$.
+
+#### Theorem: Hash-then-PRF is a Secure PRF
+
+**Theorem.**
+- **Hypotheses:** Let $\mathcal{F} = \{F_K : \{0,1\}^n \to \{0,1\}^n\}_{K \in \{0,1\}^\lambda}$ be a secure PRF family and let $\mathcal{H} = \{h_s : \{0,1\}^N \to \{0,1\}^n\}_{s \in \mathcal{S}}$ be an $\varepsilon$-almost universal hash family with $\varepsilon = \operatorname{negl}(\lambda)$, where $N = n \cdot d$ with $d = \operatorname{poly}(\lambda)$, and $K, s$ are sampled independently.
+- **Thesis:** The composed family $\mathcal{F}(\mathcal{H}) = \{F_K \circ h_s : \{0,1\}^N \to \{0,1\}^n\}_{K,s}$ is a **secure PRF family** over $\{0,1\}^N \to \{0,1\}^n$.
+
+> [!important] Corollary (Long-Message UF-CMA MAC)
+> If $2^{-n} = \operatorname{negl}(\lambda)$, then $\operatorname{Tag}((K, s), m) = F_K(h_s(m))$ is a **UF-CMA secure** (and Strong UF-CMA secure) MAC for $N$-bit messages, because we already proved above that any secure PRF with negligible $2^{-n}$ yields a UF-CMA secure MAC.
+
+**Proof.**
+We must show that no PPT distinguisher can distinguish oracle access to $F_K(h_s(\cdot))$ from a truly random function $R' \gets \mathcal{R}(N, n)$:
+$$F_K(h_s(\cdot)) \approx_c R'(\cdot)$$
+Introduce three hybrid games (notice $R$ and $R'$ have different domains: $R : \{0,1\}^n \to \{0,1\}^n$, whereas $R' : \{0,1\}^N \to \{0,1\}^n$):
+- **$H_0$ (Real):** oracle answers each $N$-bit query $x$ with $F_K(h_s(x))$.
+- **$H_1$ (Hybrid):** replace $F_K$ with $R \gets \mathcal{R}(n, n)$, answering each $x$ with $R(h_s(x))$.
+- **$H_2$ (Ideal):** replace the entire composition with $R' \gets \mathcal{R}(N, n)$, answering each $x$ with $R'(x)$.
+
+We prove:
+$$\boxed{H_0 \approx_c H_1 \approx_s H_2}$$
+
+![[CR_UNICO_hash_then_prf_hybrids.svg|660]]
+
+**Step 1: $H_0 \approx_c H_1$ (PRF security).**
+Suppose for contradiction that there exists a PPT distinguisher $\mathcal{A}$ with non-negligible distinguishing advantage between $H_0$ and $H_1$:
+$$\big|\Pr[H_0 = 1] - \Pr[H_1 = 1]\big| = \varepsilon'(\lambda)$$
+We build a PPT reduction $\mathcal{B}^{\mathcal{O}}(1^\lambda)$ against the PRF security of $\mathcal{F}$ (where $\mathcal{O} \in \{F_K, R\}$):
+1. $\mathcal{B}$ samples a seed $s \gets \mathcal{S}$ once at the beginning (selecting $h_s$) and runs $\mathcal{A}$.
+2. On each $N$-bit query $x$ from $\mathcal{A}$, $\mathcal{B}$ computes the $n$-bit digest $z = h_s(x)$, queries its oracle $\mathcal{O}(z)$, and returns $y = \mathcal{O}(h_s(x))$ to $\mathcal{A}$.
+3. When $\mathcal{A}$ outputs its bit $b'$, $\mathcal{B}$ outputs the same $b'$.
+
+$\mathcal{B}$ simulates $H_0$ perfectly when $\mathcal{O} = F_K$ and $H_1$ perfectly when $\mathcal{O} = R$:
+$$\Pr\big[\mathcal{B}^{F_K}(1^\lambda) = 1\big] = \Pr[H_0 = 1], \qquad \Pr\big[\mathcal{B}^{R}(1^\lambda) = 1\big] = \Pr[H_1 = 1]$$
+Hence $\mathcal{B}$'s PRF advantage is:
+$$\operatorname{Adv}^{\mathrm{PRF}}_{\mathcal{F},\mathcal{B}}(\lambda) = \big|\Pr[\mathcal{B}^{F_K} = 1] - \Pr[\mathcal{B}^{R} = 1]\big| = \big|\Pr[H_0 = 1] - \Pr[H_1 = 1]\big| = \varepsilon'(\lambda)$$
+Because $\mathcal{A}$ is PPT and $h_s$ is efficiently computable, $\mathcal{B}$ is PPT and achieves non-negligible advantage $\varepsilon'(\lambda)$, contradicting the PRF security of $\mathcal{F}$.
+Therefore $H_0 \approx_c H_1$.
+
+**Step 2: $H_1 \approx_s H_2$ (statistical indistinguishability).**
+We show that for any adversary $\mathcal{A}$ making at most $q = q(\lambda) = \operatorname{poly}(\lambda)$ **distinct** queries (since both oracles are deterministic once sampled, repeated queries reveal nothing new):
+$$\boxed{\operatorname{SD}\big(H_1(\lambda), H_2(\lambda)\big) \le \operatorname{negl}(\lambda)}$$
+In $H_2$, every distinct query receives a fresh independent uniform string in $\{0,1\}^n$ (for example, with three distinct queries: $y_1 = R'(x_1)$, $y_2 = R'(x_2)$, $y_3 = R'(x_3)$ are mutually independent uniform $n$-bit strings).
+In $H_1$, the input to $R$ is $h_s(x_i)$, so we likewise get a fresh uniform answer whenever the hash digest $h_s(x_i)$ has not appeared before.
+
+What happens if two distinct queries collide under $h_s$?
+Define the collision event over the $q$ distinct queries:
+$$\mathsf{BAD} := \big\{\exists\, 1 \le i < j \le q : h_s(x_i) = h_s(x_j)\big\}$$
+
+**Why the two games behave identically until the first collision:**
+Run $\mathcal{A}$ with the same internal random coins in both games and couple the oracle answers using **shared randomness**.
+As long as each $h_s(x_j)$ is fresh, both $R$ and $R'$ are queried on a new input, so we sample one shared uniform $n$-bit string $u_j \gets U_n$ and return it in both games.
+Since $\mathcal{A}$ sees identical answers, it issues the exact same next query in both games—even if its queries are adaptive.
+
+Suppose the first collision occurs at query $x_j$, so $h_s(x_j) = h_s(x_i)$ for some $i < j$ with $x_j \neq x_i$:
+- In $H_1$, $R$ receives the repeated input $h_s(x_j) = h_s(x_i)$, so it must return the earlier answer $R(h_s(x_j)) = R(h_s(x_i)) = y_i$.
+- In $H_2$, $R'$ receives the fresh input $x_j$ directly, so $R'(x_j)$ is sampled independently and uniformly (it equals $y_i$ only by chance).
+
+This is the first point at which the two transcripts can diverge.
+Because the queries agree up to and including this first collision, we can check for $\mathsf{BAD}$ using the queries of $H_2$ alone; by the **identical-until-bad principle**:
+$$\operatorname{SD}(H_1, H_2) \le \Pr_{H_2}[\mathsf{BAD}]$$
+
+**Why we bound $\Pr[\mathsf{BAD}]$ in $H_2$ (and not directly in $H_1$):**
+To apply $\varepsilon$-almost universality ($\forall x \neq x'$, $\Pr_{s \gets \mathcal{S}}[h_s(x) = h_s(x')] \le \varepsilon$), the two distinct messages must be fixed **independently of $s$**.
+- In $H_1$, even though $\mathcal{A}$ does not know $s$, its adaptive queries depend on previous answers—for instance $x_2 = f(y_1) = f(R(h_s(x_1)))$—so we cannot immediately assume the query sequence is independent of $s$.
+- In $H_2$, the same strategy gives $x_2 = f(R'(x_1))$: the queries are still adaptive, but $R'$ **never uses $s$**, so the entire query sequence $(x_1, \ldots, x_q)$ is completely independent of $s$.
+
+Therefore, in $H_2$ we can run the entire interaction first to fix the distinct queries $x_1, \ldots, x_q$, and only *then* sample $s \gets \mathcal{S}$ to check whether any pair collides.
+For each unordered pair $1 \le i < j \le q$, let $E_{i,j} := \{h_s(x_i) = h_s(x_j)\}$.
+Because $x_i \neq x_j$ are fixed independently of $s$, $\varepsilon$-almost universality gives $\Pr_s[E_{i,j}] \le \varepsilon$.
+Since $\mathsf{BAD} = \bigcup_{1 \le i < j \le q} E_{i,j}$, applying the union bound over all $\binom{q}{2}$ unordered pairs yields:
+$$\begin{aligned}
+\Pr_{H_2}[\mathsf{BAD}] &= \Pr\left[\bigcup_{1 \le i < j \le q} E_{i,j}\right] \\
+&\le \sum_{1 \le i < j \le q} \Pr[E_{i,j}] \\
+&\le \sum_{1 \le i < j \le q} \varepsilon \\
+&= \binom{q}{2} \varepsilon = \frac{q(q - 1)}{2} \varepsilon \le q^2 \varepsilon
+\end{aligned}$$
+Because $q = \operatorname{poly}(\lambda)$ and $\varepsilon = \operatorname{negl}(\lambda)$, $q^2 \varepsilon$ is negligible, so:
+$$\operatorname{SD}(H_1, H_2) \le \Pr_{H_2}[\mathsf{BAD}] \le \binom{q}{2}\varepsilon \le \operatorname{negl}(\lambda)$$
+Consequently:
+$$\boxed{H_1 \approx_s H_2}$$
+
+**Conclusion.**
+Since statistical indistinguishability implies computational indistinguishability ($H_1 \approx_s H_2 \implies H_1 \approx_c H_2$), transitivity gives $H_0 \approx_c H_1 \approx_c H_2$, so $F_K(h_s(\cdot))$ is a secure PRF.
+By the PRF-MAC theorem proved above, assuming $2^{-n} = \operatorname{negl}(\lambda)$, it follows immediately that:
+$$\boxed{\operatorname{Tag}((K, s), m) = F_K(h_s(m)) \text{ is UF-CMA secure}} \qquad \blacksquare$$
+
+### Constructing Universal Hash Families
+
+We introduce two concrete constructions of universal hash families over finite fields:
+- **Inner-product hashing** (perfectly universal, seed length $n \cdot d$ bits).
+- **Polynomial hashing** (almost universal, seed length only $n$ bits).
+
+> [!info] Finite fields and the Galois Field $\operatorname{GF}(2^n)$
+> A **finite field** $\mathbb{F}$ is a finite set equipped with addition and multiplication satisfying the usual field axioms.
+> In cryptography we commonly work over the **Galois Field** $\mathbb{F} = \operatorname{GF}(2^n)$ of size $|\mathbb{F}| = 2^n$, identifying each $n$-bit block with a polynomial of degree $< n$ over $\mathbb{F}_2$:
+> $$(b_{n-1}, \ldots, b_0) \longleftrightarrow \sum_{r=0}^{n-1} b_r X^r$$
+> For example, with $n = 4$, the block $m_1 = 0101$ corresponds to $0 X^3 + 1 X^2 + 0 X^1 + 1 X^0 = X^2 + 1$.
+> Three key arithmetic properties hold in $\operatorname{GF}(2^n)$:
+> - **Addition is bitwise XOR:** coefficients are added in $\mathbb{F}_2$ (where $1 + 1 = 0$), e.g., $0101 + 0011 = 0110$.
+> - **Multiplication is modulo an irreducible polynomial of degree $n$** (a polynomial that cannot be factored into lower-degree polynomials over $\mathbb{F}_2$). For instance, $P(X) = X^2 + X + 1$ has $P(0) = 1 \neq 0$ and $P(1) = 1 + 1 + 1 = 1 \neq 0$; having degree $2$ and no roots in $\mathbb{F}_2$, it is irreducible.
+> - **Multiplicative inverses exist:** reduction modulo an irreducible polynomial guarantees that every nonzero element has a unique multiplicative inverse:
+> $$\forall \delta \in \mathbb{F} \setminus \{0\}, \quad \exists \delta^{-1} \in \mathbb{F} : \quad \delta \cdot \delta^{-1} = 1$$
+
+#### Construction 1: Inner-Product Hashing
+
+Write the $N = n \cdot d$ bit message as a vector of $d$ field elements $m = (m_1, \ldots, m_d) \in \mathbb{F}^d$, where $\mathbb{F} = \operatorname{GF}(2^n)$.
+Sample the secret seed as $d$ uniform field elements:
+$$s = (a_1, \ldots, a_d) \gets \mathbb{F}^d$$
+and define the hash function as the inner product over $\mathbb{F}$:
+$$\boxed{h_{a_1, \ldots, a_d}(m_1, \ldots, m_d) = \sum_{i=1}^{d} a_i \cdot m_i}$$
+where all additions and multiplications are performed in $\mathbb{F}$.
+
+![[CR_UNICO_inner_product_hash.svg|660]]
+
+> [!example] Concrete example ($d = 3$ blocks)
+> For a $3$-block message $m = (m_1, m_2, m_3) \in \mathbb{F}^3$ and secret seed $s = (a_1, a_2, a_3) \gets \mathbb{F}^3$:
+> $$h_s(m) = a_1 m_1 + a_2 m_2 + a_3 m_3 = \langle s, m \rangle$$
+> The function takes an $n \cdot d$-bit message and an $n \cdot d$-bit secret seed and compresses them into an $n$-bit digest.
+
+**Theorem (Perfect Universality of Inner-Product Hashing).**
+For every pair of distinct messages $m, m' \in \mathbb{F}^d$ ($m \neq m'$):
+$$\boxed{\Pr_{s \gets \mathbb{F}^d}\big[h_s(m) = h_s(m')\big] = 2^{-n}}$$
+
+**Proof.**
+Fix two distinct messages $m = (m_1, \ldots, m_d)$ and $m' = (m'_1, \ldots, m'_d)$ in $\mathbb{F}^d$, and define the blockwise differences:
+$$\delta_i := m'_i - m_i \qquad \forall i \in \{1, \ldots, d\}$$
+Since $m \neq m'$, there exists at least one index $j$ such that $\delta_j \neq 0$.
+Without loss of generality, assume $j = 1$, so $\delta_1 \neq 0$ (the argument is identical for any coordinate $j$).
+
+A collision occurs if and only if $h_s(m) = h_s(m')$, that is:
+$$\sum_{i=1}^{d} a_i m_i = \sum_{i=1}^{d} a_i m'_i$$
+Moving everything to one side and factoring out $a_i$:
+$$\sum_{i=1}^{d} a_i (m'_i - m_i) = 0 \iff \sum_{i=1}^{d} a_i \delta_i = 0$$
+Isolating the first term $a_1 \delta_1$ (whose coefficient $\delta_1$ is guaranteed to be nonzero):
+$$a_1 \delta_1 = -\sum_{i=2}^{d} a_i \delta_i$$
+Because $\delta_1 \neq 0$, its multiplicative inverse $\delta_1^{-1}$ exists in $\mathbb{F}$, giving:
+$$\boxed{a_1 = \delta_1^{-1}\left(-\sum_{i=2}^{d} a_i \delta_i\right)}$$
+
+Now fix any choice of the remaining seed coefficients $(a_2, \ldots, a_d) \in \mathbb{F}^{d-1}$ (remember $m$ and $m'$ are already fixed).
+Because the equation is linear (degree $1$) in $a_1$ with $\delta_1 \neq 0$, there is **exactly one** value of $a_1 \in \mathbb{F}$ that causes a collision.
+Since $a_1$ is sampled uniformly from $\mathbb{F}$ independently of $(a_2, \ldots, a_d)$:
+$$\Pr_{a_1 \gets \mathbb{F}}\big[h_s(m) = h_s(m') \;\big|\; a_2, \ldots, a_d\big] = \Pr_{a_1 \gets \mathbb{F}}\left[a_1 = \delta_1^{-1}\left(-\sum_{i=2}^{d} a_i \delta_i\right)\right] = \frac{1}{|\mathbb{F}|} = \frac{1}{2^n}$$
+Because this equals $2^{-n}$ for every choice of $(a_2, \ldots, a_d)$, averaging over all $(a_2, \ldots, a_d)$ gives:
+$$\boxed{\Pr_{s \gets \mathbb{F}^d}\big[h_s(m) = h_s(m')\big] = 2^{-n}} \qquad \square$$
+Thus the inner-product hash family is **perfectly universal**.
+
+**Main limitation:** inner-product hashing requires a secret seed of length $n \cdot d$ bits—as long as the entire message itself.
